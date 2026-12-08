@@ -11,6 +11,7 @@ const NAV = [
   { href: "/teacher", label: "Teacher" },
   { href: "/student", label: "Student" },
   { href: "/district", label: "District" },
+  { href: "/internships", label: "Internships" },
   { href: "/tour", label: "Tour" },
 ];
 
@@ -26,7 +27,7 @@ export function Shell({ children, bare = false }: { children: ReactNode; bare?: 
           <Link href="/" className="shrink-0" aria-label="FinStack IQ home">
             <Wordmark />
           </Link>
-          <nav className="flex gap-1 overflow-x-auto" aria-label="Primary">
+          <nav className="flex flex-wrap gap-1 sm:flex-nowrap" aria-label="Primary">
             {NAV.map((n) => {
               const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
               return (
@@ -44,9 +45,9 @@ export function Shell({ children, bare = false }: { children: ReactNode; bare?: 
         </div>
         {demo ? (
           <div className="border-t border-line bg-bg-2">
-            <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-2 text-xs">
+            <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-2 text-sm">
               <p className="text-muted">
-                <span className="font-extrabold text-teal">Preview data loaded.</span> You are Jordan P. in the sample class. Names and numbers are made up.
+                <span className="font-extrabold text-teal">Preview data loaded.</span> You are Jordan P. in the sample class.
               </p>
               <button onClick={resetAll} className="font-bold text-teal hover:underline whitespace-nowrap">
                 Clear
@@ -58,17 +59,14 @@ export function Shell({ children, bare = false }: { children: ReactNode; bare?: 
 
       <main className={bare ? "flex-1 w-full" : "flex-1 w-full mx-auto max-w-6xl px-5"}>{children}</main>
 
-      <footer className="border-t border-line mt-16">
-        <div className="mx-auto max-w-6xl px-5 py-8 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between text-xs text-faint">
+      <footer className="mt-16 border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-sm text-faint sm:flex-row sm:items-center sm:justify-between">
           <p>
-            <span className="font-display text-sm text-muted">FinStack IQ</span> · Ready-to-teach, AI-powered personal finance for high school. Preview build.
+            <span className="font-display text-ink">FinStack IQ</span> · Preview build.
           </p>
-          <p>
-            Sample data throughout: names and numbers are made up.{" "}
-            <a href="https://finstackiq.com/" className="text-teal hover:underline" target="_blank" rel="noreferrer">
-              finstackiq.com
-            </a>
-          </p>
+          <a href="https://finstackiq.com/" className="font-bold text-teal hover:underline" target="_blank" rel="noreferrer">
+            finstackiq.com
+          </a>
         </div>
       </footer>
     </div>
