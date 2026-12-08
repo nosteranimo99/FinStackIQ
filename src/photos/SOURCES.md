@@ -8,7 +8,7 @@ Downloaded 2026-12-07 at 1400px wide.
 | teacher-hands.jpg | https://unsplash.com/photos/photo-1758270704226-db897b180243 |
 | student-desk.jpg | https://unsplash.com/photos/photo-1598981457915-aea220950616 |
 | reading-front.jpg | https://unsplash.com/photos/photo-1574130303188-31a915382726 |
-| laptop-library.jpg | https://unsplash.com/photos/photo-1584697964328-b1e7f63dca95 |
+| student-laptop.jpg | https://unsplash.com/photos/photo-1765650113624-fc5d1bb3af2e |
 | classroom-film.jpg | https://unsplash.com/photos/photo-1577896851231-70ef18881754 |
 | friends-tablet.jpg | https://unsplash.com/photos/photo-1543269865-cbf427effbad |
 | mentor-laptop.jpg | https://unsplash.com/photos/photo-1682668898065-b90c97684c39 |
