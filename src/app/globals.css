@@ -250,3 +250,17 @@ select.input {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* The hero photo from finstackiq.com sits behind the headline; the overlay keeps the type on purple. */
+.hero-overlay {
+  background:
+    linear-gradient(180deg, rgba(14, 9, 34, 0.55) 0%, rgba(14, 9, 34, 0.35) 45%, rgba(14, 9, 34, 0.97) 100%),
+    rgba(14, 9, 34, 0.45);
+}
+@media (min-width: 1024px) {
+  .hero-overlay {
+    background:
+      linear-gradient(90deg, rgba(14, 9, 34, 0.97) 0%, rgba(14, 9, 34, 0.9) 36%, rgba(14, 9, 34, 0.45) 66%, rgba(14, 9, 34, 0.6) 100%),
+      linear-gradient(180deg, rgba(14, 9, 34, 0.25) 0%, rgba(14, 9, 34, 0) 45%, rgba(14, 9, 34, 0.95) 100%);
+  }
+}

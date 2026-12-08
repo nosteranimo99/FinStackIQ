@@ -1,8 +1,10 @@
+import Image from "next/image";
 import { HeroScenario } from "@/components/HeroScenario";
 import { Shell } from "@/components/Shell";
 import { ButtonLink, Kicker, Section } from "@/components/ui";
 import { LESSONS, TOPICS } from "@/lib/course";
 import { FACTS, PRICE_PER_STUDENT, ROADMAP } from "@/lib/sample";
+import heroKids from "./hero-kids.jpg";
 
 const FLOW = [
   ["5 min", "Warm-up", "One question to the room. Most students have never seen the number they are about to guess."],
@@ -15,8 +17,10 @@ const FLOW = [
 export default function HomePage() {
   return (
     <Shell bare>
-      <section className="hero-grad grid-lines border-b border-line">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+      <section className="relative overflow-hidden border-b border-line">
+        <Image src={heroKids} alt="" fill priority sizes="100vw" className="object-cover object-[50%_30%]" />
+        <div className="hero-overlay absolute inset-0" aria-hidden />
+        <div className="relative mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div className="slide-up">
             <Kicker>Ready-to-teach personal finance for high school</Kicker>
             <h1 className="font-display mt-4 text-4xl leading-[1.08] sm:text-5xl lg:text-[3.4rem]">
