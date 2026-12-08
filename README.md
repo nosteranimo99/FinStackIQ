@@ -1,56 +1,73 @@
-# Money Muvz · FinStack IQ (demo)
+# FinStack IQ
 
-A learn-by-doing financial-life game for grades 6–8, built on Next.js. Students make a Muv (avatar), earn UP$ on Hustle Block, make choices, live with the consequences (DOWN$), recover, change their neighborhood (RIPPLE), and learn to spot scams in Scamaland, USA. There are no quizzes.
+Ready-to-teach, AI-powered personal finance for high school.
 
-This is a **demo build**. Everything runs in the browser with seeded and mock data. There are no real accounts, payments, or third-party financial integrations.
+Personal finance is becoming a graduation requirement in 30 states. In California it starts with the Class of 2031, and schools begin offering the AB 2927 course in 2027–28. Most teachers assigned to the course have no finance training. FinStack IQ gives them a course they can teach tomorrow, where students learn by making real money decisions and seeing the consequences.
+
+This repository is the **preview build** shown on introductory calls with teachers ahead of the free beta, which opens for teacher testing in early January 2027. Feedback gathering begins in January, once teachers are testing with their students.
+
+- Users: high school students and their teachers.
+- Customers: school districts, starting in California.
+- Price: teachers start free; districts pay $25 per student for a yearly license that unlocks the full platform.
+
+## What is in the preview
+
+| Route | What it shows |
+| --- | --- |
+| `/` | The preview page: the mandate, how a lesson runs, the 13 subjects, who it is for, pricing, proof, roadmap. The example scenario from finstackiq.com is playable in the hero. |
+| `/teacher` | Teacher workspace. **Dashboard** for the sample class (Period 3 · Personal Finance, six students, matching the sample on finstackiq.com): needs attention, scenarios done, average decision score, active today, per-student detail with topics to work on, recent decisions, a suggested next step and "Note a nudge". **Course**: the 13 lessons with assign toggles. **Classes**: create a class and get a code. **Beta**: what is free and what the district license adds. |
+| `/teacher/lessons/[id]` | A ready-to-teach lesson plan: objective, the key idea in plain words, the 45-minute flow, discussion prompts, exit ticket, answer key, the standard it covers. `/preview` under it plays the lesson without saving anything. |
+| `/student` | Join a class with a code (the sample class is `FSIQ11`), see what is assigned, decision score, topics covered. |
+| `/student/play/[id]` | The scenario player: decide, see the consequence, answer the coach's follow-up question, reflect. |
+| `/district` | The customer view for a sample district: free teachers becoming a pipeline, licensed seats, a $25-per-student calculator, 13-of-13 coverage, the mandate timeline, and a license request form. |
+| `/tour` | A six-stop guided tour, plus "Load preview data", which puts you in the sample class as a student seven lessons in. |
+
+## The course
+
+Thirteen lessons, one per subject in California Education Code 51284.5. Every lesson is the same 45-minute shape: warm-up → the decision → the consequence and the coach → discussion → reflection and exit ticket.
+
+1. Banking · The fee you didn't see
+2. Budgeting · First apartment math
+3. Employment and income · The paycheck that shrank
+4. Credit · The minimum payment
+5. Loans · The $40,000 question
+6. Insurance · Fender bender
+7. Taxes · W-4 day
+8. Investing and building wealth · $50 a month at 17
+9. Consumer protection · The $35-an-hour DM
+10. Paying for college and career training · Four paths after 12th grade
+11. Money psychology · The payday feeling
+12. Charitable giving · The team fundraiser
+13. Other relevant topics (renting, buying, digital finance, predatory lending) · The $300 "easy money" loan
+
+Each choice has a consequence written with real numbers, a line from the coach and a decision score (Risky under 50, Solid 50–79, Strong 80+). The coach then asks one follow-up question with three ways to answer. Content lives in `src/lib/course.ts`.
 
 ## Run it
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build && npm start   # production
+npm run dev      # http://localhost:3000
+npm run build
 npm run lint
 ```
 
-Requires Node 20+.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Zustand. No backend: everything is stored in the browser under the key `finstackiq:v1`.
 
-## What's in the demo
+## What is real and what is sample
 
-| Route | What it is |
-| --- | --- |
-| `/` | Welcome: START MUVMENT, I HAVE A JOIN CODE |
-| `/create` | Create Your Muv: hair, color, outfit, shoes, accessory, name, animation preview |
-| `/join` | 6-character class code (demo class: `MUVZ7A`) |
-| `/block` | My Block: HUD (UP$, STACK, RIPPLE, PROGRESS, STREAK), the street, the city map with locked zones, the Scamaland bus stop |
-| `/hustle` | Hustle Block: 4 missions, 3 mini-jobs (+ a 4th unlocked by the court), consequence engine, DOWN$, recovery, world transformation |
-| `/scamaland` | Scamaland, USA: Too Good to Be True, The Shark Bank, Get Out, plus the Scam Radar |
-| `/collection` | Muvz Collection: earned sneakers, headphones, backpacks, neighborhood items, badges; equip earned gear |
-| `/insights` | Behavioral data: event stream, derived behavior signals, rule-based preview of future personalization |
-| `/teacher` | Teacher mode: create a class, get a join code, class progress cards, student roster (seeded mock class + any student who joins on this browser) |
-| `/demo` | Investor demo: one click loads a populated mid-game save |
+Real: the lessons and their numbers, the lesson flow, the dashboard logic (statuses and scores), the pricing and the timeline.
 
-Global mute is in the HUD (or press `M`).
+Sample: every student, teacher, school and district name, the outcome figures on the district view, and the coach's replies, which follow a script in this preview. The beta coach is AI-powered.
 
-## How it's built
+## Design
 
-- `src/game/types.ts`: player, Hustle, and Scamaland state enums, mirroring the build brief's state list.
-- `src/game/store.ts`: the mission engine (Zustand). Every scene maps to an explicit `HustleState`/`ScamalandState` + `PlayerState`. All money, STACK, RIPPLE, DOWN$, unlocks, and missions go through helpers that also emit events.
-- `src/game/content.ts`: missions, jobs, prices, zones, red flags, items, avatar options, cast.
-- `src/game/signals.ts`: behavior signals derived from the event log, plus the adaptation rules preview. No AI runs in the beta.
-- `src/game/demo.ts`: the investor demo save. `src/game/classroom.ts`: teacher classes and the seeded mock class.
-- `src/game/sound.ts`: synthesized Web Audio cues (no audio files).
-- `src/components/Avatar.tsx`: one SVG renderer for the player and every NPC, with CSS animation states (idle, walk, run, celebrate, disappointed, thinking, interact, recovery, unlock).
-- `src/features/hustle/*`, `src/features/scamaland/*`: scene components.
+Three colors only: deep purple for surfaces, teal for action and signal, off-white for type. Everything else is a tint, shade or opacity of one of those. Type is Playfair Display for display and Outfit for the interface. Tokens and utilities are in `src/app/globals.css`.
 
-### Persistence
+## Roadmap
 
-Player state is saved to `localStorage` (`money-muvz:v1`), so leaving and coming back keeps avatar, UP$, STACK, RIPPLE, missions, items, zones, neighborhood changes, streak, Scam Radar, and the current mission scene. Teacher classes are saved under `money-muvz:teacher`. For a real classroom pilot, swap the Zustand `persist` storage for an API-backed store; the state shape and event log are already serializable.
-
-### Events
-
-Every meaningful action emits one of the brief's core events (`session_started`, `job_completed`, `down_triggered`, `recovery_completed`, `red_flag_collected`, …) with a session id, mission, and payload. `/insights` can export them as JSON.
-
-## Deploying
-
-It's a standard Next.js app with only static routes, so it deploys as-is to Vercel (import the repo, no env vars needed) or any Node host via `npm run build && npm start`.
+- Now: high-level preview on introductory calls with teachers.
+- Early January 2027: free FinStack IQ beta opens for teacher testing. Feedback collection begins once teachers are testing.
+- Spring 2027: district licenses at $25 per student per year.
+- Before the 2027–28 school year: Money Muvz, the interactive game, is developed and introduced in California.
+- 2027–28: California high schools begin offering the course.
+- Summer 2027 and beyond: FinStack IQ Plus, a paid internship program for juniors and seniors in San Francisco and Oakland (summer pilot of 100 students, then fall and spring internships for 200).
