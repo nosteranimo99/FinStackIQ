@@ -1,17 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Bungee, Outfit } from "next/font/google";
+import { Bricolage_Grotesque, Outfit } from "next/font/google";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
 import "./globals.css";
 
-const display = Bungee({ variable: "--font-display", weight: "400", subsets: ["latin"] });
+const display = Bricolage_Grotesque({ variable: "--font-display", subsets: ["latin"] });
 const body = Outfit({ variable: "--font-body", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Money Muvz · FinStack IQ",
-  description: "Money Muvz: a learn-by-doing financial-life game for grades 6–8. Create. Earn. Own.",
+  title: { default: "FinStack IQ · Paid internships for Bay Area high schoolers", template: "%s · FinStack IQ" },
+  description:
+    "FinStack IQ connects 11th and 12th graders in San Francisco and Oakland to paid internships, gets them work-ready, and verifies the experience they earn.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#100d22",
+  themeColor: "#f6f3ec",
   width: "device-width",
   initialScale: 1,
 };
@@ -19,7 +22,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} h-full antialiased`}>
-      <body className="min-h-full">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <SiteHeader />
+        <div className="flex-1">{children}</div>
+        <SiteFooter />
+      </body>
     </html>
   );
 }
