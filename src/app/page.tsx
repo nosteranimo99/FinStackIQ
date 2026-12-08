@@ -5,10 +5,10 @@ import { Shell } from "@/components/Shell";
 import { ButtonLink, Kicker, PhotoTile } from "@/components/ui";
 import { FACTS, PRICE_PER_STUDENT, ROADMAP } from "@/lib/sample";
 import classroomFilm from "@/photos/classroom-film.jpg";
-import laptopLibrary from "@/photos/laptop-library.jpg";
 import piggyBank from "@/photos/piggy-bank.jpg";
 import readingFront from "@/photos/reading-front.jpg";
 import studentDesk from "@/photos/student-desk.jpg";
+import studentLaptop from "@/photos/student-laptop.jpg";
 import teacherHands from "@/photos/teacher-hands.jpg";
 import workshop from "@/photos/workshop.jpg";
 import heroKids from "./hero-kids.jpg";
@@ -54,7 +54,7 @@ export default function HomePage() {
 
       <section className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:py-20 lg:grid-cols-2 lg:items-center">
         <div className="relative aspect-[4/3] overflow-hidden rounded-3xl lg:aspect-auto lg:min-h-[460px]">
-          <Image src={laptopLibrary} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <Image src={studentLaptop} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-[50%_58%]" />
         </div>
         <div>
           <h2 className="font-display text-3xl leading-tight sm:text-4xl">One decision. Three ways out.</h2>
