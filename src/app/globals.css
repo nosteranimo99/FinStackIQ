@@ -32,7 +32,7 @@
   --color-muted: var(--muted);
   --color-faint: var(--faint);
   --font-sans: var(--font-body);
-  --font-display: var(--font-display);
+  --font-display: var(--font-body);
 }
 
 html,
@@ -47,8 +47,9 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-display), Georgia, serif;
-  letter-spacing: -0.01em;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 :focus-visible {
@@ -158,7 +159,7 @@ select.input {
   padding-right: 2.2rem;
 }
 .kicker {
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -249,4 +250,95 @@ select.input {
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* The hero photo from finstackiq.com sits behind the headline; the overlay keeps the type on purple. */
+.hero-overlay {
+  background:
+    linear-gradient(180deg, rgba(14, 9, 34, 0.55) 0%, rgba(14, 9, 34, 0.35) 45%, rgba(14, 9, 34, 0.97) 100%),
+    rgba(14, 9, 34, 0.45);
+}
+@media (min-width: 1024px) {
+  .hero-overlay {
+    background:
+      linear-gradient(90deg, rgba(14, 9, 34, 0.97) 0%, rgba(14, 9, 34, 0.93) 44%, rgba(14, 9, 34, 0.45) 70%, rgba(14, 9, 34, 0.6) 100%),
+      linear-gradient(180deg, rgba(14, 9, 34, 0.25) 0%, rgba(14, 9, 34, 0) 45%, rgba(14, 9, 34, 0.95) 100%);
+  }
+}
+
+/* ---------- Photo layouts, in the Pearson rhythm ---------- */
+/* An off-white band. Type flips to purple; teal stays for large accents only. */
+.light {
+  background: var(--ink);
+  color: var(--purple-950);
+}
+.light .text-muted {
+  color: rgba(14, 9, 34, 0.68);
+}
+.light .text-faint {
+  color: rgba(14, 9, 34, 0.45);
+}
+.light .kicker {
+  color: var(--purple-600);
+}
+.light .card,
+.light .card-2 {
+  background: #ffffff;
+  border-color: rgba(14, 9, 34, 0.1);
+}
+.light .border-line {
+  border-color: rgba(14, 9, 34, 0.12);
+}
+.light .btn-outline {
+  color: var(--purple-950);
+  border-color: var(--purple-950);
+}
+.light .btn-outline:hover:not(:disabled) {
+  background: rgba(14, 9, 34, 0.06);
+}
+.light .chip {
+  background: #ffffff;
+  border-color: rgba(14, 9, 34, 0.14);
+}
+
+/* A photo card: picture on top, a few words below, the whole card is the link. */
+.tile {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--purple-800);
+  border: 1px solid var(--purple-700);
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+.tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--teal-500);
+}
+.tile .photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--purple-700);
+}
+.tile .photo img {
+  transition: transform 600ms ease;
+}
+.tile:hover .photo img {
+  transform: scale(1.04);
+}
+
+/* A full-bleed photo band: the picture sits behind, the words stay on purple. */
+.band-overlay {
+  background: linear-gradient(90deg, rgba(14, 9, 34, 0.94) 0%, rgba(14, 9, 34, 0.78) 45%, rgba(14, 9, 34, 0.4) 100%);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--purple-600);
+  background: var(--purple-950);
+  padding: 0.45rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 600;
 }

@@ -1,3 +1,4 @@
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { DecisionLabel } from "@/lib/types";
@@ -15,7 +16,7 @@ export function Card({ children, className = "", tone = "card" }: { children: Re
 export function Stat({ label, value, sub, accent }: { label: string; value: ReactNode; sub?: ReactNode; accent?: boolean }) {
   return (
     <div className={`card-2 p-4 ${accent ? "teal-wash" : ""}`}>
-      <p className="text-[0.68rem] font-extrabold tracking-[0.16em] uppercase text-muted">{label}</p>
+      <p className="text-sm font-bold text-muted">{label}</p>
       <p className={`font-display mt-1 text-3xl leading-none ${accent ? "text-teal" : ""}`}>{value}</p>
       {sub ? <p className="mt-1.5 text-xs text-faint">{sub}</p> : null}
     </div>
@@ -128,6 +129,23 @@ export function ButtonLink({ href, children, variant = "primary", className = ""
   return (
     <Link href={href} className={`btn btn-${variant} ${size === "sm" ? "btn-sm" : ""} ${className}`}>
       {children}
+    </Link>
+  );
+}
+
+/** A photo on top, an eyebrow, a line or two, and a link. The whole card is the link. */
+export function PhotoTile({ eyebrow, title, body, href, cta, photo, alt = "" }: { eyebrow: string; title: string; body: string; href: string; cta: string; photo: StaticImageData; alt?: string }) {
+  return (
+    <Link href={href} className="tile">
+      <div className="photo">
+        <Image src={photo} alt={alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+      </div>
+      <div className="flex flex-1 flex-col p-6">
+        <p className="kicker">{eyebrow}</p>
+        <p className="font-display mt-2 text-2xl leading-tight">{title}</p>
+        <p className="mt-2 leading-relaxed text-muted">{body}</p>
+        <p className="mt-auto pt-5 font-bold text-teal">{cta} →</p>
+      </div>
     </Link>
   );
 }

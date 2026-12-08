@@ -172,11 +172,11 @@ export const FACTS = {
   genZScore: "38%",
 };
 
-export const ROADMAP = [
-  { when: "Now", what: "High-level preview on introductory calls with teachers.", done: true },
-  { when: "Early January 2027", what: "Free FinStack IQ beta opens for teacher testing with students. Feedback collection begins once teachers are testing.", done: false },
-  { when: "Spring 2027", what: "District licenses: $25 per student per year unlocks the full platform across a district.", done: false },
-  { when: "Before the 2027–28 school year", what: "Money Muvz, the interactive game, is developed and introduced in California.", done: false },
-  { when: "2027–28", what: "California high schools begin offering the AB 2927 personal finance course.", done: false },
-  { when: "Summer 2027 and beyond", what: "FinStack IQ Plus: a paid internship program for 11th and 12th graders in San Francisco and Oakland. Summer pilot of 100 students, then fall and spring internships for 200.", done: false },
+export const ROADMAP: { when: string; what: string; done: boolean; href?: string }[] = [
+  { when: "Now", what: "Previews on intro calls.", done: true },
+  { when: "Early January 2027", what: "Free teacher beta.", done: false },
+  { when: "Spring 2027", what: "District licenses.", done: false },
+  { when: "Before 2027–28", what: "Money Muvz, the game.", done: false },
+  { when: "2027–28", what: "California schools offer the course.", done: false },
+  { when: "Summer 2027 and beyond", what: "FinStack IQ Plus paid internships.", done: false, href: "/internships" },
 ];

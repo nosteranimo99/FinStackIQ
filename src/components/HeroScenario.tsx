@@ -32,11 +32,7 @@ export function HeroScenario() {
 
   return (
     <div className="card glow p-5 sm:p-6">
-      <div className="flex items-center justify-between">
-        <p className="kicker">A decision, not a quiz</p>
-        <span className="text-[0.68rem] font-extrabold tracking-[0.16em] uppercase text-faint">Try it</span>
-      </div>
-      <p className="font-display mt-3 text-xl leading-snug">{Q}</p>
+      <p className="font-display text-xl leading-snug">{Q}</p>
 
       {chosen === null ? (
         <div className="mt-5 grid gap-2">
@@ -49,20 +45,20 @@ export function HeroScenario() {
       ) : (
         <div className="mt-5 grid gap-3">
           <div className="card-2 p-4 slide-up">
-            <p className="text-[0.68rem] font-extrabold tracking-[0.16em] uppercase text-muted">You chose</p>
+            <p className="text-sm font-bold text-muted">You chose</p>
             <p className="mt-1 font-semibold">{chosen.text}</p>
-            <p className="mt-3 text-[0.68rem] font-extrabold tracking-[0.16em] uppercase text-muted">What happened</p>
+            <p className="mt-3 text-sm font-bold text-muted">What happened</p>
             <p className="mt-1 text-muted leading-relaxed">{chosen.outcome}</p>
           </div>
           <div className="flex gap-3 slide-up" style={{ animationDelay: "160ms" }}>
             <Monogram name="C" size={32} />
             <div className="card-2 teal-wash p-3.5 flex-1">
-              <p className="text-[0.68rem] font-extrabold tracking-[0.16em] uppercase text-teal">Coach</p>
+              <p className="text-sm font-bold text-teal">Coach</p>
               <p className="mt-1 text-sm leading-relaxed">{chosen.coach}</p>
             </div>
           </div>
           <div className="flex items-center justify-between pt-1">
-            <p className="text-xs text-faint">
+            <p className="text-sm text-muted">
               Decision score <span className="font-extrabold text-ink">{chosen.score}</span> · {chosen.score >= 80 ? "Strong" : chosen.score >= 50 ? "Solid" : "Risky"}
             </p>
             <button onClick={() => setPick(null)} className="text-sm font-bold text-teal hover:underline">
