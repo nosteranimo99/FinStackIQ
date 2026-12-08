@@ -2,218 +2,485 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { SEEDED_CLASS, seededStudents, useTeacher, type MockStudent } from "@/game/classroom";
-import { MISSIONS } from "@/game/content";
-import { useGameReady, useTeacherReady } from "@/game/hooks";
-import { useGame } from "@/game/store";
+import { PageHead, Shell } from "@/components/Shell";
+import { ButtonLink, Empty, Kicker, LabelBadge, Loading, Meter, Monogram, Stat, StatusBadge, Tabs } from "@/components/ui";
+import { LESSONS, labelFor, lessonById, topicById } from "@/lib/course";
+import { useReady } from "@/lib/hooks";
+import { BETA_WEEK, PRICE_PER_STUDENT, SAMPLE_CLASS, SAMPLE_STUDENTS } from "@/lib/sample";
+import { ago, daysSince, decisionScore, masteryFromResults, pct, statusFor, weakestTopics, type Status } from "@/lib/scoring";
+import { allClasses, useApp } from "@/lib/store";
+import type { ClassRoom, DecisionLabel, TopicId } from "@/lib/types";
 
-const SEEDED = seededStudents();
+type Tab = "dashboard" | "course" | "classes" | "beta";
 
-function ago(mins: number) {
-  if (mins < 60) return `${mins}m ago`;
-  if (mins < 60 * 24) return `${Math.floor(mins / 60)}h ago`;
-  return `${Math.floor(mins / 1440)}d ago`;
+interface Row {
+  id: string;
+  name: string;
+  status: Status;
+  weekDone: number;
+  weekAssigned: number;
+  score: number | null;
+  lastActiveDays: number;
+  mastery: Partial<Record<TopicId, number>>;
+  recent: { lessonId: string; daysAgo: number; label: DecisionLabel }[];
+  next: string;
+  live?: boolean;
 }
 
-/** Teacher Mode (Brief §35–37): create a class, get a join code, see progress. No grades, no rankings. */
-function Teacher() {
-  const classes = useTeacher((s) => s.classes);
-  const createClass = useTeacher((s) => s.createClass);
-  const g = useGame();
-  const [selected, setSelected] = useState(SEEDED_CLASS.code);
-  const [name, setName] = useState("");
-  const [fresh, setFresh] = useState<string | null>(null);
-  const all = [SEEDED_CLASS, ...classes];
-  const room = all.find((c) => c.code === selected) ?? SEEDED_CLASS;
+const shortTopic = (id: TopicId) => (id === "other" ? "Renting and buying" : topicById(id).name);
 
-  const live: MockStudent | null =
-    g.avatar && g.classCode === room.code
-      ? {
-          id: "live",
-          name: `${g.avatar.name} (this device)`,
-          completed: g.completedMissions,
-          ups: g.ups,
-          stack: g.stack,
-          ripple: g.ripple,
-          downs: g.events.filter((e) => e.type === "down_triggered").length,
-          recoveries: g.events.filter((e) => e.type === "recovery_completed").length,
-          enteredScamaland: g.events.some((e) => e.type === "scamland_entered"),
-          redFlags: g.scamRadar.length,
-          lastActiveMins: 0,
-          live: true,
-        }
-      : null;
-  const students = [...(room.seeded ? SEEDED : []), ...(live ? [live] : [])].sort((a, b) => a.name.localeCompare(b.name));
-  const hustleDone = students.filter((s) => s.completed.includes("your-next-move")).length;
-  const scam = students.filter((s) => s.enteredScamaland).length;
-  const sum = (k: "stack" | "ripple" | "ups") => students.reduce((a, s) => a + s[k], 0);
-  const plays = MISSIONS.map((m) => ({ m, n: students.filter((s) => s.completed.includes(m.id)).length })).sort((a, b) => b.n - a.n);
-  const maxPlays = Math.max(1, ...plays.map((p) => p.n));
+export default function TeacherPage() {
+  const ready = useReady();
+  const [tab, setTab] = useState<Tab>("dashboard");
+  const [code, setCode] = useState(SAMPLE_CLASS.code);
+  const classes = useApp((s) => s.classes);
+  const cls = allClasses(classes).find((c) => c.code === code) ?? SAMPLE_CLASS;
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!name.trim()) return;
-    const c = createClass(name.trim());
-    setSelected(c.code);
-    setFresh(c.code);
-    setName("");
-  };
+  if (!ready) {
+    return (
+      <Shell>
+        <Loading />
+      </Shell>
+    );
+  }
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-3 py-6 sm:px-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <Link href="/" className="text-sm font-bold text-muted hover:text-ink">
-            ← Money Muvz
-          </Link>
-          <h1 className="font-display text-3xl text-cyan sm:text-4xl">TEACHER MODE</h1>
-          <p className="text-muted">Lightweight beta. No grades, no rankings. Classes are stored in this browser for the demo.</p>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[1fr_320px]">
-        <div className="panel flex flex-wrap items-center gap-2 p-4">
-          <span className="text-xs font-black tracking-widest text-muted">CLASS</span>
-          {all.map((c) => (
-            <button
-              key={c.code}
-              type="button"
-              onClick={() => setSelected(c.code)}
-              className={`max-w-full rounded-xl border-2 px-3 py-2 text-left text-sm font-bold ${selected === c.code ? "border-cyan bg-cyan/10" : "border-line"}`}
-            >
-              {c.name}
-              <span className="ml-2 font-mono text-xs text-cyan">{c.code}</span>
-            </button>
-          ))}
-        </div>
-        <form onSubmit={submit} className="panel flex flex-col gap-2 p-4">
-          <label htmlFor="cls" className="text-xs font-black tracking-widest text-muted">
-            CREATE CLASS
+    <Shell>
+      <PageHead
+        kicker={`Teacher workspace · Week ${BETA_WEEK} of the beta preview`}
+        title={cls.name}
+        lead={`${cls.grade} · ${cls.school} · Class code ${cls.code}`}
+        right={
+          <label className="grid gap-1 text-xs font-bold text-muted">
+            Class
+            <select className="input min-w-56" value={code} onChange={(e) => setCode(e.target.value)}>
+              {allClasses(classes).map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.name} · {c.code}
+                </option>
+              ))}
+            </select>
           </label>
-          <div className="flex gap-2">
-            <input id="cls" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. 6th Grade · Period 2" maxLength={40} className="min-h-11 flex-1 rounded-xl border-2 border-line bg-bg px-3 font-semibold outline-none focus:border-cyan" />
-            <button type="submit" className="btn btn-primary min-h-11 px-4 py-2" disabled={!name.trim()}>
-              Create
-            </button>
-          </div>
-        </form>
+        }
+      />
+      <Tabs
+        tabs={[
+          { id: "dashboard", label: "Dashboard" },
+          { id: "course", label: "Course" },
+          { id: "classes", label: "Classes" },
+          { id: "beta", label: "Beta" },
+        ]}
+        value={tab}
+        onChange={setTab}
+      />
+      <div className="mt-8 pb-16">
+        {tab === "dashboard" ? <Dashboard cls={cls} /> : null}
+        {tab === "course" ? <Course cls={cls} /> : null}
+        {tab === "classes" ? (
+          <Classes
+            current={code}
+            onSelect={(c) => {
+              setCode(c);
+              setTab("dashboard");
+            }}
+          />
+        ) : null}
+        {tab === "beta" ? <Beta /> : null}
       </div>
+    </Shell>
+  );
+}
 
-      {fresh && fresh === room.code && (
-        <div className="panel pop-in flex flex-col items-center gap-1 border-cyan p-6 text-center">
-          <div className="text-xs font-black tracking-widest text-muted">JOIN CODE FOR {room.name.toUpperCase()}</div>
-          <div className="font-display text-6xl tracking-[0.3em] text-cyan">{room.code}</div>
-          <div className="text-muted">Students go to Money Muvz → I HAVE A JOIN CODE. No email needed.</div>
-        </div>
-      )}
+// ---------- Dashboard ----------
 
+function useRows(cls: ClassRoom): Row[] {
+  const student = useApp((s) => s.student);
+  const results = useApp((s) => s.results);
+  const assigned = useApp((s) => s.assigned[cls.code]) ?? [];
+
+  const rows: Row[] = cls.seeded ? SAMPLE_STUDENTS.map((s) => ({ ...s, status: statusFor(s.score, s.lastActiveDays) })) : [];
+
+  if (student && student.classCode === cls.code) {
+    const all = Object.entries(results).sort((a, b) => b[1].t - a[1].t);
+    const score = decisionScore(results);
+    const lastActiveDays = daysSince(all.length ? all[0][1].t : student.joinedAt);
+    const mastery = masteryFromResults(results);
+    const weak = weakestTopics(mastery, 1)[0];
+    const next =
+      all.length === 0
+        ? `${student.name} just joined and has not decided a scenario yet. Assign a lesson and the first score lands here.`
+        : `${student.name} has decided ${all.length} scenario${all.length === 1 ? "" : "s"}${weak ? `. Weakest so far: ${shortTopic(weak.topic)} (${weak.score})` : ""}. ${
+            score !== null && score < 50 ? "Two risky choices in a row is the moment for a two-minute check-in." : "The next assigned lesson is a good conversation starter."
+          }`;
+    rows.push({
+      id: "you",
+      name: `${student.name} (you)`,
+      live: true,
+      status: statusFor(score, lastActiveDays),
+      weekDone: assigned.filter((id) => results[id]).length,
+      weekAssigned: assigned.length,
+      score,
+      lastActiveDays,
+      mastery,
+      recent: all.slice(0, 3).map(([lessonId, r]) => ({ lessonId, daysAgo: daysSince(r.t), label: labelFor(r.score) })),
+      next,
+    });
+  }
+  return rows;
+}
+
+function Dashboard({ cls }: { cls: ClassRoom }) {
+  const rows = useRows(cls);
+  const [sel, setSel] = useState<string | null>(null);
+  const selected = rows.find((r) => r.id === sel) ?? rows[0];
+
+  if (rows.length === 0) {
+    return (
+      <Empty
+        title="No students yet"
+        body={`Share the class code ${cls.code}. Students appear here the moment they join, and every decision they make updates this page.`}
+        action={<ButtonLink href="/student">Open the student view</ButtonLink>}
+      />
+    );
+  }
+
+  const attention = rows.filter((r) => r.status === "attention").length;
+  const done = rows.reduce((a, r) => a + r.weekDone, 0);
+  const total = rows.reduce((a, r) => a + r.weekAssigned, 0);
+  const scored = rows.filter((r) => r.score !== null);
+  const avg = scored.length ? Math.round(scored.reduce((a, r) => a + (r.score ?? 0), 0) / scored.length) : null;
+  const activeToday = rows.filter((r) => r.lastActiveDays === 0).length;
+
+  return (
+    <div className="grid gap-6">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="panel p-4">
-          <div className="text-xs font-black tracking-widest text-muted">CLASS PROGRESS</div>
-          <div className="font-display text-3xl">{students.length} students</div>
-          <div className="text-sm font-semibold text-muted">
-            {hustleDone} completed Hustle Block · {scam} entered Scamaland
-          </div>
-        </div>
-        <div className="panel p-4">
-          <div className="text-xs font-black tracking-widest text-muted">CLASS STACK</div>
-          <div className="font-display text-3xl text-violet">{sum("stack").toLocaleString()}</div>
-          <div className="text-sm font-semibold text-muted">avg {students.length ? Math.round(sum("stack") / students.length) : 0} per student</div>
-        </div>
-        <div className="panel p-4">
-          <div className="text-xs font-black tracking-widest text-muted">CLASS RIPPLE</div>
-          <div className="font-display text-3xl text-cyan">{sum("ripple").toLocaleString()}</div>
-          <div className="text-sm font-semibold text-muted">community impact, all together</div>
-        </div>
-        <div className="panel p-4">
-          <div className="text-xs font-black tracking-widest text-muted">MOST PLAYED MISSIONS</div>
-          <ul className="mt-1 space-y-1">
-            {plays.slice(0, 4).map(({ m, n }) => (
-              <li key={m.id} className="text-xs">
-                <div className="flex justify-between font-bold">
-                  <span className="truncate">{m.title}</span>
-                  <span>{n}</span>
-                </div>
-                <div className="h-1.5 rounded-full bg-bg">
-                  <div className="h-full rounded-full bg-lime" style={{ width: `${(n / maxPlays) * 100}%` }} />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <Stat label="Needs attention" value={attention} sub={attention ? "Start here" : "Nobody today"} accent={attention > 0} />
+        <Stat label="Scenarios done" value={`${pct(done, total)}%`} sub={`${done} of ${total} this week`} />
+        <Stat label="Avg decision score" value={avg ?? "—"} sub={avg === null ? "No decisions yet" : labelFor(avg)} />
+        <Stat label="Active today" value={`${activeToday}/${rows.length}`} sub="Students who decided something today" />
       </div>
 
-      <section className="panel overflow-hidden">
-        <div className="flex items-center justify-between px-4 py-3">
-          <h2 className="font-display text-lg">STUDENTS</h2>
-          <span className="text-xs text-muted">Alphabetical · {room.seeded ? "mock students" : "students who joined on this device"}</span>
-        </div>
-        {students.length === 0 ? (
-          <p className="px-4 pb-6 text-muted">
-            No students yet. Share the code <span className="font-mono font-bold text-cyan">{room.code}</span>. In this demo, a student who joins from this same browser shows up here live.
-          </p>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-sm">
-              <thead className="bg-bg/60 text-left text-xs font-black tracking-widest text-muted">
-                <tr>
-                  <th className="px-4 py-2">STUDENT</th>
-                  <th className="px-2 py-2">MISSION PROGRESS</th>
-                  <th className="px-2 py-2 text-right">UP$</th>
-                  <th className="px-2 py-2 text-right">STACK</th>
-                  <th className="px-2 py-2 text-right">RIPPLE</th>
-                  <th className="px-2 py-2 text-right">DONE</th>
-                  <th className="px-4 py-2">ACTIVITY</th>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+        <div className="card self-start overflow-x-auto">
+          <table className="table w-full text-sm">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Status</th>
+                <th>This week</th>
+                <th>Score</th>
+                <th>Last active</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.id} className={`clickable ${selected?.id === r.id ? "selected" : ""}`} onClick={() => setSel(r.id)}>
+                  <td>
+                    <span className="flex items-center gap-2.5 font-semibold">
+                      <Monogram name={r.name} size={28} tone={r.live ? "teal" : "purple"} />
+                      {r.name}
+                    </span>
+                  </td>
+                  <td>
+                    <StatusBadge status={r.status} />
+                  </td>
+                  <td className="font-semibold">
+                    {r.weekDone}/{r.weekAssigned}
+                  </td>
+                  <td className="font-extrabold">{r.score ?? "—"}</td>
+                  <td className="text-muted">{ago(r.lastActiveDays)}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {students.map((s) => (
-                  <tr key={s.id} className={`border-t border-line/60 ${s.live ? "bg-lime/10" : ""}`}>
-                    <td className="px-4 py-2 font-bold">
-                      {s.name} {s.live && <span className="ml-1 rounded bg-lime px-1 text-[10px] font-black text-bg">LIVE</span>}
-                    </td>
-                    <td className="px-2 py-2">
-                      <div className="flex gap-1">
-                        {MISSIONS.map((m) => (
-                          <span
-                            key={m.id}
-                            title={m.title}
-                            className={`h-3 w-5 rounded-sm ${s.completed.includes(m.id) ? (m.world === "hustle" ? "bg-lime" : "bg-pink") : "bg-bg"}`}
-                          />
-                        ))}
-                      </div>
-                    </td>
-                    <td className="px-2 py-2 text-right font-mono">${s.ups}</td>
-                    <td className="px-2 py-2 text-right font-mono text-violet">{s.stack}</td>
-                    <td className="px-2 py-2 text-right font-mono text-cyan">{s.ripple}</td>
-                    <td className="px-2 py-2 text-right font-mono">{s.completed.length}/7</td>
-                    <td className="px-4 py-2 text-xs text-muted">
-                      {s.downs} DOWN$ · {s.recoveries} recovered · {s.redFlags} red flags · {s.live ? "now" : ago(s.lastActiveMins)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-        <div className="flex gap-4 px-4 py-3 text-xs text-muted">
-          <span>
-            <span className="mr-1 inline-block h-2 w-3 rounded-sm bg-lime" />
-            Hustle Block missions
-          </span>
-          <span>
-            <span className="mr-1 inline-block h-2 w-3 rounded-sm bg-pink" />
-            Scamaland missions
-          </span>
+              ))}
+            </tbody>
+          </table>
         </div>
-      </section>
+        {selected ? <StudentDetail row={selected} /> : null}
+      </div>
     </div>
   );
 }
 
-export default function TeacherPage() {
-  const a = useGameReady();
-  const b = useTeacherReady();
-  if (!a || !b) return <div className="flex min-h-dvh items-center justify-center font-display text-cyan">Loading…</div>;
-  return <Teacher />;
+function StudentDetail({ row }: { row: Row }) {
+  const notes = useApp((s) => s.notes[row.id]) ?? [];
+  const addNote = useApp((s) => s.addNote);
+  const [draft, setDraft] = useState("");
+  const weak = weakestTopics(row.mastery, 3);
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!draft.trim()) return;
+    addNote(row.id, draft);
+    setDraft("");
+  };
+
+  return (
+    <aside className="card p-5 grid gap-5 self-start">
+      <div className="flex items-center gap-3">
+        <Monogram name={row.name} size={44} tone={row.live ? "teal" : "purple"} />
+        <div className="flex-1">
+          <p className="font-display text-xl">{row.name}</p>
+          <p className="text-xs text-muted">Last active {ago(row.lastActiveDays).toLowerCase()}</p>
+        </div>
+        <StatusBadge status={row.status} />
+      </div>
+
+      <div>
+        <div className="flex items-end justify-between">
+          <p className="text-[0.68rem] font-extrabold tracking-[0.16em] uppercase text-muted">Decision score</p>
+          <p className="font-display text-3xl leading-none">{row.score ?? "—"}</p>
+        </div>
+        <Meter value={row.score ?? 0} className="mt-2" />
+      </div>
+
+      <div>
+        <p className="text-[0.68rem] font-extrabold tracking-[0.16em] uppercase text-muted">Topics to work on</p>
+        {weak.length === 0 ? <p className="mt-2 text-sm text-faint">No decisions yet.</p> : null}
+        <div className="mt-2 grid gap-2.5">
+          {weak.map((w) => (
+            <div key={w.topic}>
+              <div className="flex justify-between text-sm">
+                <span className="font-semibold">{shortTopic(w.topic)}</span>
+                <span className="font-extrabold">{w.score}</span>
+              </div>
+              <Meter value={w.score} className="mt-1" animate={false} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <p className="text-[0.68rem] font-extrabold tracking-[0.16em] uppercase text-muted">Recent decisions</p>
+        {row.recent.length === 0 ? <p className="mt-2 text-sm text-faint">Nothing yet.</p> : null}
+        <ul className="mt-2 grid gap-2">
+          {row.recent.map((d) => {
+            const l = lessonById(d.lessonId);
+            if (!l) return null;
+            return (
+              <li key={d.lessonId} className="card-2 flex items-center gap-3 p-3">
+                <div className="min-w-0 flex-1">
+                  <Link href={`/teacher/lessons/${l.id}`} className="block truncate text-sm font-semibold hover:underline">
+                    {l.question}
+                  </Link>
+                  <p className="text-xs text-muted">
+                    {topicById(l.topic).name} · {ago(d.daysAgo)}
+                  </p>
+                </div>
+                <LabelBadge label={d.label} />
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div className="card-2 teal-wash p-4">
+        <p className="text-[0.68rem] font-extrabold tracking-[0.16em] uppercase text-teal">Suggested next step</p>
+        <p className="mt-1.5 text-sm leading-relaxed">{row.next}</p>
+      </div>
+
+      <form onSubmit={submit} className="grid gap-2">
+        <label className="text-[0.68rem] font-extrabold tracking-[0.16em] uppercase text-muted" htmlFor={`note-${row.id}`}>
+          Note a nudge
+        </label>
+        <textarea id={`note-${row.id}`} className="input" value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="Talked after class. Will retry the Banking lesson Thursday." />
+        <button type="submit" className="btn btn-primary btn-sm justify-self-start" disabled={!draft.trim()}>
+          Save note
+        </button>
+        {notes.length ? (
+          <ul className="mt-2 grid gap-2">
+            {[...notes].reverse().map((n) => (
+              <li key={n.t} className="text-sm text-muted">
+                <span className="text-xs text-faint">{new Date(n.t).toLocaleDateString("en-US", { month: "short", day: "numeric" })} · </span>
+                {n.text}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </form>
+    </aside>
+  );
+}
+
+// ---------- Course ----------
+
+function Course({ cls }: { cls: ClassRoom }) {
+  const assigned = useApp((s) => s.assigned[cls.code]) ?? [];
+  const toggle = useApp((s) => s.toggleAssigned);
+
+  return (
+    <div>
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 className="font-display text-2xl">The course</h2>
+          <p className="mt-1 text-sm text-muted">Thirteen lessons for the thirteen subjects in Ed Code 51284.5. Every lesson is 45 minutes and the same shape, so any of them can be taught tomorrow.</p>
+        </div>
+        <p className="text-sm font-bold text-teal">
+          {assigned.length} of {LESSONS.length} assigned to {cls.name}
+        </p>
+      </div>
+      <ol className="mt-5 grid gap-2">
+        {LESSONS.map((l) => {
+          const t = topicById(l.topic);
+          const on = assigned.includes(l.id);
+          return (
+            <li key={l.id} className={`card-2 flex flex-col gap-3 p-4 sm:flex-row sm:items-center ${on ? "teal-wash" : ""}`}>
+              <span className="font-display w-8 text-2xl text-teal">{t.n}</span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[0.68rem] font-extrabold tracking-[0.16em] uppercase text-muted">{t.name}</p>
+                <Link href={`/teacher/lessons/${l.id}`} className="font-display text-lg hover:underline">
+                  {l.title}
+                </Link>
+                <p className="text-sm text-muted">
+                  {l.question} · {l.minutes} min
+                </p>
+              </div>
+              <div className="flex shrink-0 gap-2">
+                <button onClick={() => toggle(cls.code, l.id)} className={`btn btn-sm ${on ? "btn-primary" : "btn-outline"}`} aria-pressed={on}>
+                  {on ? "Assigned" : "Assign"}
+                </button>
+                <ButtonLink href={`/teacher/lessons/${l.id}`} size="sm" variant="ghost">
+                  Open
+                </ButtonLink>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+// ---------- Classes ----------
+
+function Classes({ current, onSelect }: { current: string; onSelect: (code: string) => void }) {
+  const classes = useApp((s) => s.classes);
+  const student = useApp((s) => s.student);
+  const createClass = useApp((s) => s.createClass);
+  const [name, setName] = useState("");
+  const [school, setSchool] = useState("");
+  const [grade, setGrade] = useState("Grade 11");
+  const [created, setCreated] = useState<ClassRoom | null>(null);
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!name.trim()) return;
+    const room = createClass(name, school || "Your school", grade);
+    setCreated(room);
+    setName("");
+    setSchool("");
+  };
+
+  const count = (c: ClassRoom) => (c.seeded ? SAMPLE_STUDENTS.length : 0) + (student?.classCode === c.code ? 1 : 0);
+
+  return (
+    <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <h2 className="font-display text-2xl">Your classes</h2>
+        <p className="mt-1 text-sm text-muted">Each class has a code. Students enter it once; no accounts to set up.</p>
+        <ul className="mt-5 grid gap-2">
+          {allClasses(classes).map((c) => (
+            <li key={c.code} className={`card-2 flex flex-wrap items-center gap-4 p-4 ${c.code === current ? "teal-wash" : ""}`}>
+              <div className="min-w-0 flex-1">
+                <p className="font-display text-lg">{c.name}</p>
+                <p className="text-sm text-muted">
+                  {c.grade} · {c.school} · {count(c)} student{count(c) === 1 ? "" : "s"}
+                  {c.seeded ? " · sample" : ""}
+                </p>
+              </div>
+              <span className="font-display text-2xl tracking-[0.2em] text-teal">{c.code}</span>
+              <button onClick={() => onSelect(c.code)} className="btn btn-ghost btn-sm">
+                {c.code === current ? "Selected" : "Open"}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <form onSubmit={submit} className="card grid gap-4 p-6 self-start">
+        <div>
+          <Kicker>New class</Kicker>
+          <h2 className="font-display mt-1 text-2xl">Create a class</h2>
+        </div>
+        <label className="grid gap-1.5 text-sm font-bold">
+          Class name
+          <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Period 5 · Personal Finance" />
+        </label>
+        <label className="grid gap-1.5 text-sm font-bold">
+          School
+          <input className="input" value={school} onChange={(e) => setSchool(e.target.value)} placeholder="Your high school" />
+        </label>
+        <label className="grid gap-1.5 text-sm font-bold">
+          Grade
+          <select className="input" value={grade} onChange={(e) => setGrade(e.target.value)}>
+            {["Grade 9", "Grade 10", "Grade 11", "Grade 12", "Mixed grades"].map((g) => (
+              <option key={g}>{g}</option>
+            ))}
+          </select>
+        </label>
+        <button type="submit" className="btn btn-primary" disabled={!name.trim()}>
+          Create and get a code
+        </button>
+        {created ? (
+          <div className="card-2 teal-wash p-4 pop-in">
+            <p className="text-[0.68rem] font-extrabold tracking-[0.16em] uppercase text-teal">Class code</p>
+            <p className="font-display mt-1 text-4xl tracking-[0.25em]">{created.code}</p>
+            <p className="mt-2 text-sm text-muted">Write it on the board. Students join at the Student tab, and the dashboard fills in as they decide.</p>
+            <button type="button" onClick={() => onSelect(created.code)} className="btn btn-outline btn-sm mt-3">
+              Open {created.name}
+            </button>
+          </div>
+        ) : null}
+      </form>
+    </div>
+  );
+}
+
+// ---------- Beta ----------
+
+function Beta() {
+  return (
+    <div className="grid gap-6">
+      <div className="grid gap-4 lg:grid-cols-2">
+        <section className="card p-6">
+          <Kicker>Free for teachers</Kicker>
+          <h2 className="font-display mt-2 text-2xl">The beta opens in early January 2027.</h2>
+          <ul className="mt-4 grid gap-2 text-muted">
+            <li>· The full 13-lesson course, every lesson ready to teach.</li>
+            <li>· Class codes and this dashboard for your classes.</li>
+            <li>· The coach for your students, in every scenario.</li>
+          </ul>
+          <p className="mt-5 text-sm text-muted">We will begin gathering your feedback in January, once you are testing the platform with your students.</p>
+        </section>
+        <section className="card teal-wash p-6">
+          <Kicker>District license</Kicker>
+          <h2 className="font-display mt-2 text-2xl">${PRICE_PER_STUDENT} per student per year unlocks the full platform.</h2>
+          <ul className="mt-4 grid gap-2 text-muted">
+            <li>· Every teacher and student in the district.</li>
+            <li>· District-level reporting across schools.</li>
+            <li>· Rostering, support and new features as they ship.</li>
+          </ul>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <ButtonLink href="/district">See the district view</ButtonLink>
+          </div>
+        </section>
+      </div>
+      <section className="card-2 p-6">
+        <Kicker>How the free beta becomes a district</Kicker>
+        <ol className="mt-4 grid gap-3 sm:grid-cols-3">
+          {[
+            ["1", "A teacher starts free", "Creates a class, assigns lessons, sees the dashboard fill in."],
+            ["2", "The school notices", "Three or four teachers on the platform is a pipeline the district can see."],
+            ["3", "The district licenses", "One yearly license per student covers every class, every school."],
+          ].map(([n, t, b]) => (
+            <li key={n} className="flex gap-3">
+              <span className="font-display text-3xl text-teal leading-none">{n}</span>
+              <div>
+                <p className="font-semibold">{t}</p>
+                <p className="mt-1 text-sm text-muted">{b}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+  );
 }

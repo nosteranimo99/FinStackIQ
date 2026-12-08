@@ -1,17 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Bungee, Outfit } from "next/font/google";
+import { Outfit, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
-const display = Bungee({ variable: "--font-display", weight: "400", subsets: ["latin"] });
+const display = Playfair_Display({ variable: "--font-display", subsets: ["latin"], weight: ["500", "600", "700"] });
 const body = Outfit({ variable: "--font-body", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Money Muvz · FinStack IQ",
-  description: "Money Muvz: a learn-by-doing financial-life game for grades 6–8. Create. Earn. Own.",
+  title: "FinStack IQ · Ready-to-teach personal finance for high school",
+  description:
+    "FinStack IQ is a ready-to-teach, AI-powered personal finance course for high school. Students learn by making real money decisions and seeing the consequences. Teachers start free. Districts license the full platform.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#100d22",
+  themeColor: "#0e0922",
   width: "device-width",
   initialScale: 1,
 };
