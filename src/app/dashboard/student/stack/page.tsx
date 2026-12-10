@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/dash/Icon";
 import { Meter, StatusPill } from "@/components/dash/ui";
-import { MODULES, VIDEOS, levelName, lessonCode, lessonsIn } from "@/lib/dash/content";
+import { CORE_MODULES as MODULES, PATHWAYS, VIDEOS, levelName, lessonCode, lessonsIn } from "@/lib/dash/content";
 import { useDash } from "@/lib/dash/store";
 
 export default function MyStack() {
@@ -13,9 +13,9 @@ export default function MyStack() {
     <>
       <header className="page-head">
         <div className="page-head__text">
-          <span className="eyebrow">Personal finance · Banking, Budgeting and Get Hired</span>
+          <span className="eyebrow">Personal finance · 13 modules</span>
           <h1 className="page-title">My Stack</h1>
-          <p className="page-lede">One block per lesson. Finish every lesson in a module and its post-test to earn the badge.</p>
+          <p className="page-lede">One block per lesson. Banking and Budgeting are open now; the other 11 modules unlock as your class reaches them.</p>
         </div>
       </header>
       <div className="layout-60">
@@ -29,7 +29,7 @@ export default function MyStack() {
                 <div className="stack-y" style={{ gap: 8 }}>
                   <div className="row" style={{ justifyContent: "space-between" }}>
                     <h2 id={`s-${m.id}`} style={{ fontSize: 22 }}>
-                      {m.title}
+                      {m.n}. {m.title}
                     </h2>
                     <span className="num small">
                       {done}/{ls.length}
@@ -52,7 +52,7 @@ export default function MyStack() {
                         <span className="stack-y" style={{ gap: 2 }}>
                           <span className="course-block__title">{l.title}</span>
                           <span className="course-block__meta">
-                            {r?.done ? `${levelName(r.level)} · ${r.score ?? "–"}%` : `${l.mins} min · video ${VIDEOS[l.id]?.dur ?? ""}`}
+                            {r?.done ? `${levelName(r.level)} · ${r.score ?? "–"}%` : `Video ${VIDEOS[l.id]?.dur ?? ""}`}
                           </span>
                         </span>
                         <span className="course-block__end">
@@ -74,6 +74,27 @@ export default function MyStack() {
               </section>
             );
           })}
+          <section className="stack-y" style={{ gap: 10 }} aria-labelledby="s-locked">
+            <h2 id="s-locked" style={{ fontSize: 22 }}>
+              Coming up
+            </h2>
+            <div className="stack-y" style={{ gap: 4 }}>
+              {PATHWAYS.filter((p) => p.n > 2).map((p) => (
+                <div key={p.id} className="course-block is-locked" aria-disabled="true">
+                  <span className="course-block__n">{String(p.n).padStart(2, "0")}</span>
+                  <span className="stack-y" style={{ gap: 2 }}>
+                    <span className="course-block__title">{p.title}</span>
+                    <span className="course-block__meta">{p.desc}</span>
+                  </span>
+                  <span className="course-block__end">
+                    <span className="status-pill status-pill--locked">
+                      Locked
+                    </span>
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
         </div>
         <aside className="col">
           {MODULES.filter((m) => tests[`${m.id}:pre`] != null).map((m) => {
@@ -106,7 +127,7 @@ export default function MyStack() {
               </span>
               <div>
                 <strong>Badges and credentials</strong>
-                <div className="small muted">Bank Smart and Budget Builder earned</div>
+                <div className="small muted">Bank Smart earned · Budget Builder next</div>
               </div>
             </div>
           </Link>

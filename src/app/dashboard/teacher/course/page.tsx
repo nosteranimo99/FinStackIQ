@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/dash/Icon";
 import { Meter } from "@/components/dash/ui";
-import { MODULES, PREP, lessonCode, lessonsIn } from "@/lib/dash/content";
+import { CORE_MODULES, PREP, lessonCode, lessonsIn } from "@/lib/dash/content";
 import { lessonStats, moduleStats } from "@/lib/dash/stats";
 
 export default function CoursePage() {
@@ -12,20 +12,20 @@ export default function CoursePage() {
       <header className="page-head">
         <div className="page-head__text">
           <span className="eyebrow">Course map</span>
-          <h1 className="page-title">Banking, Budgeting and Get Hired</h1>
+          <h1 className="page-title">Banking and Budgeting</h1>
           <p className="page-lede">
             Every 60-minute lesson is ready to teach: a 3-minute prep video, talking points, a student video, a team challenge,
             online practice on three levels and an exit ticket.
           </p>
         </div>
       </header>
-      {MODULES.map((m) => {
+      {CORE_MODULES.map((m) => {
         const s = moduleStats(m.id);
         return (
           <section key={m.id} className="card" aria-labelledby={`m-${m.id}`}>
             <div className="card__head" style={{ borderLeft: `4px solid ${m.color}` }}>
               <div className="stack-y" style={{ gap: 4 }}>
-                <span className="eyebrow">{m.id === "internships" ? "Bonus class · ages 16+" : `Module ${m.n}`}</span>
+                <span className="eyebrow">Module {m.n}</span>
                 <h2 id={`m-${m.id}`}>{m.title}</h2>
                 <span className="small muted">{m.blurb}</span>
               </div>

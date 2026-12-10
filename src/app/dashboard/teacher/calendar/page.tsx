@@ -6,7 +6,7 @@ import { Icon } from "@/components/dash/Icon";
 import { Notice, StatusPill } from "@/components/dash/ui";
 import {
   CLASSES,
-  MODULES,
+  CORE_MODULES,
   TODAY,
   TOTAL_DAYS,
   buildCalendar,
@@ -122,11 +122,11 @@ export default function CalendarPage() {
     <>
       <header className="page-head">
         <div className="page-head__text">
-          <span className="eyebrow">{cls.name} · Banking, Budgeting and Get Hired</span>
+          <span className="eyebrow">{cls.name} · Banking and Budgeting</span>
           <h1 className="page-title">Course calendar</h1>
           <p className="page-lede">
             {TOTAL_DAYS} school days, {fmtDate(cal[0].date)} to {fmtDate(cal[cal.length - 1].date)}. Skip a date and the rest of
-            the course moves one school day later. Holidays are already blocked out.
+            the course moves one school day later. Holidays are already blocked out. Get Hired runs separately, outside the calendar.
           </p>
         </div>
         <div className="page-actions">
@@ -149,7 +149,7 @@ export default function CalendarPage() {
           </span>
           <select className="input" style={{ width: 300, minHeight: 40 }} value={filter} onChange={(e) => setFilter(e.target.value as ModuleId | "")}>
             <option value="">All modules</option>
-            {MODULES.map((m) => (
+            {CORE_MODULES.map((m) => (
               <option key={m.id} value={m.id}>
                 {m.n}. {m.title}
               </option>
@@ -158,7 +158,7 @@ export default function CalendarPage() {
         </label>
         <span className="spacer" />
         <span className="row small muted" style={{ gap: 16 }}>
-          {MODULES.map((m) => (
+          {CORE_MODULES.map((m) => (
             <span key={m.id} className="row" style={{ gap: 6 }}>
               <i className="course-dot" style={{ "--c": m.color } as React.CSSProperties} />
               {m.short}

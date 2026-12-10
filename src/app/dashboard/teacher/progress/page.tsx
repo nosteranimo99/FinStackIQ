@@ -3,8 +3,8 @@
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/dash/Icon";
 import { Meter, StatusPill, initials } from "@/components/dash/ui";
-import { MODULES, ROSTER, levelName, lessonById, lessonCode, type RosterStudent } from "@/lib/dash/content";
-import { STATUS, lowLessons, moduleStats, studentModulePct, testAverages } from "@/lib/dash/stats";
+import { CORE_MODULES as MODULES, ROSTER, levelName, lessonById, lessonCode, type RosterStudent } from "@/lib/dash/content";
+import { STATUS, lowLessons, studentModulePct, testAverages } from "@/lib/dash/stats";
 
 type Filter = "all" | RosterStudent["status"];
 
@@ -18,8 +18,8 @@ export default function ProgressPage() {
   );
   const onTrack = ROSTER.filter((s) => s.status === "ok" || s.status === "ahead").length;
   const support = ROSTER.length - onTrack;
-  const pre = Math.round((testAverages("banking").pre + testAverages("budgeting").pre) / 2);
-  const post = Math.round(((testAverages("banking").post ?? 0) + (testAverages("budgeting").post ?? 0)) / 2);
+  const bank = testAverages("banking");
+  const budg = testAverages("budgeting");
   const sel = ROSTER.find((s) => s.id === open);
 
   return (
@@ -34,19 +34,14 @@ export default function ProgressPage() {
 
       <div className="stat-row">
         <div className="stat-tile">
-          <span className="stat-tile__label">Pre-test avg</span>
-          <span className="stat-tile__value">{pre}%</span>
-        </div>
-        <div className="stat-tile">
-          <span className="stat-tile__label">Post-test avg</span>
-          <span className="stat-tile__value">{post}%</span>
-        </div>
-        <div className="stat-tile">
-          <span className="stat-tile__label">Growth</span>
+          <span className="stat-tile__label">Banking: pre → post</span>
           <span className="stat-tile__value">
-            +{post - pre}
-            <span className="delta-chip">pts</span>
+            {bank.pre}% → {bank.post}%<span className="delta-chip">+{(bank.post ?? 0) - bank.pre}</span>
           </span>
+        </div>
+        <div className="stat-tile">
+          <span className="stat-tile__label">Budgeting: pre-test</span>
+          <span className="stat-tile__value">{budg.pre}%</span>
         </div>
         <div className="stat-tile">
           <span className="stat-tile__label">On track</span>
@@ -57,55 +52,6 @@ export default function ProgressPage() {
           <span className="stat-tile__value">{support}</span>
         </div>
       </div>
-
-      <section className="card" aria-labelledby="g-h">
-        <div className="card__head">
-          <h2 id="g-h">Growth by module</h2>
-          <div className="chart-legend">
-            <span>
-              <i style={{ background: "var(--line-2)" }} />
-              Pre-test
-            </span>
-            <span>
-              <i style={{ background: "var(--brand-blue)" }} />
-              Post-test
-            </span>
-          </div>
-        </div>
-        <div className="card__body stack-y" style={{ gap: 20 }}>
-          {MODULES.map((m) => {
-            const t = testAverages(m.id);
-            const s = moduleStats(m.id);
-            return (
-              <div key={m.id} className="stack-y" style={{ gap: 8 }}>
-                <div className="row" style={{ justifyContent: "space-between" }}>
-                  <strong style={{ fontWeight: 600 }}>{m.title}</strong>
-                  <span className="small muted">
-                    {t.post ? (
-                      <>
-                        <span className="num">{t.pre}%</span> → <span className="num">{t.post}%</span> ·{" "}
-                      </>
-                    ) : (
-                      <>
-                        Pre-test <span className="num">{t.pre}%</span> · post-test after the mock interview ·{" "}
-                      </>
-                    )}
-                    {s.finished} of {s.n} finished
-                  </span>
-                </div>
-                <div className="stack-y" style={{ gap: 4 }}>
-                  <Meter pct={t.pre} color="var(--line-2)" label={`${m.title} pre-test average`} />
-                  <Meter pct={t.post ?? 0} color="var(--brand-blue)" label={`${m.title} post-test average`} />
-                  <Meter pct={s.completion} color={m.color} label={`${m.title} lessons complete`} />
-                </div>
-              </div>
-            );
-          })}
-          <p className="chart-summary small muted">
-            Bars, top to bottom: pre-test, post-test, and share of lessons the class has finished.
-          </p>
-        </div>
-      </section>
 
       <section className="stack-y" style={{ gap: 12 }} aria-labelledby="t-h">
         <div className="section-head" style={{ margin: 0 }}>
@@ -200,7 +146,7 @@ export default function ProgressPage() {
               <div className="stack-y" style={{ gap: 6 }}>
                 <span className="eyebrow">Lesson scores</span>
                 <ul className="list">
-                  {Object.entries(sel.scores).map(([id, v]) => {
+                  {Object.entries(sel.scores).filter(([id]) => lessonById(id)?.pw !== "internships").map(([id, v]) => {
                     const l = lessonById(id)!;
                     return (
                       <li key={id}>

@@ -27,7 +27,7 @@ export function lessonStats(id: string) {
 
 /** Pre/post test averages per module (fictional, deterministic). */
 export function testAverages(pw: ModuleId) {
-  const base = { banking: [48, 84], budgeting: [41, 79], internships: [36, 0] }[pw];
+  const base = { banking: [48, 84], budgeting: [41, 0], internships: [36, 0] }[pw];
   return { pre: base[0], post: base[1] || null };
 }
 

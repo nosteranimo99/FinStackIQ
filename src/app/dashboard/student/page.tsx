@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { Icon } from "@/components/dash/Icon";
 import { Meter, Notice, StackMeter, StatusPill } from "@/components/dash/ui";
-import { ALL_IDS, CORE_IDS, STUDENT_ME, TEACHER, TODAY, buildCalendar, fmtDate, lessonById, lessonsIn, moduleById } from "@/lib/dash/content";
+import { CORE_IDS, STUDENT_ME, TEACHER, TODAY, buildCalendar, fmtDate, lessonById, lessonsIn, moduleById } from "@/lib/dash/content";
 import { useDash } from "@/lib/dash/store";
 
 export default function StudentToday() {
@@ -115,30 +115,20 @@ export default function StudentToday() {
                   <span className="hint">{fmtDate(d.date, { weekday: "short" })}</span>
                 </li>
               ))}
-              <li>
-                <Icon name="briefcase" />
-                <div style={{ flex: 1 }}>
-                  <Link className="list__main" href="/dashboard/student/get-hired">
-                    Browse internships on the job board
-                  </Link>
-                  <div className="small muted">Summer 2027 pilot · SF and Oakland · ages 16+</div>
-                </div>
-                <span className="hint">Any time</span>
-              </li>
             </ul>
           </section>
         </div>
         <aside className="col">
           <Link className="card card-link" href="/dashboard/student/stack">
             <div className="card__body" style={{ display: "flex", gap: 20, alignItems: "flex-end" }}>
-              <StackMeter total={ALL_IDS.length} done={coreDone + ghDone} current={coreDone + ghDone} partial={40} />
+              <StackMeter total={CORE_IDS.length} done={coreDone} current={coreDone} partial={40} />
               <div className="stack-y" style={{ gap: 6 }}>
                 <span className="eyebrow">My Stack</span>
                 <span className="num" style={{ fontSize: 32, lineHeight: 1 }}>
-                  {coreDone + ghDone}
-                  <span className="muted" style={{ fontSize: 20 }}> of {ALL_IDS.length}</span>
+                  {coreDone}
+                  <span className="muted" style={{ fontSize: 20 }}> of {CORE_IDS.length}</span>
                 </span>
-                <span className="small muted">lessons stacked</span>
+                <span className="small muted">Banking and Budgeting lessons stacked</span>
               </div>
             </div>
           </Link>

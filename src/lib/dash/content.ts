@@ -94,6 +94,7 @@ interface Raw {
   lessonStandards: Record<string, { ca: string[]; ns: string[] }>;
   prompts: { pw: string; type: string; text: string; lesson?: string }[];
   roster: RosterStudent[];
+  pathways: { id: string; n: number; title: string; desc: string; days: number }[];
 }
 
 const data = raw as unknown as Raw;
@@ -112,6 +113,8 @@ export const STANDARDS = data.standards;
 export const LESSON_STANDARDS = data.lessonStandards;
 export const PROMPTS = data.prompts;
 export const ROSTER = data.roster;
+/** The 13 graduation modules. Only Banking and Budgeting are open in this demo. */
+export const PATHWAYS = data.pathways;
 
 export const MODULES: { id: ModuleId; n: string; title: string; short: string; color: string; tint: string; blurb: string }[] = [
   {
@@ -142,6 +145,9 @@ export const MODULES: { id: ModuleId; n: string; title: string; short: string; c
     blurb: "Résumé, job search, work permits, interviews, paychecks and a mock interview. Ages 16+.",
   },
 ];
+
+/** Modules on the course calendar. Get Hired is a separate bonus feature. */
+export const CORE_MODULES = MODULES.filter((m) => m.id !== "internships");
 
 export const moduleById = (id: ModuleId) => MODULES.find((m) => m.id === id)!;
 export const lessonById = (id: string) => LESSONS.find((l) => l.id === id);
@@ -216,12 +222,6 @@ const PLAN: Plan[] = [
   { kind: "lesson", lesson: "g5", title: "", module: "budgeting" },
   { kind: "lab", title: "My Money Plan presentations", module: "budgeting" },
   { kind: "review", title: "Budgeting review and post-test", module: "budgeting" },
-  ...LESSONS.filter((l) => l.pw === "internships").map(
-    (l): Plan => ({ kind: "lesson", lesson: l.id, title: "", module: "internships" }),
-  ),
-  { kind: "lab", title: "Mock interviews", module: "internships" },
-  { kind: "review", title: "Get Hired post-test and credential", module: "internships" },
-  { kind: "lab", title: "Internship applications on the job board", module: "internships" },
 ];
 
 const NO_SCHOOL: Record<string, string> = {
@@ -250,7 +250,7 @@ export const parseISO = (s: string) => new Date(s + "T12:00:00");
 /** Lays the course plan onto school days, skipping holidays and teacher-skipped dates. */
 export function buildCalendar(skips: Record<string, string> = {}): CalDay[] {
   const out: CalDay[] = [];
-  const d = parseISO("2026-11-16");
+  const d = parseISO("2026-11-19");
   let i = 0;
   while (i < PLAN.length) {
     const wd = d.getDay();

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/dash/Icon";
 import { VideoPlayer } from "@/components/dash/ui";
-import { FREE_RES, MODULES, PREP, STANDARDS, lessonCode, lessonsIn } from "@/lib/dash/content";
+import { CORE_MODULES as MODULES, FREE_RES, PREP, STANDARDS, lessonCode, lessonsIn } from "@/lib/dash/content";
 
 export default function ResourcesPage() {
   const [playing, setPlaying] = useState<string>("b1");

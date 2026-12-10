@@ -29,10 +29,10 @@ One FinStack IQ dashboard for teachers and students, in the Dr. Dapper design sy
 | Route | What it is |
 | --- | --- |
 | `/dashboard/teacher` | Today: the day's lesson with the 60-minute segment bar, Start lesson (opens practice for students), this week, class progress by module, students who need you. |
-| `/dashboard/teacher/calendar` | Course calendar ported from Dr. Dapper: 24 school days, Nov 16 to Jan 7, holidays blocked, "Skip date" shifts the rest of the course. |
-| `/dashboard/teacher/lessons/[id]` | Lesson prep: 3-minute prep video with captions and transcript, talking points, segment plan with a teaching vs. practice slider, materials, real-world sources, discussion prompts, answer key on three levels. |
+| `/dashboard/teacher/calendar` | Course calendar ported from Dr. Dapper, Banking and Budgeting only: 13 school days, Nov 19 to Dec 14, holidays blocked, "Skip date" shifts the rest of the course. Get Hired is a separate bonus feature, not on the calendar. |
+| `/dashboard/teacher/lessons/[id]` | Lesson prep: 3-minute prep video with captions and transcript, what students will learn, talking points, class questions, materials and sources, team task, and a collapsible answer key. |
 | `/dashboard/teacher/course`, `/progress`, `/assessments`, `/resources`, `/get-hired` | Course map, class progress bars and roster, pre/post tests, all prep videos and free resources, and the Get Hired bonus class with the internship dashboard (School view). |
-| `/dashboard/student` | Today, My Stack, lessons with student videos and knowledge checks, Money Tools (Stack First paycheck split), Get Hired (lessons, mock interview, internship job board), Me (badges). |
+| `/dashboard/student` | Today, My Stack (Banking and Budgeting open, the other 11 of 13 modules locked), lessons with student videos and knowledge checks, Money Tools (Stack First paycheck split), Me (badges). Get Hired (lessons, mock interview, internship job board) is linked from Today. |
 
 Content comes from the FinStack IQ slice export: `src/lib/dash/slice.json` (Banking, Budgeting and Get Hired lessons, tests, sources, demo roster) and the videos in `public/media`. The internship dashboard is the uploaded HTML, served from `public/get-hired/index.html` and embedded in an iframe. Dashboard progress is saved in this browser under `finstackiq:dashboard:v1`.
 

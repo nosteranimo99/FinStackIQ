@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Meter } from "@/components/dash/ui";
-import { MODULES, TESTS, type ModuleId } from "@/lib/dash/content";
+import { CORE_MODULES as MODULES, TESTS, type ModuleId } from "@/lib/dash/content";
 import { testAverages } from "@/lib/dash/stats";
 
 export default function AssessmentsPage() {

@@ -11,7 +11,6 @@ const TABS = [
   { href: "/dashboard/student", label: "Today", icon: "today", exact: true },
   { href: "/dashboard/student/stack", label: "My Stack", icon: "course" },
   { href: "/dashboard/student/tools", label: "Money Tools", icon: "calc" },
-  { href: "/dashboard/student/get-hired", label: "Get Hired", icon: "briefcase" },
   { href: "/dashboard/student/me", label: "Me", icon: "me" },
 ];
 

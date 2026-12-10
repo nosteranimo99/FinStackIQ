@@ -6,7 +6,7 @@ import { Icon } from "@/components/dash/Icon";
 import { Meter, SegmentBar, StatusPill } from "@/components/dash/ui";
 import {
   CLASSES,
-  MODULES,
+  CORE_MODULES,
   PREP,
   ROSTER,
   TEACHER,
@@ -174,7 +174,7 @@ export default function TeacherToday() {
               </Link>
             </div>
             <div className="card__body stack-y" style={{ gap: 20 }}>
-              {MODULES.map((m) => {
+              {CORE_MODULES.map((m) => {
                 const s = moduleStats(m.id);
                 return (
                   <div key={m.id} className="stack-y" style={{ gap: 8 }}>
@@ -238,10 +238,10 @@ export default function TeacherToday() {
             <div className="card__body stack-y" style={{ gap: 10 }}>
               <span className="eyebrow">Bonus class · 16+</span>
               <h3 id="gh-h" style={{ fontSize: 20 }}>
-                Get Hired starts today
+                Get Hired
               </h3>
               <p className="small">
-                8 lessons, a mock interview and the internship job board with {"38"} SF and Oakland employers.
+                The bonus job-readiness class runs on its own, outside the course calendar: 8 lessons, a mock interview and the internship job board.
               </p>
               <Link className="btn btn--secondary btn--sm" href="/dashboard/teacher/get-hired" style={{ alignSelf: "flex-start" }}>
                 Open Get Hired
@@ -257,7 +257,7 @@ export default function TeacherToday() {
                   {taught}
                   <span className="muted" style={{ fontSize: 20 }}> / {TOTAL_DAYS}</span>
                 </span>
-                <span className="small muted">days taught. Banking and Budgeting complete.</span>
+                <span className="small muted">days taught. Banking is complete; Budgeting is in progress.</span>
                 <Link className="small" href="/dashboard/teacher/course">
                   Course map
                 </Link>

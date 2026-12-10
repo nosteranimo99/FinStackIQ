@@ -44,7 +44,7 @@ interface DashState {
   reset: () => void;
 }
 
-/** Jaylen has finished Banking and Budgeting; Get Hired starts today. */
+/** Jaylen has finished Banking and most of Budgeting; Lesson 2.5 is in class today. */
 const SEED_RESULTS: Record<string, LessonResult> = Object.fromEntries(
   (
     [
@@ -55,7 +55,6 @@ const SEED_RESULTS: Record<string, LessonResult> = Object.fromEntries(
       ["g4", 94],
       ["g2", 78],
       ["g3", 66],
-      ["g5", 88],
     ] as const
   ).map(([id, score], i) => [id, { level: "mover", answers: {}, score, done: true, at: i }]),
 );
@@ -67,7 +66,7 @@ const seed = () => ({
   opened: {},
   prepped: {},
   results: SEED_RESULTS,
-  tests: { "banking:pre": 50, "banking:post": 88, "budgeting:pre": 38, "budgeting:post": 75 } as DashState["tests"],
+  tests: { "banking:pre": 50, "banking:post": 88, "budgeting:pre": 38 } as DashState["tests"],
   mock: {},
 });
 
@@ -95,7 +94,7 @@ export const useDash = create<DashState>()(
       setMock: (area, score) => set((s) => ({ mock: { ...s.mock, [area]: score } })),
       reset: () => set(seed()),
     }),
-    { name: DASH_KEY, storage: createJSONStorage(() => localStorage), version: 1, skipHydration: true },
+    { name: DASH_KEY, storage: createJSONStorage(() => localStorage), version: 2, skipHydration: true, migrate: () => seed() as unknown as DashState },
   ),
 );
 
