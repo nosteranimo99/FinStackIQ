@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { Icon } from "@/components/dash/Icon";
 import { Meter, Notice, StackMeter, StatusPill } from "@/components/dash/ui";
-import { CORE_IDS, STUDENT_ME, TEACHER, TODAY, buildCalendar, fmtDate, lessonById, lessonsIn, moduleById } from "@/lib/dash/content";
+import { CORE_IDS, STUDENT_ME, TEACHER, TODAY, buildCalendar, dayLessonLabel, fmtDate, lessonById, lessonCode, lessonsIn, moduleById } from "@/lib/dash/content";
 import { useDash } from "@/lib/dash/store";
 
 export default function StudentToday() {
@@ -39,7 +39,7 @@ export default function StudentToday() {
               <div className="card__body stack-y" style={{ gap: 16, padding: 28 }}>
                 <span className="lesson-card__course">
                   <i className="course-dot" style={{ "--c": mod?.color } as React.CSSProperties} />
-                  Day {today.day} · In class today
+                  {dayLessonLabel(today) ?? "In class today"}
                 </span>
                 <h2 id="ic-h" style={{ fontSize: 32 }}>
                   In class today: {mod?.short}
@@ -92,7 +92,7 @@ export default function StudentToday() {
                   <Icon name="assess" />
                   <div style={{ flex: 1 }}>
                     <Link className="list__main" href={`/dashboard/student/lessons/${lesson.id}`}>
-                      Exit ticket · Day {today?.day}
+                      Exit ticket · Lesson {lessonCode(lesson)}
                     </Link>
                     <div className="small muted">{lesson.levels.mover.check.length} questions · end of class today</div>
                   </div>
@@ -110,7 +110,7 @@ export default function StudentToday() {
                     ) : (
                       <strong className="list__main">{d.title}</strong>
                     )}
-                    <div className="small muted">Day {d.day} · in class</div>
+                    <div className="small muted">{[dayLessonLabel(d), fmtDate(d.date, { month: "short", day: "numeric" })].filter(Boolean).join(" · ")}</div>
                   </div>
                   <span className="hint">{fmtDate(d.date, { weekday: "short" })}</span>
                 </li>

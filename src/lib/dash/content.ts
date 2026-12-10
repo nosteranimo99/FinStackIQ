@@ -153,6 +153,11 @@ export const moduleById = (id: ModuleId) => MODULES.find((m) => m.id === id)!;
 export const lessonById = (id: string) => LESSONS.find((l) => l.id === id);
 export const lessonsIn = (pw: ModuleId) => LESSONS.filter((l) => l.pw === pw);
 export const lessonCode = (l: Lesson) => `${moduleById(l.pw).n}.${l.n}`;
+/** "Lesson 2.5" for a calendar day that teaches a lesson, otherwise null. */
+export const dayLessonLabel = (d: { lesson?: string }) => {
+  const l = d.lesson ? LESSONS.find((x) => x.id === d.lesson) : undefined;
+  return l ? `Lesson ${lessonCode(l)}` : null;
+};
 export const levelName = (id: LevelId) => LEVELS.find((l) => l[0] === id)?.[1] ?? id;
 export const CORE_IDS = LESSONS.filter((l) => l.pw !== "internships").map((l) => l.id);
 export const ALL_IDS = LESSONS.map((l) => l.id);

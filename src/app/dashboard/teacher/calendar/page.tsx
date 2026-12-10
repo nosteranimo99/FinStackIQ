@@ -10,6 +10,7 @@ import {
   TODAY,
   TOTAL_DAYS,
   buildCalendar,
+  dayLessonLabel,
   fmtDate,
   iso,
   moduleById,
@@ -86,7 +87,7 @@ export default function CalendarPage() {
           ) : null}
         </span>
         <span className="cal__lesson stack-y" style={{ gap: 4 }}>
-          <span className="cal__day">Day {day.day}</span>
+          {dayLessonLabel(day) && <span className="cal__day">{dayLessonLabel(day)}</span>}
           <span className="cal__title">{day.title}</span>
         </span>
       </>
@@ -136,7 +137,7 @@ export default function CalendarPage() {
           </button>
           {today?.lesson && (
             <Link className="btn btn--primary" href={`/dashboard/teacher/lessons/${today.lesson}`}>
-              Prep Day {today.day}
+              Prep {dayLessonLabel(today)}
             </Link>
           )}
         </div>

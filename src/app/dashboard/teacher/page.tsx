@@ -10,8 +10,8 @@ import {
   ROSTER,
   TEACHER,
   TODAY,
-  TOTAL_DAYS,
   buildCalendar,
+  dayLessonLabel,
   fmtDate,
   iso,
   lessonById,
@@ -52,7 +52,7 @@ export default function TeacherToday() {
       <header className="page-head">
         <div className="page-head__text">
           <span className="eyebrow">
-            {fmtDate(TODAY, { weekday: "long", month: "long", day: "numeric" })} · Day {today?.day ?? "–"} of {TOTAL_DAYS}
+            {fmtDate(TODAY, { weekday: "long", month: "long", day: "numeric" })}
           </span>
           <h1 className="page-title">Good morning, {TEACHER.short}</h1>
         </div>
@@ -72,8 +72,8 @@ export default function TeacherToday() {
                 <div className="row" style={{ justifyContent: "space-between" }}>
                   <span className="lesson-card__course">
                     <i className="course-dot" style={{ "--c": mod?.color } as React.CSSProperties} />
-                    Day {today.day} · {mod?.title}
-                    {lesson ? ` · Lesson ${lessonCode(lesson)}` : ""}
+                    {lesson ? `Lesson ${lessonCode(lesson)} · ` : ""}
+                    {mod?.title}
                   </span>
                   <span className="tag">
                     <Icon name="clock" size={14} />
@@ -120,8 +120,8 @@ export default function TeacherToday() {
                 const body = (
                   <>
                     <span className="stack-y" style={{ gap: 4 }}>
-                      <span className="lesson-card__day">{fmtDate(d.date, { weekday: "long" })}</span>
-                      {"day" in d && d.day ? <span className="lesson-card__day">Day {d.day}</span> : null}
+                      <span className="lesson-card__day">{fmtDate(d.date, { weekday: "short", month: "short", day: "numeric" })}</span>
+                      {dayLessonLabel(d) ? <span className="lesson-card__day">{dayLessonLabel(d)}</span> : null}
                     </span>
                     <span className="lesson-card__title" style={{ fontSize: "clamp(12px, calc(100cqi / 7.6), 18px)", hyphens: "none", overflowWrap: "normal", wordBreak: "normal", textWrap: "pretty" }}>
                       {d.title}
