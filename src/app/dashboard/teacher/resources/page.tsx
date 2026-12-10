@@ -16,9 +16,6 @@ export default function ResourcesPage() {
         <div className="page-head__text">
           <span className="eyebrow">Teacher resources</span>
           <h1 className="page-title">Prep videos and materials</h1>
-          <p className="page-lede">
-            A 3-minute prep video for every lesson, plus the free real-world resources behind the course. Each lesson’s handouts, slides and exit ticket live on its prep page.
-          </p>
         </div>
       </header>
 
