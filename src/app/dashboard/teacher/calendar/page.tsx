@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { Icon } from "@/components/dash/Icon";
 import { Notice, StatusPill } from "@/components/dash/ui";
 import {
@@ -178,31 +178,15 @@ export default function CalendarPage() {
       )}
 
       <div className={`cal${skipMode ? " is-skip-mode" : ""}`} role="grid" aria-label="Course calendar">
-        <div className="cal__head">Week</div>
         {["Mon", "Tue", "Wed", "Thu", "Fri"].map((x) => (
           <div key={x} className="cal__head">
             {x}
           </div>
         ))}
         {weeks.map((w) => (
-          <Row key={w.days[0]} label={w.label} first={w.days[0]}>
-            {w.days.map(cell)}
-          </Row>
+          <Fragment key={w.days[0]}>{w.days.map(cell)}</Fragment>
         ))}
       </div>
-    </>
-  );
-}
-
-function Row({ label, first, children }: { label: string; first: string; children: React.ReactNode }) {
-  return (
-    <>
-      <div className="cal__week">
-        {label}
-        <br />
-        {fmtDate(first)}
-      </div>
-      {children}
     </>
   );
 }

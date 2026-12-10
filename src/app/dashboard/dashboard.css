@@ -727,3 +727,5 @@ html:has(.dd), body:has(.dd) { background: #FAFAF7; color-scheme: light; }
   --alert: #8A909C;
   --tint-alert: #F1EFE9;
 }
+/* Calendar without the Week column */
+.dd .cal { grid-template-columns: repeat(5, minmax(0, 1fr)); }
