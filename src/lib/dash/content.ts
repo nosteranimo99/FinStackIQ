@@ -112,7 +112,8 @@ export const FREE_RES = data.freeRes;
 export const STANDARDS = data.standards;
 export const LESSON_STANDARDS = data.lessonStandards;
 export const PROMPTS = data.prompts;
-export const ROSTER = data.roster;
+/** Demo class of 20 students. */
+export const ROSTER = data.roster.slice(0, 20);
 /** The 13 graduation modules. Only Banking and Budgeting are open in this demo. */
 export const PATHWAYS = data.pathways;
 

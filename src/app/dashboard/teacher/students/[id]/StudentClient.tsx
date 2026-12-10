@@ -24,7 +24,7 @@ export function StudentClient({ id }: { id: string }) {
       ? "Send a welcome nudge and start Lesson 1.1 on Q1."
       : lowTitles.length
         ? `Reteach “${lowTitles[0].title}” on Q1 before moving on.`
-        : "Keep going: next lesson on the same level.";
+        : "Keep going with the next lesson.";
 
   return (
     <>
@@ -49,7 +49,7 @@ export function StudentClient({ id }: { id: string }) {
         <div className="col">
           <section className="card card--tint-blue">
             <div className="card__body stack-y" style={{ gap: 8 }}>
-              <span className="eyebrow">Why they need help</span>
+              <span className="eyebrow">{s.status === "support" || s.status === "new" ? "Why they need help" : "Status"}</span>
               <p style={{ fontSize: 20, fontWeight: 600 }}>{why}</p>
               <p className="small">
                 <strong>Next step:</strong> {next}
