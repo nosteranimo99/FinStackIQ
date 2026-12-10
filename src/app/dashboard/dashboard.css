@@ -729,3 +729,8 @@ html:has(.dd), body:has(.dd) { background: #FAFAF7; color-scheme: light; }
 }
 /* Calendar without the Week column */
 .dd .cal { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+/* Student status colors (user decision): Needs support = yellow, Not started = red */
+.dd .status-pill--reteach { color: #854D0E; background: #FEF3C7; }
+.dd .status-pill--reteach::before { background: #EAB308; }
+.dd .status-pill--not-started { color: #B91C1C; background: #FEE2E2; }
+.dd .status-pill--not-started::before { background: #DC2626; }
