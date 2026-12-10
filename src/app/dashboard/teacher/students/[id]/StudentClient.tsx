@@ -31,7 +31,7 @@ export function StudentClient({ id }: { id: string }) {
       <header className="page-head">
         <div className="page-head__text">
           <nav className="breadcrumb">
-            <Link href="/dashboard/teacher/progress">Progress</Link>
+            <Link href="/dashboard/teacher/progress">Student Progress</Link>
             <Icon name="chevron" size={14} />
             <span>{s.name}</span>
           </nav>

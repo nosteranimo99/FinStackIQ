@@ -27,8 +27,7 @@ export default function ProgressPage() {
       <header className="page-head">
         <div className="page-head__text">
           <span className="eyebrow">Period 2 · Personal Finance · {ROSTER.length} students</span>
-          <h1 className="page-title">Progress</h1>
-          <p className="page-lede">Pass mark is 70% on a knowledge check. Students below it are flagged for support.</p>
+          <h1 className="page-title">Student Progress</h1>
         </div>
       </header>
 
