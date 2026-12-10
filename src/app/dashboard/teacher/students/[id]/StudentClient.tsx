@@ -9,7 +9,6 @@ import { PASS_MARK, STATUS, lowLessons, studentModuleDone, studentModulePct } fr
 export function StudentClient({ id }: { id: string }) {
   const s = ROSTER.find((x) => x.id === id)!;
   const low = lowLessons(s).filter((lid) => CORE_MODULES.some((m) => lessonsIn(m.id).some((l) => l.id === lid)));
-  const lowTitles = low.map((lid) => CORE_MODULES.flatMap((m) => lessonsIn(m.id)).find((l) => l.id === lid)!);
 
   const why =
     s.status === "new"
@@ -19,12 +18,6 @@ export function StudentClient({ id }: { id: string }) {
         : s.last > 5
           ? `No activity in ${s.last} days.`
           : "On track.";
-  const next =
-    s.status === "new"
-      ? "Send a welcome nudge and start Lesson 1.1 on Q1."
-      : lowTitles.length
-        ? `Reteach “${lowTitles[0].title}” on Q1 before moving on.`
-        : "Keep going with the next lesson.";
 
   return (
     <>
@@ -51,9 +44,6 @@ export function StudentClient({ id }: { id: string }) {
             <div className="card__body stack-y" style={{ gap: 8 }}>
               <span className="eyebrow">{s.status === "support" || s.status === "new" ? "Why they need help" : "Status"}</span>
               <p style={{ fontSize: 20, fontWeight: 600 }}>{why}</p>
-              <p className="small">
-                <strong>Next step:</strong> {next}
-              </p>
             </div>
           </section>
 
