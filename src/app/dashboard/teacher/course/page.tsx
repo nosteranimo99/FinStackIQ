@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/dash/Icon";
 import { Meter } from "@/components/dash/ui";
-import { CORE_MODULES, PREP, lessonCode, lessonsIn } from "@/lib/dash/content";
+import { CORE_MODULES, lessonCode, lessonsIn } from "@/lib/dash/content";
 import { lessonStats, moduleStats } from "@/lib/dash/stats";
 
 export default function CoursePage() {
@@ -27,7 +27,6 @@ export default function CoursePage() {
               <div className="stack-y" style={{ gap: 4 }}>
                 <span className="eyebrow">Module {m.n}</span>
                 <h2 id={`m-${m.id}`}>{m.title}</h2>
-                <span className="small muted">{m.blurb}</span>
               </div>
               <div className="stack-y" style={{ gap: 6, minWidth: 200 }}>
                 <span className="small muted">
@@ -48,9 +47,6 @@ export default function CoursePage() {
                       <Link className="list__main" href={`/dashboard/teacher/lessons/${l.id}`}>
                         {l.title}
                       </Link>
-                      <div className="small muted">
-                        {l.mins} min · prep video {PREP[l.id]?.dur ?? "–"} · {l.objectives.length} objectives
-                      </div>
                     </div>
                     <div className="row" style={{ width: 200, gap: 8 }}>
                       <Meter pct={ls.avg ?? 0} color={m.color} label={`${l.title} class average`} />
