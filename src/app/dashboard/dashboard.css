@@ -714,12 +714,16 @@ html:has(.dd), body:has(.dd) { background: #FAFAF7; color-scheme: light; }
 .dd .cal__head { position: static; }
 @media (max-width: 760px) { .dd .has-bottom-tabs { padding-bottom: 72px; } }
 
-/* Three-color palette: green, blue and purple from the FinStack IQ gradient, plus neutrals.
-   Amber and orange status colors fold into purple and grey. */
+/* Two-color palette: green and blue from the FinStack IQ gradient, plus neutrals.
+   Purple, amber and orange are folded into blue and greys. */
 .dd.dd {
-  --reteach: #7C3AED;
-  --reteach-ink: #6D28D9;
-  --tint-amber: #F3EEFD;
-  --alert: #4A5160;
-  --tint-alert: #EFEDE7;
+  --brand-purple: #1D4ED8;
+  --tint-purple: #EEF3FE;
+  --brand-gradient: linear-gradient(90deg, #10B981, #2563EB);
+  --seg-practice: #93B4F5;
+  --reteach: #0E1116;
+  --reteach-ink: #0E1116;
+  --tint-amber: #E6E4DD;
+  --alert: #8A909C;
+  --tint-alert: #F1EFE9;
 }
