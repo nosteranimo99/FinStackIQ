@@ -151,7 +151,7 @@ export default function TeacherToday() {
               <span className="stat-tile__value">{ROSTER.length}</span>
             </div>
             <div className="stat-tile">
-              <span className="stat-tile__label">Avg knowledge check</span>
+              <span className="stat-tile__label">Class average</span>
               <span className="stat-tile__value">{moduleStats("budgeting").avg}%</span>
             </div>
           </div>
