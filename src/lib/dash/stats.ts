@@ -1,9 +1,8 @@
 import { ROSTER, lessonsIn, type ModuleId, type RosterStudent } from "./content";
 
-export const STATUS: Record<RosterStudent["status"], { label: string; pill: "pass" | "reteach" | "info" | "not-started" }> = {
+export const STATUS: Record<RosterStudent["status"], { label: string; pill: "pass" | "reteach" | "not-started" }> = {
   ok: { label: "On track", pill: "pass" },
   support: { label: "Needs support", pill: "reteach" },
-  ahead: { label: "Ahead", pill: "info" },
   new: { label: "Not started", pill: "not-started" },
 };
 

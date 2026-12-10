@@ -18,7 +18,7 @@ export default function ProgressPage() {
     () => ROSTER.filter((s) => (f === "all" || s.status === f) && s.name.toLowerCase().includes(q.toLowerCase())),
     [q, f],
   );
-  const onTrack = ROSTER.filter((s) => s.status === "ok" || s.status === "ahead").length;
+  const onTrack = ROSTER.filter((s) => s.status === "ok").length;
   const support = ROSTER.length - onTrack;
   const bank = testAverages("banking");
   const budg = testAverages("budgeting");
@@ -65,7 +65,7 @@ export default function ProgressPage() {
               <input className="input" type="search" placeholder="Filter students" value={q} onChange={(e) => setQ(e.target.value)} />
             </label>
             <div className="segmented" role="group" aria-label="Status">
-              {(["all", "ok", "ahead", "support", "new"] as Filter[]).map((k) => (
+              {(["all", "ok", "support", "new"] as Filter[]).map((k) => (
                 <button key={k} type="button" aria-pressed={f === k} onClick={() => setF(k)}>
                   {k === "all" ? "All" : STATUS[k].label}
                 </button>

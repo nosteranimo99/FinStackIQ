@@ -75,7 +75,7 @@ export interface RosterStudent {
   avg: number | null;
   last: number;
   mins: number;
-  status: "ok" | "support" | "ahead" | "new";
+  status: "ok" | "support" | "new";
   team: boolean;
 }
 
@@ -113,7 +113,9 @@ export const STANDARDS = data.standards;
 export const LESSON_STANDARDS = data.lessonStandards;
 export const PROMPTS = data.prompts;
 /** Demo class of 20 students. */
-export const ROSTER = data.roster.slice(0, 20);
+export const ROSTER: RosterStudent[] = data.roster
+  .slice(0, 20)
+  .map((s) => ({ ...s, status: (s.status as string) === "ahead" ? "ok" : s.status }) as RosterStudent);
 /** The 13 graduation modules. Only Banking and Budgeting are open in this demo. */
 export const PATHWAYS = data.pathways;
 
