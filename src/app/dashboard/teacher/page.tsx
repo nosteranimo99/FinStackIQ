@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { Icon } from "@/components/dash/Icon";
-import { SegmentBar, initials } from "@/components/dash/ui";
+import { initials } from "@/components/dash/ui";
 import {
   CLASSES,
   PREP,
@@ -23,7 +23,6 @@ import { moduleStats, needsYou } from "@/lib/dash/stats";
 
 export default function TeacherToday() {
   const skips = useDash((s) => s.skips);
-  const teachMins = useDash((s) => s.teachMins);
   const opened = useDash((s) => s.opened);
   const openLesson = useDash((s) => s.openLesson);
   const classId = useDash((s) => s.classId);
@@ -46,7 +45,6 @@ export default function TeacherToday() {
   });
 
   const need = needsYou();
-  const teach = lesson ? (teachMins[lesson.id] ?? 20) : 20;
   const isOpen = lesson ? !!opened[lesson.id] : false;
 
   return (
@@ -90,7 +88,6 @@ export default function TeacherToday() {
                     {lesson.video.desc}
                   </p>
                 )}
-                <SegmentBar teach={teach} />
                 {lesson && (
                   <div className="row row--wrap" style={{ paddingTop: 8 }}>
                     <button className="btn btn--primary btn--lg" type="button" onClick={() => openLesson(lesson.id, !isOpen)}>
