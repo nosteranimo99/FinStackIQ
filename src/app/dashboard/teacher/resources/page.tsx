@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/dash/Icon";
 import { VideoPlayer } from "@/components/dash/ui";
-import { CORE_MODULES as MODULES, FREE_RES, PREP, STANDARDS, lessonCode, lessonsIn } from "@/lib/dash/content";
+import { CORE_MODULES as MODULES, FREE_RES, PREP, lessonCode, lessonsIn } from "@/lib/dash/content";
 
 export default function ResourcesPage() {
   const [playing, setPlaying] = useState<string>("b1");
@@ -17,8 +17,7 @@ export default function ResourcesPage() {
           <span className="eyebrow">Teacher resources</span>
           <h1 className="page-title">Prep videos and materials</h1>
           <p className="page-lede">
-            A 3-minute prep video for every lesson, plus the free real-world resources and standards alignment behind the
-            course. Each lesson’s handouts, slides and exit ticket live on its prep page.
+            A 3-minute prep video for every lesson, plus the free real-world resources behind the course. Each lesson’s handouts, slides and exit ticket live on its prep page.
           </p>
         </div>
       </header>
@@ -85,29 +84,6 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <section className="card" aria-labelledby="st-h">
-        <div className="card__head">
-          <h2 id="st-h">Standards alignment</h2>
-        </div>
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Subject</th>
-              <th>Standards</th>
-              <th>Where it shows up</th>
-            </tr>
-          </thead>
-          <tbody>
-            {STANDARDS.map(([a, b, c]) => (
-              <tr key={a}>
-                <td style={{ fontWeight: 600 }}>{a}</td>
-                <td className="num small">{b}</td>
-                <td className="small">{c}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
     </>
   );
 }
