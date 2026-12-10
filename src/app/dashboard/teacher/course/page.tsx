@@ -13,10 +13,6 @@ export default function CoursePage() {
         <div className="page-head__text">
           <span className="eyebrow">Course map</span>
           <h1 className="page-title">Banking and Budgeting</h1>
-          <p className="page-lede">
-            Every 60-minute lesson is ready to teach: a 3-minute prep video, talking points, a student video, a team challenge,
-            online practice on three levels and an exit ticket.
-          </p>
         </div>
       </header>
       {CORE_MODULES.map((m) => {
