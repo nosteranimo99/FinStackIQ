@@ -123,13 +123,13 @@ export default function TeacherToday() {
                       <span className="lesson-card__day">{fmtDate(d.date, { weekday: "long" })}</span>
                       {"day" in d && d.day ? <span className="lesson-card__day">Day {d.day}</span> : null}
                     </span>
-                    <span className="lesson-card__title" style={{ fontSize: 18, overflowWrap: "break-word", hyphens: "auto" }}>
+                    <span className="lesson-card__title" style={{ fontSize: "clamp(12px, calc(100cqi / 7.6), 18px)", hyphens: "none", overflowWrap: "normal", wordBreak: "normal", textWrap: "pretty" }}>
                       {d.title}
                     </span>
                   </>
                 );
                 const cn = `lesson-card${isToday ? " is-today" : past ? " is-taught" : ""}`;
-                const style = { minHeight: 180, padding: 16, gap: 14, minWidth: 0 };
+                const style = { minHeight: 180, padding: 14, gap: 14, minWidth: 0, containerType: "inline-size" as const };
                 return "lesson" in d && d.lesson ? (
                   <Link key={d.date} className={cn} style={style} href={`/dashboard/teacher/lessons/${d.lesson}`}>
                     {body}

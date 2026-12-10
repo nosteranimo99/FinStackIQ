@@ -669,7 +669,7 @@
 /* ---------- FinStack IQ unified dashboard additions ---------- */
 html:has(.dd), body:has(.dd) { background: #FAFAF7; color-scheme: light; }
 .dd.dd {
-  --font-display: var(--ff-display), "Public Sans", system-ui, sans-serif;
+  --font-display: var(--ff-display), "Open Sans", system-ui, sans-serif;
   --font-body: var(--ff-body), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--ff-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
   min-height: 100vh;

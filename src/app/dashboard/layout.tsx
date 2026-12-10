@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, IBM_Plex_Mono, Public_Sans } from "next/font/google";
+import { Open_Sans } from "next/font/google";
 import "./dashboard.css";
 
-const display = Bricolage_Grotesque({ variable: "--ff-display", subsets: ["latin"], weight: ["500", "600", "700"] });
-const body = Public_Sans({ variable: "--ff-body", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
-const mono = IBM_Plex_Mono({ variable: "--ff-mono", subsets: ["latin"], weight: ["400", "500", "600"] });
+// Kaplan's web typeface is Open Sans; the whole dashboard uses it.
+const display = Open_Sans({ variable: "--ff-display", subsets: ["latin"], weight: ["500", "600", "700"] });
+const body = Open_Sans({ variable: "--ff-body", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+const mono = Open_Sans({ variable: "--ff-mono", subsets: ["latin"], weight: ["400", "500", "600"] });
 
 export const metadata: Metadata = {
   title: "FinStack IQ Dashboard · Teacher and student",
