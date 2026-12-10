@@ -1,0 +1,82 @@
+"use client";
+
+import { useState } from "react";
+import { Meter } from "@/components/dash/ui";
+import { MODULES, TESTS, type ModuleId } from "@/lib/dash/content";
+import { testAverages } from "@/lib/dash/stats";
+
+export default function AssessmentsPage() {
+  const [mod, setMod] = useState<ModuleId>("banking");
+  const t = testAverages(mod);
+  const m = MODULES.find((x) => x.id === mod)!;
+  return (
+    <>
+      <header className="page-head">
+        <div className="page-head__text">
+          <span className="eyebrow">Pre-tests and post-tests</span>
+          <h1 className="page-title">Assessments</h1>
+          <p className="page-lede">
+            Each module opens with a pre-test and closes with the same questions as a post-test, so growth is easy to show
+            families and administrators.
+          </p>
+        </div>
+      </header>
+      <div className="segmented" role="group" aria-label="Module" style={{ alignSelf: "flex-start" }}>
+        {MODULES.map((x) => (
+          <button key={x.id} type="button" aria-pressed={mod === x.id} onClick={() => setMod(x.id)}>
+            {x.short}
+          </button>
+        ))}
+      </div>
+      <div className="layout-60">
+        <section className="card" aria-labelledby="q-h">
+          <div className="card__head">
+            <h2 id="q-h">{m.title} · questions and answer key</h2>
+            <span className="num hint">{TESTS[mod].length} questions</span>
+          </div>
+          <div className="card__body">
+            <ol className="ordered">
+              {TESTS[mod].map((q) => (
+                <li key={q.q}>
+                  <strong>{q.q}</strong>
+                  <ul className="small" style={{ listStyle: "none", margin: "6px 0" }}>
+                    {q.o.map((o, i) => (
+                      <li key={o} style={{ color: i === q.a ? "var(--pass-ink)" : "var(--ink-2)", fontWeight: i === q.a ? 600 : 400 }}>
+                        {String.fromCharCode(65 + i)}. {o}
+                        {i === q.a ? " ✓" : ""}
+                      </li>
+                    ))}
+                  </ul>
+                  <span className="small muted">{q.why}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+        <aside className="col">
+          <div className="stat-row stat-row--stack">
+            <div className="stat-tile">
+              <span className="stat-tile__label">Class pre-test avg</span>
+              <span className="stat-tile__value">{t.pre}%</span>
+              <Meter pct={t.pre} color="var(--line-2)" label="Pre-test average" />
+            </div>
+            <div className="stat-tile">
+              <span className="stat-tile__label">Class post-test avg</span>
+              <span className="stat-tile__value">{t.post ? `${t.post}%` : "Not yet"}</span>
+              <Meter pct={t.post ?? 0} color="var(--brand-blue)" label="Post-test average" />
+            </div>
+            {t.post && (
+              <div className="stat-tile">
+                <span className="stat-tile__label">Growth</span>
+                <span className="stat-tile__value">
+                  +{t.post - t.pre}
+                  <span className="delta-chip">pts</span>
+                </span>
+              </div>
+            )}
+          </div>
+        </aside>
+      </div>
+    </>
+  );
+}
