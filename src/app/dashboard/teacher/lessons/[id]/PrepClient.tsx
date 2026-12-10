@@ -31,7 +31,7 @@ export function PrepClient({ id }: { id: string }) {
       meta: l.team.time,
       body: [l.team.scenario, l.team.problem, ...l.team.steps, l.team.deliverable ? `Deliverable: ${l.team.deliverable}` : ""].filter(Boolean),
     },
-    { key: "sim", icon: "calc", label: SIM_NAME[l.sim] ?? "Online practice", meta: "3 levels", body: ["Students practice on their own device near the end of class, on Money Starter, Money Mover or Money Master."] },
+    { key: "sim", icon: "calc", label: SIM_NAME[l.sim] ?? "Online practice", meta: "3 levels", body: ["Students practice on their own device near the end of class, on Q1, Q2 or Q3."] },
     { key: "video", icon: "video", label: "Student video", meta: VIDEOS[id]?.dur ?? l.video.dur, body: [`${l.video.title} ${l.video.desc}`] },
     { key: "exit", icon: "assess", label: "Exit ticket", meta: `${lv.check.length} questions`, body: lv.check.map((c) => c.q) },
   ];

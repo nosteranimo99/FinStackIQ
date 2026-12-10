@@ -104,7 +104,7 @@ export const BONUS = data.bonus;
 export const MOCK = data.mock;
 export const TESTS = data.tests;
 export const BADGES = data.badges;
-export const LEVELS = data.levels;
+export const LEVELS = data.levels.map(([id, , desc], i) => [id, `Q${i + 1}`, desc] as [LevelId, string, string]);
 export const VIDEOS = data.videos;
 export const PREP = data.prep;
 export const SOURCES = data.sources;

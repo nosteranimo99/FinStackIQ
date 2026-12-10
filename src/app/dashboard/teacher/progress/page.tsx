@@ -167,11 +167,11 @@ export default function ProgressPage() {
                 <div>
                   <strong>Recommended next step</strong>
                   {sel.status === "new"
-                    ? "Send a welcome nudge and start Lesson 1.1 on Money Starter."
+                    ? "Send a welcome nudge and start Lesson 1.1 on Q1."
                     : lowLessons(sel).length
-                      ? `Reteach “${lessonById(lowLessons(sel)[0])!.title}” on Money Starter before moving on.`
+                      ? `Reteach “${lessonById(lowLessons(sel)[0])!.title}” on Q1 before moving on.`
                       : (sel.avg ?? 0) >= 88 && sel.level !== "master"
-                        ? "Ready for more challenge: recommend Money Master."
+                        ? "Ready for more challenge: recommend Q3."
                         : "Keep going: next lesson on the same level."}
                 </div>
               </div>

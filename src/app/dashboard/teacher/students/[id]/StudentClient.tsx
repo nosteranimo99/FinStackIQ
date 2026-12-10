@@ -21,9 +21,9 @@ export function StudentClient({ id }: { id: string }) {
           : "On track.";
   const next =
     s.status === "new"
-      ? "Send a welcome nudge and start Lesson 1.1 on Money Starter."
+      ? "Send a welcome nudge and start Lesson 1.1 on Q1."
       : lowTitles.length
-        ? `Reteach “${lowTitles[0].title}” on Money Starter before moving on.`
+        ? `Reteach “${lowTitles[0].title}” on Q1 before moving on.`
         : "Keep going: next lesson on the same level.";
 
   return (
