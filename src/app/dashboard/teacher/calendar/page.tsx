@@ -8,7 +8,6 @@ import {
   CLASSES,
   CORE_MODULES,
   TODAY,
-  TOTAL_DAYS,
   buildCalendar,
   dayLessonLabel,
   fmtDate,
@@ -125,10 +124,6 @@ export default function CalendarPage() {
         <div className="page-head__text">
           <span className="eyebrow">{cls.name} · Banking and Budgeting</span>
           <h1 className="page-title">Course calendar</h1>
-          <p className="page-lede">
-            {TOTAL_DAYS} school days, {fmtDate(cal[0].date)} to {fmtDate(cal[cal.length - 1].date)}. Skip a date and the rest of
-            the course moves one school day later. Holidays are already blocked out. Get Hired runs separately, outside the calendar.
-          </p>
         </div>
         <div className="page-actions">
           <button className="btn btn--secondary" type="button" aria-pressed={skipMode} onClick={() => setSkipMode((v) => !v)}>
