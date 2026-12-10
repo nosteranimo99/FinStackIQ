@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/dash/Icon";
 import { Meter } from "@/components/dash/ui";
-import { CORE_MODULES, lessonCode, lessonsIn } from "@/lib/dash/content";
+import { CORE_MODULES, PATHWAYS, lessonCode, lessonsIn } from "@/lib/dash/content";
 import { lessonStats, moduleStats } from "@/lib/dash/stats";
 
 export default function CoursePage() {
@@ -59,6 +59,23 @@ export default function CoursePage() {
           </section>
         );
       })}
+      <section className="card" aria-labelledby="more-h">
+        <div className="card__head">
+          <h2 id="more-h">Modules 3 to 13</h2>
+          <span className="small muted">Coming soon</span>
+        </div>
+        <ul className="list list--padded">
+          {PATHWAYS.filter((p) => p.n > 2).map((p) => (
+            <li key={p.id}>
+              <span className="num muted" style={{ width: 36 }}>
+                {p.n}
+              </span>
+              <span style={{ flex: 1, color: "var(--ink-2)" }}>{p.title}</span>
+              <span className="status-pill status-pill--locked">Locked</span>
+            </li>
+          ))}
+        </ul>
+      </section>
     </>
   );
 }

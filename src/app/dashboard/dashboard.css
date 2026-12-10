@@ -713,3 +713,13 @@ html:has(.dd), body:has(.dd) { background: #FAFAF7; color-scheme: light; }
 /* The calendar card clips overflow, so a sticky header would offset inside it. */
 .dd .cal__head { position: static; }
 @media (max-width: 760px) { .dd .has-bottom-tabs { padding-bottom: 72px; } }
+
+/* Three-color palette: green, blue and purple from the FinStack IQ gradient, plus neutrals.
+   Amber and orange status colors fold into purple and grey. */
+.dd.dd {
+  --reteach: #7C3AED;
+  --reteach-ink: #6D28D9;
+  --tint-amber: #F3EEFD;
+  --alert: #4A5160;
+  --tint-alert: #EFEDE7;
+}

@@ -89,7 +89,7 @@ export default function TeacherToday() {
                 </h2>
                 {lesson && (
                   <p className="muted" style={{ maxWidth: "60ch" }}>
-                    {lesson.video.desc} Students will {lesson.objectives[0].charAt(0).toLowerCase() + lesson.objectives[0].slice(1)}.
+                    {lesson.video.desc}
                   </p>
                 )}
                 <SegmentBar teach={teach} />
