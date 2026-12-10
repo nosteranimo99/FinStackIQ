@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/dash/Icon";
 import { Meter, StatusPill } from "@/components/dash/ui";
-import { CORE_MODULES as MODULES, PATHWAYS, VIDEOS, levelName, lessonCode, lessonsIn } from "@/lib/dash/content";
+import { CORE_MODULES as MODULES, PATHWAYS, VIDEOS, lessonCode, lessonsIn } from "@/lib/dash/content";
 import { useDash } from "@/lib/dash/store";
 
 export default function MyStack() {
@@ -52,7 +52,7 @@ export default function MyStack() {
                         <span className="stack-y" style={{ gap: 2 }}>
                           <span className="course-block__title">{l.title}</span>
                           <span className="course-block__meta">
-                            {r?.done ? `${levelName(r.level)} · ${r.score ?? "–"}%` : `Video ${VIDEOS[l.id]?.dur ?? ""}`}
+                            {r?.done ? `Done · ${r.score ?? "–"}%` : `Video ${VIDEOS[l.id]?.dur ?? ""}`}
                           </span>
                         </span>
                         <span className="course-block__end">

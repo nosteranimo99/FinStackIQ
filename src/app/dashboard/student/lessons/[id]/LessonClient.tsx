@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/dash/Icon";
 import { Notice, VideoPlayer } from "@/components/dash/ui";
-import { LESSONS, LEVELS, VIDEOS, lessonById, lessonCode, moduleById, type LevelId } from "@/lib/dash/content";
+import { LESSONS, VIDEOS, lessonById, lessonCode, moduleById, type LevelId } from "@/lib/dash/content";
 import { useDash } from "@/lib/dash/store";
 
 export function LessonClient({ id }: { id: string }) {
@@ -12,7 +12,7 @@ export function LessonClient({ id }: { id: string }) {
   const m = moduleById(l.pw);
   const result = useDash((s) => s.results[id]);
   const save = useDash((s) => s.saveResult);
-  const [level, setLevel] = useState<LevelId>(result?.level ?? "mover");
+  const level: LevelId = "mover";
   const [choice, setChoice] = useState<number | undefined>(result?.choice);
   const [answers, setAnswers] = useState<Record<number, number>>(result?.answers ?? {});
   const [reflection, setReflection] = useState(result?.reflection ?? "");
@@ -42,29 +42,11 @@ export function LessonClient({ id }: { id: string }) {
           </span>
           <h1 className="page-title">{l.title}</h1>
         </div>
-        <div className="page-actions">
-          <div className="segmented" role="group" aria-label="Level">
-            {LEVELS.map(([lid, name]) => (
-              <button
-                key={lid}
-                type="button"
-                aria-pressed={level === lid}
-                onClick={() => {
-                  setLevel(lid);
-                  setChoice(undefined);
-                  setAnswers({});
-                }}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
-        </div>
       </header>
 
       {result?.done && (
         <Notice tone="green" icon="check" title={`Lesson complete · ${result.score ?? "–"}%`}>
-          You can redo it on any level. Your best work is saved on this device.
+          You can redo it anytime. Your best work is saved on this device.
         </Notice>
       )}
 

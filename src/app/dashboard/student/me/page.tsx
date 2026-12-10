@@ -13,7 +13,6 @@ export default function MePage() {
     first: vals.some((r) => r.done),
     banking: all("banking") && tests["banking:post"] != null,
     budgeting: all("budgeting") && tests["budgeting:post"] != null,
-    master: vals.some((r) => r.done && r.level === "master"),
     team: false,
     perfect: vals.some((r) => r.score === 100),
     reflect: vals.filter((r) => r.reflection && r.reflection.trim()).length >= 3,
@@ -37,7 +36,7 @@ export default function MePage() {
         </div>
       </header>
       <div className="grid-4" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 12 }}>
-        {BADGES.map(([id, name, desc, mark]) => (
+        {BADGES.filter(([id]) => id !== "master").map(([id, name, desc, mark]) => (
           <div key={id} className="card" style={{ opacity: earned[id] ? 1 : 0.5 }}>
             <div className="card__body stack-y" style={{ gap: 8 }}>
               <span
