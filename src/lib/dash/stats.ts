@@ -31,6 +31,11 @@ export function testAverages(pw: ModuleId) {
   return { pre: base[0], post: base[1] || null };
 }
 
+export function studentModuleDone(s: RosterStudent, pw: ModuleId) {
+  const ids = lessonsIn(pw).map((l) => l.id);
+  return { done: ids.filter((id) => s.done.includes(id)).length, total: ids.length };
+}
+
 export function studentModulePct(s: RosterStudent, pw: ModuleId) {
   const ids = lessonsIn(pw).map((l) => l.id);
   return Math.round((ids.filter((id) => s.done.includes(id)).length / ids.length) * 100);

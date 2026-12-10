@@ -3,8 +3,8 @@
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/dash/Icon";
 import { Meter, StatusPill, initials } from "@/components/dash/ui";
-import { CORE_MODULES as MODULES, ROSTER, levelName, lessonById, lessonCode, type RosterStudent } from "@/lib/dash/content";
-import { STATUS, lowLessons, studentModulePct, testAverages } from "@/lib/dash/stats";
+import { CORE_MODULES as MODULES, ROSTER, lessonById, lessonCode, type RosterStudent } from "@/lib/dash/content";
+import { STATUS, lowLessons, studentModuleDone, studentModulePct, testAverages } from "@/lib/dash/stats";
 
 type Filter = "all" | RosterStudent["status"];
 
@@ -79,10 +79,9 @@ export default function ProgressPage() {
               <tr>
                 <th>Student</th>
                 {MODULES.map((m) => (
-                  <th key={m.id}>{m.short}</th>
+                  <th key={m.id}>{m.short} lessons done</th>
                 ))}
                 <th className="is-num">Check avg</th>
-                <th>Level</th>
                 <th>Status</th>
               </tr>
             </thead>
@@ -101,13 +100,14 @@ export default function ProgressPage() {
                       <td key={m.id} style={{ minWidth: 130 }}>
                         <div className="row" style={{ gap: 8, flexWrap: "nowrap" }}>
                           <Meter pct={p} color={m.color} label={`${s.name} ${m.short}`} />
-                          <span className="num small">{p}%</span>
+                          <span className="num small">
+                            {studentModuleDone(s, m.id).done}/{studentModuleDone(s, m.id).total}
+                          </span>
                         </div>
                       </td>
                     );
                   })}
                   <td className="is-num">{s.avg != null ? `${s.avg}%` : "–"}</td>
-                  <td>{levelName(s.level)}</td>
                   <td>
                     <StatusPill kind={STATUS[s.status].pill}>{STATUS[s.status].label}</StatusPill>
                   </td>
@@ -128,7 +128,7 @@ export default function ProgressPage() {
                 <div>
                   <strong>{sel.name}</strong>
                   <div className="small muted">
-                    {levelName(sel.level)} · active {sel.last}d ago · {sel.mins} min in lessons
+                    Active {sel.last}d ago · {sel.mins} min in lessons
                   </div>
                 </div>
               </div>
@@ -139,7 +139,12 @@ export default function ProgressPage() {
             <div className="drawer__body stack-y" style={{ gap: 20 }}>
               {MODULES.map((m) => (
                 <div key={m.id} className="stack-y" style={{ gap: 6 }}>
-                  <span className="eyebrow">{m.title}</span>
+                  <div className="row" style={{ justifyContent: "space-between" }}>
+                    <span className="eyebrow">{m.title}</span>
+                    <span className="small muted">
+                      {studentModuleDone(sel, m.id).done} of {studentModuleDone(sel, m.id).total} lessons
+                    </span>
+                  </div>
                   <Meter pct={studentModulePct(sel, m.id)} color={m.color} label={m.title} />
                 </div>
               ))}

@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { Icon } from "@/components/dash/Icon";
 import { Meter, StatusPill, initials } from "@/components/dash/ui";
-import { CORE_MODULES, ROSTER, lessonCode, lessonsIn, levelName } from "@/lib/dash/content";
-import { PASS_MARK, STATUS, lowLessons, studentModulePct } from "@/lib/dash/stats";
+import { CORE_MODULES, ROSTER, lessonCode, lessonsIn } from "@/lib/dash/content";
+import { PASS_MARK, STATUS, lowLessons, studentModuleDone, studentModulePct } from "@/lib/dash/stats";
 
 export function StudentClient({ id }: { id: string }) {
   const s = ROSTER.find((x) => x.id === id)!;
@@ -89,14 +89,11 @@ export function StudentClient({ id }: { id: string }) {
               <span className="stat-tile__label">Last active</span>
               <span className="stat-tile__value">{s.status === "new" ? "Never" : s.last === 0 ? "Today" : `${s.last}d ago`}</span>
             </div>
-            <div className="stat-tile">
-              <span className="stat-tile__label">Level</span>
-              <span className="stat-tile__value" style={{ fontSize: 22 }}>
-                {levelName(s.level)}
-              </span>
-            </div>
           </div>
-          <section className="card">
+          <section className="card" aria-labelledby="lc-h">
+            <div className="card__head">
+              <h2 id="lc-h">Lessons completed</h2>
+            </div>
             <div className="card__body stack-y" style={{ gap: 16 }}>
               {CORE_MODULES.map((m) => (
                 <div key={m.id} className="stack-y" style={{ gap: 6 }}>
@@ -104,7 +101,9 @@ export function StudentClient({ id }: { id: string }) {
                     <span className="small" style={{ fontWeight: 600 }}>
                       {m.title}
                     </span>
-                    <span className="num small">{studentModulePct(s, m.id)}%</span>
+                    <span className="small muted">
+                      {studentModuleDone(s, m.id).done} of {studentModuleDone(s, m.id).total} lessons
+                    </span>
                   </div>
                   <Meter pct={studentModulePct(s, m.id)} color={m.color} label={m.title} />
                 </div>
