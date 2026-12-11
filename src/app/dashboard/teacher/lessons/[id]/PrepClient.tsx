@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { ClassTime } from "@/components/dash/ClassTime";
 import { Icon } from "@/components/dash/Icon";
 import { StatusPill, VideoPlayer } from "@/components/dash/ui";
 import { LEVELS, PREP, PROMPTS, SIM_NAME, SOURCES, VIDEOS, lessonById, lessonCode, moduleById, type LevelId } from "@/lib/dash/content";
@@ -70,7 +71,8 @@ export function PrepClient({ id }: { id: string }) {
             <div className="card__head">
               <h2 id="tp-h">Teach it</h2>
             </div>
-            <div className="card__body">
+            <div className="card__body stack-y" style={{ gap: 20 }}>
+              <ClassTime lessonId={id} />
               <ol className="ordered explain">
                 {l.explain.map((e, i) => (
                   <li key={i} dangerouslySetInnerHTML={{ __html: e }} />
