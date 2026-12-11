@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/dash/Icon";
 import { Meter } from "@/components/dash/ui";
-import { Vocab } from "@/components/dash/Vocab";
 import { CORE_MODULES, PATHWAYS, lessonCode, lessonsIn } from "@/lib/dash/content";
 import { lessonStats, moduleStats } from "@/lib/dash/stats";
 
@@ -36,7 +35,7 @@ export default function CoursePage() {
               {lessonsIn(m.id).map((l) => {
                 const ls = lessonStats(l.id);
                 return (
-                  <li key={l.id} style={{ alignItems: "flex-start" }}>
+                  <li key={l.id}>
                     <span className="num muted" style={{ width: 36 }}>
                       {lessonCode(l)}
                     </span>
@@ -44,7 +43,6 @@ export default function CoursePage() {
                       <Link className="list__main" href={`/dashboard/teacher/lessons/${l.id}`}>
                         {l.title}
                       </Link>
-                      <Vocab lessonId={l.id} />
                     </div>
                     <div className="row" style={{ width: 200, gap: 8 }}>
                       <Meter pct={ls.avg ?? 0} color={m.color} label={`${l.title} class average`} />

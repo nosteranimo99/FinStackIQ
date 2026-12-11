@@ -754,12 +754,7 @@ html:has(.dd), body:has(.dd) { background: #FAFAF7; color-scheme: light; }
 .dd .ct__item { all: unset; box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; padding: 6px 8px; margin: 0 -8px; border-radius: 6px; cursor: pointer; color: var(--ink); }
 .dd .ct__item:hover, .dd .ct__item:focus-visible { background: var(--tint-blue); }
 .dd .ct__item span:first-child { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-/* Lesson vocab (Course page and My Stack) */
-.dd .vocab { margin-top: 6px; }
-.dd .vocab summary { cursor: pointer; font: 600 13px/1.4 var(--font-body); color: var(--brand-blue); list-style: none; display: inline-flex; gap: 6px; align-items: center; }
-.dd .vocab summary::-webkit-details-marker { display: none; }
-.dd .vocab summary::before { content: "▸"; font-size: 11px; transition: transform var(--dur) var(--ease); }
-.dd .vocab[open] summary::before { transform: rotate(90deg); }
-.dd .vocab__list { margin: 10px 0 4px; display: grid; gap: 8px; }
+/* Lesson vocab (lesson pages) */
+.dd .vocab__list { margin: 0; display: grid; gap: 8px; }
 .dd .vocab__list dt { font-weight: 600; font-size: 14px; }
 .dd .vocab__list dd { margin: 0; font-size: 14px; color: var(--ink-2); }

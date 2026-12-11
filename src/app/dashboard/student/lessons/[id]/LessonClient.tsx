@@ -1,5 +1,6 @@
 "use client";
 
+import { VocabCard } from "@/components/dash/Vocab";
 import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/dash/Icon";
@@ -132,7 +133,7 @@ export function LessonClient({ id }: { id: string }) {
         <aside className="col">
           <section className="card" aria-labelledby="ob-h">
             <div className="card__head">
-              <h2 id="ob-h">You will</h2>
+              <h2 id="ob-h">Lesson objectives</h2>
             </div>
             <div className="card__body">
               <ul className="checklist">
@@ -145,6 +146,8 @@ export function LessonClient({ id }: { id: string }) {
               </ul>
             </div>
           </section>
+
+          <VocabCard lessonId={id} />
 
           <section className="card card--tint-blue" aria-labelledby="tm-h">
             <div className="card__body stack-y" style={{ gap: 8 }}>

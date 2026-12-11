@@ -1,5 +1,6 @@
 "use client";
 
+import { VocabMat } from "@/components/dash/Vocab";
 import Link from "next/link";
 import { useState } from "react";
 import { ClassTime } from "@/components/dash/ClassTime";
@@ -9,7 +10,6 @@ import { LEVELS, PREP, PROMPTS, SIM_NAME, SOURCES, VIDEOS, lessonById, lessonCod
 import { useDash } from "@/lib/dash/store";
 import { lessonStats } from "@/lib/dash/stats";
 
-const strip = (h: string) => h.replace(/<[^>]+>/g, "");
 
 export function PrepClient({ id }: { id: string }) {
   const l = lessonById(id)!;
@@ -24,7 +24,6 @@ export function PrepClient({ id }: { id: string }) {
   const back = l.pw === "internships" ? { href: "/dashboard/teacher/get-hired", label: "Get Hired" } : { href: "/dashboard/teacher/calendar", label: "Calendar" };
 
   const materials = [
-    { key: "slides", icon: "slides", label: "Slides", meta: `${8 + l.explain.length * 2} slides`, body: l.explain.map(strip) },
     {
       key: "handout",
       icon: "doc",
@@ -34,7 +33,6 @@ export function PrepClient({ id }: { id: string }) {
     },
     { key: "sim", icon: "calc", label: SIM_NAME[l.sim] ?? "Online practice", meta: "3 levels", body: ["Students practice on their own device near the end of class, on Q1, Q2 or Q3."] },
     { key: "video", icon: "video", label: "Student video", meta: VIDEOS[id]?.dur ?? l.video.dur, body: [`${l.video.title} ${l.video.desc}`] },
-    { key: "exit", icon: "assess", label: "Exit ticket", meta: `${lv.check.length} questions`, body: lv.check.map((c) => c.q) },
   ];
 
   return (
@@ -128,7 +126,7 @@ export function PrepClient({ id }: { id: string }) {
         <aside className="col">
           <section className="card" aria-labelledby="ob-h">
             <div className="card__head">
-              <h2 id="ob-h">Students will</h2>
+              <h2 id="ob-h">Lesson objectives</h2>
             </div>
             <div className="card__body">
               <ul className="checklist">
@@ -151,6 +149,7 @@ export function PrepClient({ id }: { id: string }) {
               </button>
             </div>
             <div>
+              <VocabMat lessonId={id} />
               {materials.map((x) => (
                 <details key={x.key} className="mat" style={{ borderBottom: "1px solid var(--line)" }}>
                   <summary className="row" style={{ padding: "14px 20px", gap: 12 }}>
