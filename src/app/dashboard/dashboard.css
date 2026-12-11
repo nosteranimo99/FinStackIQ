@@ -758,3 +758,12 @@ html:has(.dd), body:has(.dd) { background: #FAFAF7; color-scheme: light; }
 .dd .vocab__list { margin: 0; display: grid; gap: 8px; }
 .dd .vocab__list dt { font-weight: 600; font-size: 14px; }
 .dd .vocab__list dd { margin: 0; font-size: 14px; color: var(--ink-2); }
+
+/* Calendar month filter and locked modules */
+.dd .month-tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line-2); border-radius: var(--radius-pill); background: var(--surface); flex-wrap: wrap; }
+.dd .month-tab { border: 0; background: transparent; padding: 8px 16px; border-radius: var(--radius-pill); font: 600 14px/1 var(--font-body); color: var(--ink-2); cursor: pointer; }
+.dd .month-tab:hover { background: var(--paper); color: var(--ink); }
+.dd .month-tab.is-on { background: var(--brand-blue); color: #fff; }
+.dd .cal__cell.is-locked { background: var(--paper); }
+.dd .cal__cell.is-locked .cal__date .icon { color: var(--ink-3); }
+.dd .cal__cell.is-locked .cal__title { color: var(--ink-2); }

@@ -15,7 +15,6 @@ import {
   moduleById,
   parseISO,
   type CalDay,
-  type ModuleId,
 } from "@/lib/dash/content";
 import { useDash } from "@/lib/dash/store";
 
@@ -25,12 +24,14 @@ export default function CalendarPage() {
   const classId = useDash((s) => s.classId);
   const cls = CLASSES.find((c) => c.id === classId) ?? CLASSES[0];
   const [skipMode, setSkipMode] = useState(false);
-  const [filter, setFilter] = useState<ModuleId | "">("");
+  const [month, setMonth] = useState(TODAY.slice(0, 7));
 
   const cal = useMemo(() => buildCalendar(skips), [skips]);
   const byDate = useMemo(() => new Map(cal.map((d) => [d.date, d])), [cal]);
-  const first = parseISO(cal[0].date);
-  const last = parseISO(cal[cal.length - 1].date);
+  const months = [...new Set(cal.map((c) => c.date.slice(0, 7)))];
+  const inMonth = cal.filter((c) => c.date.startsWith(month));
+  const first = parseISO(inMonth[0]?.date ?? cal[0].date);
+  const last = parseISO(inMonth[inMonth.length - 1]?.date ?? cal[0].date);
   const today = byDate.get(TODAY);
   const taught = cal.filter((d) => d.day && d.date < TODAY).length;
 
@@ -39,7 +40,7 @@ export default function CalendarPage() {
   const d = new Date(first);
   d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
   let wk = 1;
-  while (d <= last) {
+  while (iso(d) <= iso(last)) {
     const days = Array.from({ length: 5 }, (_, i) => {
       const x = new Date(d);
       x.setDate(d.getDate() + i);
@@ -50,7 +51,7 @@ export default function CalendarPage() {
   }
 
   const cell = (key: string) => {
-    const day: CalDay | undefined = byDate.get(key);
+    const day: CalDay | undefined = key.startsWith(month) ? byDate.get(key) : undefined;
     if (!day) return <div key={key} className="cal__cell" aria-hidden="true" />;
     if (day.kind === "noschool") {
       const removable = !!skips[key];
@@ -71,14 +72,16 @@ export default function CalendarPage() {
     const isToday = key === TODAY;
     const past = key < TODAY;
     const m = day.module ? moduleById(day.module) : undefined;
-    const dim = filter && day.module !== filter;
-    const cn = `cal__cell${isToday ? " is-today" : past ? " is-taught" : ""}${dim ? " is-dim" : ""}`;
+    const locked = !day.module;
+    const cn = `cal__cell${isToday ? " is-today" : past ? " is-taught" : ""}${locked ? " is-locked" : ""}`;
     const inner = (
       <>
         <span className="cal__date">
           <span>{fmtDate(key)}</span>
           {isToday ? (
             <StatusPill kind="info">Today</StatusPill>
+          ) : locked ? (
+            <Icon name="lock" size={13} />
           ) : past ? (
             <span className="cal__check">
               <Icon name="check" size={14} />
@@ -91,7 +94,7 @@ export default function CalendarPage() {
         </span>
       </>
     );
-    const style = { "--c": m?.color } as React.CSSProperties;
+    const style = { "--c": m?.color ?? "var(--line-2)" } as React.CSSProperties;
     if (skipMode && !past && !isToday)
       return (
         <button
@@ -139,19 +142,14 @@ export default function CalendarPage() {
       </header>
 
       <div className="row row--wrap" style={{ gap: 16 }}>
-        <label className="row" style={{ gap: 8 }}>
-          <span className="small" style={{ fontWeight: 600 }}>
-            Module
-          </span>
-          <select className="input" style={{ width: 300, minHeight: 40 }} value={filter} onChange={(e) => setFilter(e.target.value as ModuleId | "")}>
-            <option value="">All modules</option>
-            {CORE_MODULES.map((m) => (
-              <option key={m.id} value={m.id}>
-                {m.n}. {m.title}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="month-tabs" role="tablist" aria-label="Month">
+          {months.map((k) => (
+            <button key={k} type="button" role="tab" aria-selected={k === month} className={`month-tab${k === month ? " is-on" : ""}`} onClick={() => setMonth(k)}>
+              {fmtDate(k + "-01", { month: "long" })}
+              {k.slice(0, 4) !== TODAY.slice(0, 4) && ` ${k.slice(0, 4)}`}
+            </button>
+          ))}
+        </div>
         <span className="spacer" />
         <span className="row small muted" style={{ gap: 16 }}>
           {CORE_MODULES.map((m) => (
@@ -160,6 +158,10 @@ export default function CalendarPage() {
               {m.short}
             </span>
           ))}
+          <span className="row" style={{ gap: 6 }}>
+            <Icon name="lock" size={14} />
+            Modules 3–13
+          </span>
           <span className="row" style={{ gap: 6 }}>
             <Icon name="check" size={14} />
             Taught ({taught})

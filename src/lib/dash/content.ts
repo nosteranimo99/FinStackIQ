@@ -157,9 +157,9 @@ export const lessonById = (id: string) => LESSONS.find((l) => l.id === id);
 export const lessonsIn = (pw: ModuleId) => LESSONS.filter((l) => l.pw === pw);
 export const lessonCode = (l: Lesson) => `${moduleById(l.pw).n}.${l.n}`;
 /** "Lesson 2.5" for a calendar day that teaches a lesson, otherwise null. */
-export const dayLessonLabel = (d: { lesson?: string }) => {
+export const dayLessonLabel = (d: { lesson?: string; code?: string }) => {
   const l = d.lesson ? LESSONS.find((x) => x.id === d.lesson) : undefined;
-  return l ? `Lesson ${lessonCode(l)}` : null;
+  return l ? `Lesson ${lessonCode(l)}` : (d.code ?? null);
 };
 export const levelName = (id: LevelId) => LEVELS.find((l) => l[0] === id)?.[1] ?? id;
 export const CORE_IDS = LESSONS.filter((l) => l.pw !== "internships").map((l) => l.id);
@@ -209,12 +209,15 @@ export interface CalDay {
   title: string;
   lesson?: string;
   module?: ModuleId;
+  /** Locked modules 3–13: placeholder label such as "Lesson 3.1" and the module number. */
+  code?: string;
+  mod?: number;
 }
 
 /** Fixed "today" so the demo always shows the same point in the course. */
 export const TODAY = "2026-12-10";
 
-type Plan = { kind: Exclude<DayKind, "noschool">; title: string; lesson?: string; module: ModuleId };
+type Plan = { kind: Exclude<DayKind, "noschool">; title: string; lesson?: string; module?: ModuleId; code?: string; mod?: number };
 
 const PLAN: Plan[] = [
   { kind: "test", title: "Course launch and Banking pre-test", module: "banking" },
@@ -230,6 +233,20 @@ const PLAN: Plan[] = [
   { kind: "lesson", lesson: "g5", title: "", module: "budgeting" },
   { kind: "lab", title: "My Money Plan presentations", module: "budgeting" },
   { kind: "review", title: "Budgeting review and post-test", module: "budgeting" },
+  // Modules 3–13 are locked: one placeholder per lesson day, then a review day.
+  ...data.pathways
+    .filter((p) => p.n > 2)
+    .flatMap((p): Plan[] => [
+      ...Array.from({ length: p.days - 1 }, (_, k): Plan => ({ kind: "lesson", title: p.title, code: `Lesson ${p.n}.${k + 1}`, mod: p.n })),
+      { kind: "review", title: `${p.title} review`, mod: p.n },
+    ]),
+  // Wrap-up week so the course fills 16 school weeks (80 class days).
+  { kind: "review", title: "Course review", mod: 14 },
+  { kind: "review", title: "Course review", mod: 14 },
+  { kind: "lab", title: "Capstone: My Money Plan", mod: 14 },
+  { kind: "lab", title: "Capstone presentations", mod: 14 },
+  { kind: "test", title: "Final exam", mod: 14 },
+  { kind: "lab", title: "Course celebration", mod: 14 },
 ];
 
 const NO_SCHOOL: Record<string, string> = {
@@ -249,6 +266,13 @@ const NO_SCHOOL: Record<string, string> = {
   "2026-12-30": "Winter break",
   "2026-12-31": "Winter break",
   "2027-01-01": "Winter break",
+  "2027-01-18": "MLK Jr. Day",
+  "2027-02-15": "Presidents' Day",
+  "2027-03-29": "Spring break",
+  "2027-03-30": "Spring break",
+  "2027-03-31": "Spring break",
+  "2027-04-01": "Spring break",
+  "2027-04-02": "Spring break",
 };
 
 export const iso = (d: Date) =>
@@ -269,7 +293,7 @@ export function buildCalendar(skips: Record<string, string> = {}): CalDay[] {
       else {
         const p = PLAN[i++];
         const l = p.lesson ? lessonById(p.lesson) : undefined;
-        out.push({ date: key, kind: p.kind, day: i, title: l ? l.title : p.title, lesson: p.lesson, module: p.module });
+        out.push({ date: key, kind: p.kind, day: i, title: l ? l.title : p.title, lesson: p.lesson, module: p.module, code: p.code, mod: p.mod });
       }
     }
     d.setDate(d.getDate() + 1);
