@@ -10,7 +10,7 @@ import { Logo, RoleSwitcher } from "./ui";
 const NAV = [
   { href: "/dashboard/teacher", label: "Today", icon: "today", exact: true },
   { href: "/dashboard/teacher/calendar", label: "Calendar", icon: "calendar" },
-  { href: "/dashboard/teacher/course", label: "Course", icon: "course" },
+  { href: "/dashboard/teacher/course", label: "Course map", icon: "course" },
   { href: "/dashboard/teacher/progress", label: "Student Progress", icon: "progress" },
   { href: "/dashboard/teacher/assessments", label: "Assessments", icon: "assess" },
   { href: "/dashboard/teacher/resources", label: "Prep videos & materials", icon: "folder" },

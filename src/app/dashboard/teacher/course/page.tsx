@@ -12,7 +12,7 @@ export default function CoursePage() {
       <header className="page-head">
         <div className="page-head__text">
           <span className="eyebrow">Course map</span>
-          <h1 className="page-title">Banking and Budgeting</h1>
+          <h1 className="page-title">Personal Finance 101</h1>
         </div>
       </header>
       {CORE_MODULES.map((m) => {
