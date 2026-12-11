@@ -122,7 +122,7 @@ export default function CalendarPage() {
     <>
       <header className="page-head">
         <div className="page-head__text">
-          <span className="eyebrow">{cls.name} · Banking and Budgeting</span>
+          <span className="eyebrow">{cls.name}</span>
           <h1 className="page-title">Course calendar</h1>
         </div>
         <div className="page-actions">
