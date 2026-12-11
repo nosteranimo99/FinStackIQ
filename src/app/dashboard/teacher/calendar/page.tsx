@@ -164,11 +164,7 @@ export default function CalendarPage() {
           </span>
           <span className="row" style={{ gap: 6 }}>
             <Icon name="check" size={14} />
-            Taught ({taught})
-          </span>
-          <span className="row" style={{ gap: 6 }}>
-            <i style={{ width: 14, height: 14, border: "2px solid var(--brand-blue)", borderRadius: 3, display: "block" }} />
-            Today
+            Taught {taught}/{cal.filter((d) => d.day).length}
           </span>
         </span>
       </div>
