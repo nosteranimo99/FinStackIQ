@@ -71,13 +71,8 @@ export function PrepClient({ id }: { id: string }) {
             <div className="card__head">
               <h2 id="tp-h">Teach it</h2>
             </div>
-            <div className="card__body stack-y" style={{ gap: 20 }}>
+            <div className="card__body">
               <ClassTime lessonId={id} />
-              <ol className="ordered explain">
-                {l.explain.map((e, i) => (
-                  <li key={i} dangerouslySetInnerHTML={{ __html: e }} />
-                ))}
-              </ol>
             </div>
           </section>
 
