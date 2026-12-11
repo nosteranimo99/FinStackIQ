@@ -1,0 +1,47 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { STUDENT_ME } from "@/lib/dash/content";
+import { useDashReady } from "@/lib/dash/store";
+import { Icon } from "./Icon";
+import { Logo, RoleSwitcher } from "./ui";
+
+const TABS = [
+  { href: "/dashboard/student", label: "Today", icon: "today", exact: true },
+  { href: "/dashboard/student/stack", label: "My Stack", icon: "course" },
+  { href: "/dashboard/student/tools", label: "Money Tools", icon: "calc" },
+  { href: "/dashboard/student/me", label: "Me", icon: "me" },
+];
+
+export function StudentShell({ children }: { children: React.ReactNode }) {
+  const path = usePathname();
+  useDashReady();
+  const active = (href: string, exact?: boolean) => (exact ? path === href : path.startsWith(href));
+  const tabs = (cls: string) => (
+    <nav className={cls} aria-label="Main">
+      {TABS.map((t) => (
+        <Link key={t.href} href={t.href} aria-current={active(t.href, t.exact) ? "page" : undefined}>
+          <Icon name={t.icon} />
+          {t.label}
+        </Link>
+      ))}
+    </nav>
+  );
+  return (
+    <div className="app-top has-bottom-tabs">
+      <header className="topnav">
+        <Logo href="/dashboard/student" />
+        {tabs("top-tabs")}
+        <RoleSwitcher role="student" />
+        <span className="avatar" aria-label={`Signed in as ${STUDENT_ME.name}`}>
+          {STUDENT_ME.initials}
+        </span>
+      </header>
+      <main className="page page--center" id="main">
+        {children}
+      </main>
+      {tabs("bottom-tabs")}
+    </div>
+  );
+}

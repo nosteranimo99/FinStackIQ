@@ -22,6 +22,20 @@ This repository is the **preview build** shown on introductory calls with teache
 | `/district` | The customer view for a sample district: free teachers becoming a pipeline, licensed seats, a $25-per-student calculator, 13-of-13 coverage, the mandate timeline, and a license request form. |
 | `/tour` | A six-stop guided tour, plus "Load preview data", which puts you in the sample class as a student seven lessons in. |
 
+## Unified dashboard (`/dashboard`)
+
+One FinStack IQ dashboard for teachers and students, in the Dr. Dapper design system (light theme, Bricolage Grotesque, Public Sans, IBM Plex Mono). A "View as" switcher moves between **Teacher** and **Student**; **Principal** and **District** are shown as coming soon.
+
+| Route | What it is |
+| --- | --- |
+| `/dashboard/teacher` | Today: the day's lesson with the 60-minute segment bar, Start lesson (opens practice for students), this week, class progress by module, students who need you. |
+| `/dashboard/teacher/calendar` | Course calendar ported from Dr. Dapper, Banking and Budgeting only: 13 school days, Nov 19 to Dec 14, holidays blocked, "Skip date" shifts the rest of the course. Get Hired is a separate bonus feature, not on the calendar. |
+| `/dashboard/teacher/lessons/[id]` | Lesson prep: 3-minute prep video with captions and transcript, what students will learn, talking points, class questions, materials and sources, team task, and a collapsible answer key. |
+| `/dashboard/teacher/course`, `/progress`, `/assessments`, `/resources`, `/get-hired` | Course map, class progress bars and roster, pre/post tests, all prep videos and free resources, and the Get Hired bonus class with the internship dashboard (School view). |
+| `/dashboard/student` | Today, My Stack (Banking and Budgeting open, the other 11 of 13 modules locked), lessons with student videos and knowledge checks, Money Tools (Stack First paycheck split), Me (badges). Get Hired (lessons, mock interview, internship job board) is linked from Today. |
+
+Content comes from the FinStack IQ slice export: `src/lib/dash/slice.json` (Banking, Budgeting and Get Hired lessons, tests, sources, demo roster) and the videos in `public/media`. The internship dashboard is the uploaded HTML, served from `public/get-hired/index.html` and embedded in an iframe. Dashboard progress is saved in this browser under `finstackiq:dashboard:v1`.
+
 ## The course
 
 Thirteen lessons, one per subject in California Education Code 51284.5. Every lesson is the same 45-minute shape: warm-up → the decision → the consequence and the coach → discussion → reflection and exit ticket.

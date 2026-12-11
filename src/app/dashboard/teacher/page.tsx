@@ -1,0 +1,170 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo } from "react";
+import { Icon } from "@/components/dash/Icon";
+import { initials } from "@/components/dash/ui";
+import {
+  CLASSES,
+  ROSTER,
+  TEACHER,
+  TODAY,
+  buildCalendar,
+  dayLessonLabel,
+  fmtDate,
+  iso,
+  lessonById,
+  lessonCode,
+  moduleById,
+} from "@/lib/dash/content";
+import { useDash } from "@/lib/dash/store";
+import { moduleStats, needsYou } from "@/lib/dash/stats";
+
+export default function TeacherToday() {
+  const skips = useDash((s) => s.skips);
+  const classId = useDash((s) => s.classId);
+  const cls = CLASSES.find((c) => c.id === classId) ?? CLASSES[0];
+
+  const cal = useMemo(() => buildCalendar(skips), [skips]);
+  const today = cal.find((d) => d.date === TODAY);
+  const lesson = today?.lesson ? lessonById(today.lesson) : undefined;
+  const mod = today?.module ? moduleById(today.module) : undefined;
+
+  // Mon–Fri of this week
+  const t = new Date(TODAY + "T12:00:00");
+  const monday = new Date(t);
+  monday.setDate(t.getDate() - ((t.getDay() + 6) % 7));
+  const week = Array.from({ length: 5 }, (_, i) => {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + i);
+    const key = iso(d);
+    return cal.find((c) => c.date === key) ?? { date: key, kind: "noschool" as const, title: "No class" };
+  });
+
+  const need = needsYou();
+
+  return (
+    <>
+      <header className="page-head">
+        <div className="page-head__text">
+          <span className="eyebrow">
+            {fmtDate(TODAY, { weekday: "long", month: "long", day: "numeric" })}
+          </span>
+          <h1 className="page-title">Good morning, {TEACHER.short}</h1>
+        </div>
+        <div className="page-actions">
+          <Link className="btn btn--quiet" href="/dashboard/teacher/calendar">
+            <Icon name="calendar" />
+            Open calendar
+          </Link>
+        </div>
+      </header>
+
+      <div className="layout-2">
+        <div className="col">
+          {today && (
+            <article className="card" aria-labelledby="today-title">
+              <div className="card__body stack-y" style={{ gap: 20, padding: 32 }}>
+                <div className="row" style={{ justifyContent: "space-between" }}>
+                  <span className="lesson-card__course">
+                    <i className="course-dot" style={{ "--c": mod?.color } as React.CSSProperties} />
+                    {lesson ? `Lesson ${lessonCode(lesson)} · ` : ""}
+                    {mod?.title}
+                  </span>
+                  <span className="tag">
+                    <Icon name="clock" size={14} />
+                    {cls.name.split(" · ")[0]} · {cls.time}
+                  </span>
+                </div>
+                <h2 id="today-title" style={{ fontSize: 44, letterSpacing: "-0.025em" }}>
+                  {today.title}
+                </h2>
+                {lesson && (
+                  <p className="muted" style={{ maxWidth: "60ch" }}>
+                    {lesson.video.desc}
+                  </p>
+                )}
+                {lesson && (
+                  <div className="row row--wrap" style={{ paddingTop: 8 }}>
+                    <Link className="btn btn--primary btn--lg" href={`/dashboard/teacher/lessons/${lesson.id}`}>
+                      <Icon name="video" />
+                      Prep in 5 min
+                    </Link>
+                  </div>
+                )}
+              </div>
+            </article>
+          )}
+          <section aria-labelledby="week-h">
+            <div className="section-head">
+              <h2 id="week-h">This week</h2>
+              <Link href="/dashboard/teacher/calendar" className="small">
+                Full calendar
+              </Link>
+            </div>
+            <div className="grid-5">
+              {week.map((d) => {
+                const isToday = d.date === TODAY;
+                const past = d.date < TODAY;
+                const body = (
+                  <>
+                    <span className="stack-y" style={{ gap: 4 }}>
+                      <span className="lesson-card__day">{fmtDate(d.date, { weekday: "short", month: "short", day: "numeric" })}</span>
+                      {dayLessonLabel(d) ? <span className="lesson-card__day">{dayLessonLabel(d)}</span> : null}
+                    </span>
+                    <span className="lesson-card__title" style={{ fontSize: "clamp(12px, calc(100cqi / 7.6), 18px)", hyphens: "none", overflowWrap: "normal", wordBreak: "normal", textWrap: "pretty" }}>
+                      {d.title}
+                    </span>
+                  </>
+                );
+                const cn = `lesson-card${isToday ? " is-today" : past ? " is-taught" : ""}`;
+                const style = { minHeight: 180, padding: 14, gap: 14, minWidth: 0, containerType: "inline-size" as const };
+                return "lesson" in d && d.lesson ? (
+                  <Link key={d.date} className={cn} style={style} href={`/dashboard/teacher/lessons/${d.lesson}`}>
+                    {body}
+                  </Link>
+                ) : (
+                  <div key={d.date} className={cn} style={style}>
+                    {body}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        </div>
+
+        <aside className="col">
+          <div className="stat-row stat-row--stack">
+            <div className="stat-tile">
+              <span className="stat-tile__label">Students</span>
+              <span className="stat-tile__value">{ROSTER.length}</span>
+            </div>
+            <div className="stat-tile">
+              <span className="stat-tile__label">Class average</span>
+              <span className="stat-tile__value">{moduleStats("budgeting").avg}%</span>
+            </div>
+          </div>
+
+          <section className="card" aria-labelledby="need-h">
+            <div className="card__head">
+              <h2 id="need-h">Needs help</h2>
+              <span className="num hint">{need.length}</span>
+            </div>
+            <ul className="list list--padded">
+              {need.map((s) => (
+                <li key={s.id}>
+                  <Link className="person list__main" href={`/dashboard/teacher/students/${s.id}`} style={{ flex: 1, color: "var(--ink)" }}>
+                    <span className="avatar avatar--sm">{initials(s.name)}</span>
+                    {s.name}
+                  </Link>
+                  <Icon name="chevron" size={16} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+    </>
+  );
+}
