@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Icon } from "@/components/dash/Icon";
 import { InternshipEmbed } from "@/components/dash/InternshipEmbed";
 import { Meter, StatusPill } from "@/components/dash/ui";
-import { BONUS, MOCK, VIDEOS, lessonCode, lessonsIn } from "@/lib/dash/content";
+import { BONUS, MOCK, VIDEOS, lessonsIn } from "@/lib/dash/content";
 import { useDash } from "@/lib/dash/store";
 
 export default function StudentGetHired() {
@@ -23,63 +23,63 @@ export default function StudentGetHired() {
     <>
       <header className="page-head">
         <div className="page-head__text">
-          <span className="eyebrow">Bonus class · Students {BONUS.ages} or grades {BONUS.grades}</span>
+          <span className="eyebrow">Self-paced · Ages {BONUS.ages} · No teacher needed</span>
           <h1 className="page-title">Get Hired</h1>
-          <p className="page-lede">{BONUS.lead}</p>
-          <div className="row row--wrap small muted" style={{ gap: 16 }}>
-            <span>
-              <span className="num">{ls.length}</span> lessons × <span className="num">60</span> min
+          <p className="page-lede">
+            Work through all {ls.length} units on your own time. Each unit starts with a short video on what you’ll learn,
+            then you practice, take a quick check and do a challenge on your own.
+          </p>
+          <div className="row" style={{ gap: 12, maxWidth: 420 }}>
+            <Meter pct={(done / ls.length) * 100} color="var(--brand-blue)" label="Get Hired progress" lg />
+            <span className="small muted" style={{ whiteSpace: "nowrap" }}>
+              <span className="num">{done}</span> of {ls.length} units
             </span>
-            <span>
-              <span className="num">{done}</span> of {ls.length} done
-            </span>
-          </div>
-          <div style={{ maxWidth: 420 }}>
-            <Meter pct={(done / ls.length) * 100} color="var(--brand-purple)" label="Get Hired progress" lg />
           </div>
         </div>
         {next && (
           <div className="page-actions">
             <Link className="btn btn--primary" href={`/dashboard/student/lessons/${next.id}`}>
-              Continue Lesson {lessonCode(next)}
+              {done ? "Continue" : "Start"} Unit {next.n}
             </Link>
           </div>
         )}
       </header>
 
-      <div className="layout-60">
-        <section className="card" aria-labelledby="ll-h">
-          <div className="card__head">
-            <h2 id="ll-h">Lessons</h2>
-          </div>
-          <ol className="list list--padded">
-            {ls.map((l) => {
-              const r = results[l.id];
-              return (
-                <li key={l.id}>
-                  <span className="num muted" style={{ width: 32 }}>
-                    {lessonCode(l)}
+      <section aria-labelledby="units-h" className="stack-y" style={{ gap: 12 }}>
+        <h2 id="units-h">Units</h2>
+        <div className="unit-grid">
+          {ls.map((l) => {
+            const r = results[l.id];
+            const v = VIDEOS[l.id];
+            return (
+              <Link key={l.id} className="unit-card" href={`/dashboard/student/lessons/${l.id}`}>
+                <span className="unit-card__thumb" style={{ backgroundImage: v?.poster ? `url(${v.poster})` : undefined }}>
+                  <span className="unit-card__play" aria-hidden>
+                    ▶
                   </span>
-                  <Link className="list__main" style={{ flex: 1 }} href={`/dashboard/student/lessons/${l.id}`}>
-                    {l.title}
-                  </Link>
-                  <span className="hint num">{VIDEOS[l.id]?.dur}</span>
-                  {r?.done ? (
-                    <span className="check-badge">
-                      <Icon name="check" size={14} />
-                      Done
-                    </span>
-                  ) : l.id === next?.id ? (
-                    <StatusPill kind="info">Up next</StatusPill>
-                  ) : (
-                    <span style={{ width: 64 }} />
-                  )}
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-        <aside className="col">
+                  {v?.dur && <span className="unit-card__dur num">{v.dur}</span>}
+                </span>
+                <span className="unit-card__body">
+                  <span className="row" style={{ justifyContent: "space-between" }}>
+                    <span className="eyebrow">Unit {l.n}</span>
+                    {r?.done ? (
+                      <span className="check-badge">
+                        <Icon name="check" size={14} />
+                        Done
+                      </span>
+                    ) : l.id === next?.id ? (
+                      <StatusPill kind="info">Up next</StatusPill>
+                    ) : null}
+                  </span>
+                  <strong className="unit-card__title">{l.title}</strong>
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 20, alignItems: "start" }}>
           <section className="card" aria-labelledby="pc-h">
             <div className="card__head">
               <h2 id="pc-h">Mock interview prep</h2>
@@ -119,7 +119,6 @@ export default function StudentGetHired() {
               ))}
             </div>
           </section>
-        </aside>
       </div>
 
       <InternshipEmbed view="student" />

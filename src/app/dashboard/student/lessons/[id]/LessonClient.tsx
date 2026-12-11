@@ -34,7 +34,7 @@ export function LessonClient({ id }: { id: string }) {
               {l.pw === "internships" ? "Get Hired" : "My Stack"}
             </Link>
             <Icon name="chevron" size={14} />
-            <span>Lesson {lessonCode(l)}</span>
+            <span>{l.pw === "internships" ? `Unit ${l.n}` : `Lesson ${lessonCode(l)}`}</span>
           </nav>
           <span className="lesson-card__course">
             <i className="course-dot" style={{ "--c": m.color } as React.CSSProperties} />
@@ -52,6 +52,7 @@ export function LessonClient({ id }: { id: string }) {
 
       <div className="layout-60">
         <div className="col">
+          {l.pw === "internships" && <span className="eyebrow">Start here: watch the unit video</span>}
           <VideoPlayer media={VIDEOS[id]} title={l.video.title} transcript={l.video.transcript} />
 
           <section className="card" aria-labelledby="ex-h">

@@ -134,11 +134,11 @@ export default function StudentToday() {
           </Link>
           <Link className="card card-link" href="/dashboard/student/get-hired">
             <div className="card__body stack-y" style={{ gap: 10 }}>
-              <span className="eyebrow">Bonus class</span>
+              <span className="eyebrow">Self-paced · On your own time</span>
               <strong style={{ fontSize: 18 }}>Get Hired: The Teen Job Playbook</strong>
-              <Meter pct={(ghDone / gh.length) * 100} color="var(--brand-purple)" label="Get Hired progress" />
+              <Meter pct={(ghDone / gh.length) * 100} color="var(--brand-blue)" label="Get Hired progress" />
               <span className="small muted">
-                <span className="num">{ghDone}</span> of {gh.length} lessons{nextGh ? ` · next: ${nextGh.title}` : ""}
+                <span className="num">{ghDone}</span> of {gh.length} units{nextGh ? ` · next: ${nextGh.title}` : ""}
               </span>
             </div>
           </Link>
