@@ -6,7 +6,6 @@ import { Icon } from "@/components/dash/Icon";
 import { initials } from "@/components/dash/ui";
 import {
   CLASSES,
-  PREP,
   ROSTER,
   TEACHER,
   TODAY,
@@ -23,8 +22,6 @@ import { moduleStats, needsYou } from "@/lib/dash/stats";
 
 export default function TeacherToday() {
   const skips = useDash((s) => s.skips);
-  const opened = useDash((s) => s.opened);
-  const openLesson = useDash((s) => s.openLesson);
   const classId = useDash((s) => s.classId);
   const cls = CLASSES.find((c) => c.id === classId) ?? CLASSES[0];
 
@@ -45,7 +42,6 @@ export default function TeacherToday() {
   });
 
   const need = needsYou();
-  const isOpen = lesson ? !!opened[lesson.id] : false;
 
   return (
     <>
@@ -90,17 +86,10 @@ export default function TeacherToday() {
                 )}
                 {lesson && (
                   <div className="row row--wrap" style={{ paddingTop: 8 }}>
-                    <button className="btn btn--primary btn--lg" type="button" onClick={() => openLesson(lesson.id, !isOpen)}>
-                      <Icon name="play" />
-                      {isOpen ? "Close student practice" : "Start lesson"}
-                    </button>
-                    <Link className="btn btn--secondary btn--lg" href={`/dashboard/teacher/lessons/${lesson.id}`}>
+                    <Link className="btn btn--primary btn--lg" href={`/dashboard/teacher/lessons/${lesson.id}`}>
                       <Icon name="video" />
                       Prep in 5 min
                     </Link>
-                    <span className="hint">
-                      {isOpen ? "Practice is open on student devices." : `Prep video is ${PREP[lesson.id]?.dur ?? "3:00"}.`}
-                    </span>
                   </div>
                 )}
               </div>
