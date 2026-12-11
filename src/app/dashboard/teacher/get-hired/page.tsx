@@ -15,7 +15,6 @@ export default function TeacherGetHired() {
         <div className="page-head__text">
           <span className="eyebrow">Bonus class · Ages {BONUS.ages} · Grades {BONUS.grades}</span>
           <h1 className="page-title">Get Hired: The Teen Job Playbook</h1>
-          <p className="page-lede">{BONUS.lead}</p>
         </div>
         <div className="page-actions">
           <Link className="btn btn--primary" href="/dashboard/teacher/lessons/i1">
