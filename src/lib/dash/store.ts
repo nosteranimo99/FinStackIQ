@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import type { LevelId, ModuleId } from "./content";
+import { syncMe, visibleResults, type LevelId, type ModuleId } from "./content";
 
 export const DASH_KEY = "finstackiq:dashboard:v1";
 
@@ -109,4 +109,16 @@ export function useDashReady() {
     if (!useDash.persist.hasHydrated()) void useDash.persist.rehydrate();
   }, []);
   return ready;
+}
+
+// The demo student's saved work feeds their row in the teacher's roster.
+syncMe(useDash.getState().results);
+useDash.subscribe((s, prev) => {
+  if (s.results !== prev.results) syncMe(s.results);
+});
+
+/** The student's saved work, as of today: lessons count once their class day has passed (or if done in this browser). */
+export function useResults() {
+  const results = useDash((s) => s.results);
+  return useMemo(() => visibleResults(results), [results]);
 }

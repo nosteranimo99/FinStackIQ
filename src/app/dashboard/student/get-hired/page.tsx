@@ -5,10 +5,10 @@ import { Icon } from "@/components/dash/Icon";
 import { InternshipEmbed } from "@/components/dash/InternshipEmbed";
 import { Meter, StatusPill } from "@/components/dash/ui";
 import { BONUS, MOCK, VIDEOS, lessonsIn } from "@/lib/dash/content";
-import { useDash } from "@/lib/dash/store";
+import { useDash, useResults } from "@/lib/dash/store";
 
 export default function StudentGetHired() {
-  const results = useDash((s) => s.results);
+  const results = useResults();
   const mock = useDash((s) => s.mock);
   const setMock = useDash((s) => s.setMock);
   const prepped = useDash((s) => s.prepped);

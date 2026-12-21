@@ -4,16 +4,17 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { Icon } from "@/components/dash/Icon";
 import { Meter, Notice, StackMeter, StatusPill } from "@/components/dash/ui";
-import { CORE_IDS, STUDENT_ME, TEACHER, TODAY, buildCalendar, dayLessonLabel, fmtDate, lessonById, lessonCode, lessonsIn, moduleById } from "@/lib/dash/content";
-import { useDash } from "@/lib/dash/store";
+import { CORE_IDS, STUDENT_ME, TEACHER, TODAY, buildCalendar, dayLessonLabel, nextClassDay, fmtDate, lessonById, lessonCode, lessonsIn, moduleById } from "@/lib/dash/content";
+import { useDash, useResults } from "@/lib/dash/store";
 
 export default function StudentToday() {
   const skips = useDash((s) => s.skips);
   const opened = useDash((s) => s.opened);
   const openLesson = useDash((s) => s.openLesson);
-  const results = useDash((s) => s.results);
+  const results = useResults();
   const cal = useMemo(() => buildCalendar(skips), [skips]);
-  const today = cal.find((d) => d.date === TODAY);
+  const today = nextClassDay(cal);
+  const isNow = today?.date === TODAY;
   const lesson = today?.lesson ? lessonById(today.lesson) : undefined;
   const mod = today?.module ? moduleById(today.module) : undefined;
   const isOpen = lesson ? !!opened[lesson.id] : false;
@@ -21,7 +22,7 @@ export default function StudentToday() {
   const gh = lessonsIn("internships");
   const ghDone = gh.filter((l) => results[l.id]?.done).length;
   const nextGh = gh.find((l) => !results[l.id]?.done);
-  const upcoming = cal.filter((d) => d.date > TODAY && d.kind !== "noschool").slice(0, 2);
+  const upcoming = cal.filter((d) => d.date > (today?.date ?? TODAY) && d.kind !== "noschool").slice(0, 2);
 
   return (
     <>
@@ -39,10 +40,10 @@ export default function StudentToday() {
               <div className="card__body stack-y" style={{ gap: 16, padding: 28 }}>
                 <span className="lesson-card__course">
                   <i className="course-dot" style={{ "--c": mod?.color } as React.CSSProperties} />
-                  {dayLessonLabel(today) ?? "In class today"}
+                  {[dayLessonLabel(today), isNow ? "" : fmtDate(today.date, { weekday: "long", month: "short", day: "numeric" })].filter(Boolean).join(" · ") || "In class today"}
                 </span>
                 <h2 id="ic-h" style={{ fontSize: 32 }}>
-                  In class today: {mod?.short}
+                  {isNow ? "In class today" : "Next class"}: {mod?.short}
                 </h2>
                 <p className="muted">{today.title}. Your teacher leads the lesson; practice opens near the end of class.</p>
                 {lesson && !isOpen && (
@@ -94,9 +95,9 @@ export default function StudentToday() {
                     <Link className="list__main" href={`/dashboard/student/lessons/${lesson.id}`}>
                       Exit ticket · Lesson {lessonCode(lesson)}
                     </Link>
-                    <div className="small muted">{lesson.levels.mover.check.length} questions · end of class today</div>
+                    <div className="small muted">{lesson.levels.mover.check.length} questions · end of class {isNow ? "today" : fmtDate(today!.date, { weekday: "long" })}</div>
                   </div>
-                  <StatusPill kind="info">Today</StatusPill>
+                  <StatusPill kind="info">{isNow ? "Today" : fmtDate(today!.date, { month: "short", day: "numeric" })}</StatusPill>
                 </li>
               )}
               {upcoming.map((d) => (

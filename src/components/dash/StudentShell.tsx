@@ -17,7 +17,7 @@ const TABS = [
 
 export function StudentShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
-  useDashReady();
+  const ready = useDashReady();
   const active = (href: string, exact?: boolean) => (exact ? path === href : path.startsWith(href));
   const tabs = (cls: string) => (
     <nav className={cls} aria-label="Main">
@@ -41,7 +41,7 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
         </span>
       </header>
       <main className="page page--center" id="main">
-        {children}
+        {ready ? children : null}
       </main>
       {tabs("bottom-tabs")}
     </div>

@@ -1,10 +1,10 @@
 "use client";
 
 import { BADGES, STUDENT_ME, lessonsIn } from "@/lib/dash/content";
-import { useDash } from "@/lib/dash/store";
+import { useDash, useResults } from "@/lib/dash/store";
 
 export default function MePage() {
-  const results = useDash((s) => s.results);
+  const results = useResults();
   const tests = useDash((s) => s.tests);
   const reset = useDash((s) => s.reset);
   const all = (pw: "banking" | "budgeting" | "internships") => lessonsIn(pw).every((l) => results[l.id]?.done);

@@ -112,10 +112,17 @@ export const FREE_RES = data.freeRes;
 export const STANDARDS = data.standards;
 export const LESSON_STANDARDS = data.lessonStandards;
 export const PROMPTS = data.prompts;
-/** Demo class of 20 students. */
-export const ROSTER: RosterStudent[] = data.roster
+/** Demo class of 20 students, as recorded in the full demo data (every lesson). */
+const ROSTER_ALL: RosterStudent[] = data.roster
   .slice(0, 20)
   .map((s) => ({ ...s, status: (s.status as string) === "ahead" ? "ok" : s.status }) as RosterStudent);
+/** The roster entry for the student whose view this demo shows (Jaylen Carter). */
+export const ME_ID = ROSTER_ALL.find((s) => s.name === "Jaylen Carter")?.id ?? ROSTER_ALL[0].id;
+/**
+ * The class as of today: only lessons whose class day has passed count, so progress grows with the real date.
+ * Filled in below, once the calendar exists; the student's own entry follows their saved work (see syncMe).
+ */
+export const ROSTER: RosterStudent[] = [];
 /** The 13 graduation modules. Only Banking and Budgeting are open in this demo. */
 export const PATHWAYS = data.pathways;
 
@@ -214,8 +221,13 @@ export interface CalDay {
   mod?: number;
 }
 
-/** Fixed "today" so the demo always shows the same point in the course. */
-export const TODAY = "2026-12-10";
+/** Today's date on the viewer's own clock (YYYY-MM-DD), so the calendar and progress follow the real date. */
+export const TODAY = (() => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+})();
+/** Module 1 runs the week before winter break; Module 2 starts Monday, January 4, 2027. */
+export const COURSE_START = "2026-12-14";
 
 type Plan = { kind: Exclude<DayKind, "noschool">; title: string; lesson?: string; module?: ModuleId; code?: string; mod?: number };
 
@@ -282,7 +294,7 @@ export const parseISO = (s: string) => new Date(s + "T12:00:00");
 /** Lays the course plan onto school days, skipping holidays and teacher-skipped dates. */
 export function buildCalendar(skips: Record<string, string> = {}): CalDay[] {
   const out: CalDay[] = [];
-  const d = parseISO("2026-11-19");
+  const d = parseISO(COURSE_START);
   let i = 0;
   while (i < PLAN.length) {
     const wd = d.getDay();
@@ -302,6 +314,47 @@ export function buildCalendar(skips: Record<string, string> = {}): CalDay[] {
 }
 
 export const TOTAL_DAYS = PLAN.length;
+
+/** Today's class, or the next one when today has none (a weekend or a break). */
+export const nextClassDay = (cal: CalDay[]) => cal.find((d) => d.date >= TODAY && d.kind !== "noschool");
+
+/** Lessons whose class day is before today: the ones students can have finished. */
+export const TAUGHT = new Set(
+  buildCalendar()
+    .filter((d) => d.lesson && d.date < TODAY)
+    .map((d) => d.lesson as string),
+);
+// Get Hired is self-paced, outside the calendar: it counts whenever a student did it.
+for (const l of LESSONS) if (l.pw === "internships") TAUGHT.add(l.id);
+
+function asOfToday(s: RosterStudent): RosterStudent {
+  const done = s.done.filter((id) => TAUGHT.has(id));
+  const scores = Object.fromEntries(Object.entries(s.scores).filter(([id]) => TAUGHT.has(id)));
+  const core = Object.entries(scores).filter(([id]) => !id.startsWith("i")).map(([, v]) => v);
+  const avg = core.length ? Math.round(core.reduce((a, b) => a + b, 0) / core.length) : null;
+  const coreTaught = [...TAUGHT].some((id) => !id.startsWith("i"));
+  const status: RosterStudent["status"] = coreTaught && !done.some((id) => !id.startsWith("i")) ? "new" : s.status;
+  return { ...s, done, scores, avg, status };
+}
+ROSTER.push(...ROSTER_ALL.map(asOfToday));
+
+/** Saved student work counts once its class day has passed, or at once if the student did it in this browser. */
+export function visibleResults<T extends { done: boolean; at?: number }>(results: Record<string, T>) {
+  return Object.fromEntries(Object.entries(results).filter(([id, r]) => TAUGHT.has(id) || (r.at ?? 0) > 1e12)) as Record<string, T>;
+}
+
+/** Keeps the demo student's roster row in step with their own saved work, so the teacher sees what the student did. */
+export function syncMe(results: Record<string, { done: boolean; score?: number; at?: number }>) {
+  const i = ROSTER.findIndex((s) => s.id === ME_ID);
+  if (i < 0) return;
+  const mine = visibleResults(results);
+  const done = Object.entries(mine).filter(([, r]) => r.done).map(([id]) => id);
+  const scores = Object.fromEntries(Object.entries(mine).filter(([, r]) => r.score != null).map(([id, r]) => [id, r.score as number]));
+  const core = Object.entries(scores).filter(([id]) => !id.startsWith("i")).map(([, v]) => v);
+  const avg = core.length ? Math.round(core.reduce((a, b) => a + b, 0) / core.length) : null;
+  const status: RosterStudent["status"] = !done.length ? "new" : avg != null && avg < 70 ? "support" : "ok";
+  ROSTER[i] = { ...ROSTER[i], done, scores, avg, status };
+}
 
 export const fmtDate = (s: string, opts: Intl.DateTimeFormatOptions = { month: "short", day: "numeric" }) =>
   parseISO(s).toLocaleDateString("en-US", opts);
