@@ -7,15 +7,12 @@ import { ClassTime } from "@/components/dash/ClassTime";
 import { Icon } from "@/components/dash/Icon";
 import { StatusPill, VideoPlayer } from "@/components/dash/ui";
 import { LEVELS, PREP, PROMPTS, SIM_NAME, SOURCES, VIDEOS, lessonById, lessonCode, moduleById, type LevelId } from "@/lib/dash/content";
-import { useDash } from "@/lib/dash/store";
 import { lessonStats } from "@/lib/dash/stats";
 
 
 export function PrepClient({ id }: { id: string }) {
   const l = lessonById(id)!;
   const m = moduleById(l.pw);
-  const opened = useDash((s) => !!s.opened[id]);
-  const openLesson = useDash((s) => s.openLesson);
   const [level, setLevel] = useState<LevelId>("mover");
   const stats = lessonStats(id);
   const prompts = PROMPTS.filter((p) => p.lesson === id);
@@ -54,10 +51,6 @@ export function PrepClient({ id }: { id: string }) {
           <Link className="btn btn--secondary" href={`/dashboard/student/lessons/${id}`}>
             Preview as student
           </Link>
-          <button className="btn btn--primary" type="button" onClick={() => openLesson(id, !opened)}>
-            <Icon name="play" />
-            {opened ? "Close practice" : "Start lesson"}
-          </button>
         </div>
       </header>
 
