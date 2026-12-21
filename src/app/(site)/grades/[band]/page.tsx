@@ -34,7 +34,6 @@ export default async function BandPage({ params }: PageProps<"/grades/[band]">) 
           {main && (
             <div className="row">
               <Link className="btn lg" href="/dashboard/teacher">Check out our demo</Link>
-              <Link className="btn ghost lg" href="/#states">Requirements by state</Link>
             </div>
           )}
         </section>

@@ -27,9 +27,6 @@ export default function SiteHome() {
             <Link className="btn lg" href="/dashboard/teacher">
               Check out our demo
             </Link>
-            <a className="btn ghost lg" href="#states">
-              Requirements by state
-            </a>
           </div>
           <ul className="stats" aria-label="At a glance">
             <li><b>13</b> courses</li>
