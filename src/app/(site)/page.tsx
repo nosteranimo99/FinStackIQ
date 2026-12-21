@@ -20,9 +20,9 @@ export default function SiteHome() {
         <section className="hero wrap" aria-labelledby="h-hero">
           <p className="eye">Financial literacy</p>
           <h1 id="h-hero">
-            Every high schooler, <span className="gt">financially intelligent.</span>
+            Every student, <span className="gt">financially intelligent.</span>
           </h1>
-          <p className="sub">The personal finance course for high school, ready to teach, with results you can see.</p>
+          <p className="sub">The personal finance course for students, ready to teach, with results you can see.</p>
           <div className="row">
             <Link className="btn lg" href="/dashboard/teacher">
               Check out our demo
