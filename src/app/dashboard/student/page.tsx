@@ -3,21 +3,18 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { Icon } from "@/components/dash/Icon";
-import { Meter, Notice, StackMeter, StatusPill } from "@/components/dash/ui";
+import { Meter, StackMeter, StatusPill } from "@/components/dash/ui";
 import { CORE_IDS, STUDENT_ME, TEACHER, TODAY, buildCalendar, dayLessonLabel, nextClassDay, fmtDate, lessonById, lessonCode, lessonsIn, moduleById } from "@/lib/dash/content";
 import { useDash, useResults } from "@/lib/dash/store";
 
 export default function StudentToday() {
   const skips = useDash((s) => s.skips);
-  const opened = useDash((s) => s.opened);
-  const openLesson = useDash((s) => s.openLesson);
   const results = useResults();
   const cal = useMemo(() => buildCalendar(skips), [skips]);
   const today = nextClassDay(cal);
   const isNow = today?.date === TODAY;
   const lesson = today?.lesson ? lessonById(today.lesson) : undefined;
   const mod = today?.module ? moduleById(today.module) : undefined;
-  const isOpen = lesson ? !!opened[lesson.id] : false;
   const coreDone = CORE_IDS.filter((id) => results[id]?.done).length;
   const gh = lessonsIn("internships");
   const ghDone = gh.filter((l) => results[l.id]?.done).length;
@@ -45,39 +42,13 @@ export default function StudentToday() {
                 <h2 id="ic-h" style={{ fontSize: 32 }}>
                   {isNow ? "In class today" : "Next class"}: {mod?.short}
                 </h2>
-                <p className="muted">{today.title}. Your teacher leads the lesson; practice opens near the end of class.</p>
-                {lesson && !isOpen && (
-                  <Notice tone="quiet" title="Your teacher will open practice soon">
-                    Stay with the class discussion. This button turns on when practice opens.
-                  </Notice>
-                )}
+                <p className="muted">{today.title}. Practice it on your own, any time.</p>
                 {lesson && (
                   <div className="row row--wrap">
-                    {isOpen ? (
-                      <Link className="btn btn--primary btn--lg" href={`/dashboard/student/lessons/${lesson.id}`}>
-                        <Icon name="play" />
-                        Start practice
-                      </Link>
-                    ) : (
-                      <span className="btn btn--primary btn--lg is-disabled" aria-disabled="true">
-                        <Icon name="play" />
-                        Start practice
-                      </span>
-                    )}
-                  </div>
-                )}
-                {lesson && (
-                  <div className="proto-note">
-                    <b>Demo</b>
-                    <span>Practice state</span>
-                    <div className="segmented" role="group">
-                      <button type="button" aria-pressed={!isOpen} onClick={() => openLesson(lesson.id, false)}>
-                        Waiting for teacher
-                      </button>
-                      <button type="button" aria-pressed={isOpen} onClick={() => openLesson(lesson.id, true)}>
-                        Open
-                      </button>
-                    </div>
+                    <Link className="btn btn--primary btn--lg" href={`/dashboard/student/lessons/${lesson.id}`}>
+                      <Icon name="play" />
+                      Start practice
+                    </Link>
                   </div>
                 )}
               </div>
