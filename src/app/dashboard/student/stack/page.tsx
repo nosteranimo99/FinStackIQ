@@ -4,10 +4,10 @@ import Link from "next/link";
 import { Icon } from "@/components/dash/Icon";
 import { Meter, StatusPill } from "@/components/dash/ui";
 import { CORE_MODULES as MODULES, PATHWAYS, VIDEOS, lessonCode, lessonsIn } from "@/lib/dash/content";
-import { useDash } from "@/lib/dash/store";
+import { useDash, useResults } from "@/lib/dash/store";
 
 export default function MyStack() {
-  const results = useDash((s) => s.results);
+  const results = useResults();
   const tests = useDash((s) => s.tests);
   return (
     <>

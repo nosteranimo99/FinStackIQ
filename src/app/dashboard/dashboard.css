@@ -767,3 +767,6 @@ html:has(.dd), body:has(.dd) { background: #FAFAF7; color-scheme: light; }
 .dd .cal__cell.is-locked { background: var(--paper); }
 .dd .cal__cell.is-locked .cal__date .icon { color: var(--ink-3); }
 .dd .cal__cell.is-locked .cal__title { color: var(--ink-2); }
+
+/* Principal and district views */
+.dd .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-6); }

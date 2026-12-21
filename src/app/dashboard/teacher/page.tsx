@@ -10,6 +10,7 @@ import {
   TEACHER,
   TODAY,
   buildCalendar,
+  nextClassDay,
   dayLessonLabel,
   fmtDate,
   iso,
@@ -18,7 +19,7 @@ import {
   moduleById,
 } from "@/lib/dash/content";
 import { useDash } from "@/lib/dash/store";
-import { moduleStats, needsYou } from "@/lib/dash/stats";
+import { needsYou } from "@/lib/dash/stats";
 
 export default function TeacherToday() {
   const skips = useDash((s) => s.skips);
@@ -26,12 +27,13 @@ export default function TeacherToday() {
   const cls = CLASSES.find((c) => c.id === classId) ?? CLASSES[0];
 
   const cal = useMemo(() => buildCalendar(skips), [skips]);
-  const today = cal.find((d) => d.date === TODAY);
+  const today = nextClassDay(cal);
+  const isNow = today?.date === TODAY;
   const lesson = today?.lesson ? lessonById(today.lesson) : undefined;
   const mod = today?.module ? moduleById(today.module) : undefined;
 
   // Mon–Fri of this week
-  const t = new Date(TODAY + "T12:00:00");
+  const t = new Date((today?.date ?? TODAY) + "T12:00:00");
   const monday = new Date(t);
   monday.setDate(t.getDate() - ((t.getDay() + 6) % 7));
   const week = Array.from({ length: 5 }, (_, i) => {
@@ -42,6 +44,8 @@ export default function TeacherToday() {
   });
 
   const need = needsYou();
+  const avgs = ROSTER.map((s) => s.avg).filter((v): v is number => v != null);
+  const classAvg = avgs.length ? Math.round(avgs.reduce((a, b) => a + b, 0) / avgs.length) : null;
 
   return (
     <>
@@ -73,7 +77,7 @@ export default function TeacherToday() {
                   </span>
                   <span className="tag">
                     <Icon name="clock" size={14} />
-                    {cls.name.split(" · ")[0]} · {cls.time}
+                    {isNow ? "Today" : `Next class · ${fmtDate(today.date, { weekday: "short", month: "short", day: "numeric" })}`} · {cls.time}
                   </span>
                 </div>
                 <h2 id="today-title" style={{ fontSize: 44, letterSpacing: "-0.025em" }}>
@@ -97,7 +101,7 @@ export default function TeacherToday() {
           )}
           <section aria-labelledby="week-h">
             <div className="section-head">
-              <h2 id="week-h">This week</h2>
+              <h2 id="week-h">{week.some((d) => d.date === TODAY) ? "This week" : `Week of ${fmtDate(week[0].date, { month: "short", day: "numeric" })}`}</h2>
               <Link href="/dashboard/teacher/calendar" className="small">
                 Full calendar
               </Link>
@@ -141,7 +145,7 @@ export default function TeacherToday() {
             </div>
             <div className="stat-tile">
               <span className="stat-tile__label">Class average</span>
-              <span className="stat-tile__value">{moduleStats("budgeting").avg}%</span>
+              <span className="stat-tile__value">{classAvg != null ? `${classAvg}%` : "–"}</span>
             </div>
           </div>
 

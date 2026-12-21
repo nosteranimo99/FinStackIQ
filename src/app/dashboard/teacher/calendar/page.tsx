@@ -29,6 +29,8 @@ export default function CalendarPage() {
   const cal = useMemo(() => buildCalendar(skips), [skips]);
   const byDate = useMemo(() => new Map(cal.map((d) => [d.date, d])), [cal]);
   const months = [...new Set(cal.map((c) => c.date.slice(0, 7)))];
+  // Before or after the course, open on its first or last month.
+  if (!months.includes(month)) setMonth(TODAY < cal[0].date ? months[0] : months[months.length - 1]);
   const inMonth = cal.filter((c) => c.date.startsWith(month));
   const first = parseISO(inMonth[0]?.date ?? cal[0].date);
   const last = parseISO(inMonth[inMonth.length - 1]?.date ?? cal[0].date);

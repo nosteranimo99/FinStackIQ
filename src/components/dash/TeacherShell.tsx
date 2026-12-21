@@ -19,7 +19,7 @@ const NAV = [
 
 export function TeacherShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
-  useDashReady();
+  const ready = useDashReady();
   const classId = useDash((s) => s.classId);
   const setClass = useDash((s) => s.setClass);
   const cls = CLASSES.find((c) => c.id === classId) ?? CLASSES[0];
@@ -93,7 +93,7 @@ export function TeacherShell({ children }: { children: React.ReactNode }) {
           </span>
         </header>
         <main className="page" id="main">
-          {children}
+          {ready ? children : null}
         </main>
       </div>
     </div>
