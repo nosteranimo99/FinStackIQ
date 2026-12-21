@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { COURSES, LEVEL_UP } from "@/lib/site/grades";
+import { COURSES } from "@/lib/site/grades";
 
 /** The grades 9–12 main course panel (home page and the 9–12 page). */
 export function GradeBands({ cta = true }: { cta?: boolean }) {
@@ -18,7 +18,6 @@ export function GradeBands({ cta = true }: { cta?: boolean }) {
           <li key={c}><span>{i + 1}</span>{c}</li>
         ))}
       </ol>
-      <p className="gb-bonus"><b>Free Level Up classes:</b> {LEVEL_UP.join(" · ")}</p>
     </div>
   );
 }

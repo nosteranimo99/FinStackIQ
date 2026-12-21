@@ -20,7 +20,7 @@ export const LEVEL_UP = ["Get Hired", "Gambling and the Prediction Markets", "In
 export const BANDS: Band[] = [
   {
     slug: "9-12", label: "9–12", title: "The personal finance course", mins: "45- to 90-minute lessons",
-    blurb: "13 courses for state graduation requirements, plus free Level Up classes.",
+    blurb: "13 courses for state graduation requirements.",
     lessons: [],
   },
   {

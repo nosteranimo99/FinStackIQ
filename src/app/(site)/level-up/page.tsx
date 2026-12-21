@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
+import { HiredPreview } from "./HiredPreview";
 
 export const metadata: Metadata = { title: "Get Hired · FinStack IQ Level Up" };
 
@@ -30,6 +31,11 @@ export default function LevelUp() {
             <li><b>8</b> weeks, summer 2027</li>
             <li><b>0%</b> cut taken</li>
           </ul>
+        </section>
+
+        <section className="wrap sec-tight" aria-labelledby="h-app">
+          <h2 id="h-app">One app for students, parents, employers and schools</h2>
+          <HiredPreview />
         </section>
 
         <section className="wrap sec-tight" aria-labelledby="h-st">
