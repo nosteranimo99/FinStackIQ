@@ -9,7 +9,7 @@ const MAIL = "mailto:info@finstackiq.com?subject=FinStack%20IQ%20Get%20Hired";
 const STEPS: [string, string][] = [
   ["Get ready", "Finish the free Get Hired prep course."],
   ["Get matched", "Apply to local employers on the job board."],
-  ["Get paid", "Work and earn $25 an hour."],
+  ["Get paid", "Work a real job and earn a paycheck."],
 ];
 
 export default function LevelUp() {
@@ -27,7 +27,6 @@ export default function LevelUp() {
             <a className="btn lg" href={MAIL}>Get in touch</a>
           </div>
           <ul className="stats" aria-label="At a glance">
-            <li><b>$25</b> an hour</li>
             <li><b>8</b> weeks, summer 2027</li>
             <li><b>0%</b> cut taken</li>
           </ul>
