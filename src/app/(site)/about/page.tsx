@@ -43,9 +43,9 @@ export default function AboutPage() {
               <p className="muted">From banking and budgeting to credit, taxes and investing, in 80 class days.</p>
             </div>
             <div className="card">
-              <span className="big">0</span>
-              <h3>cost for students and schools</h3>
-              <p className="muted">The full course and Get Hired are free. Plus adds teacher tools and district reports.</p>
+              <span className="big">Ready</span>
+              <h3>Help your teachers teach financial literacy</h3>
+              <p className="muted">Every lesson comes ready to teach, with a 3-minute prep video, discussion prompts and team tasks.</p>
             </div>
           </div>
         </section>
