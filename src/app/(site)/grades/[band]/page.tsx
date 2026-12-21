@@ -28,7 +28,7 @@ export default async function BandPage({ params }: PageProps<"/grades/[band]">) 
       <SiteHeader />
       <main id="main">
         <section className={`hero sm wrap band-hero c-${b.slug.replace("-", "")}`} aria-labelledby="h-b">
-          <p className="eye"><Link href="/grades">Grades</Link> · {main ? "Main course" : "Free · Open now"}</p>
+          <p className="eye"><Link href="/grades">Grades</Link>{main && " · Main course"}</p>
           <h1 id="h-b">Grades {b.label}</h1>
           <p className="sub">{b.blurb}</p>
           {main && (
@@ -46,7 +46,6 @@ export default async function BandPage({ params }: PageProps<"/grades/[band]">) 
             <div className={`gb-panel c-${b.slug.replace("-", "")}`}>
               <div className="gb-head">
                 <h3>{b.title}</h3>
-                <span className="pill yes">Free · Open now</span>
               </div>
               <div className="gb-lessons">
                 {b.lessons.map(([t, d]) => (
