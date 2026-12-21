@@ -8,10 +8,10 @@ export function SiteHeader() {
           FinStack<span className="iq" role="img" aria-label="IQ" />
         </Link>
         <nav className="topnav" aria-label="Site">
-          <a href="#grades">Grades</a>
-          <a href="#app">The app</a>
-          <a href="#states">By state</a>
-          <a href="#get-hired">Get Hired</a>
+          <a href="/#grades">Grades</a>
+          <a href="/#app">The app</a>
+          <a href="/#states">By state</a>
+          <Link href="/level-up">Get Hired</Link>
         </nav>
         <div className="acts">
           <a className="btn ghost sm req" href="mailto:info@finstackiq.com?subject=FinStack%20IQ%20access">

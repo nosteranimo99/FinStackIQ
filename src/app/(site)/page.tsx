@@ -1,13 +1,8 @@
 import Link from "next/link";
 import { SiteHeader } from "./SiteHeader";
 import { StateFinder } from "./StateFinder";
-
-const GRADES: [string, string, string][] = [
-  ["K–2", "Stories and coin games", "30-minute lessons"],
-  ["3–5", "Plans and first businesses", "45-minute lessons"],
-  ["6–8", "Save it or invest it?", "60-minute lessons"],
-  ["9–12", "The full personal finance course", "13 courses, one semester"],
-];
+import { GradeBands } from "./GradeBands";
+import { SiteFooter } from "./SiteFooter";
 
 const APP: [string, string, string, string[]][] = [
   ["For teachers", "/dashboard/teacher", "See the teacher demo", ["Today’s lesson and who needs help", "A 3-minute prep video for every lesson", "Pre- and post-test growth"]],
@@ -23,11 +18,11 @@ export default function SiteHome() {
       <SiteHeader />
       <main id="main">
         <section className="hero wrap" aria-labelledby="h-hero">
-          <p className="eye">Financial literacy, K–12</p>
+          <p className="eye">Financial literacy</p>
           <h1 id="h-hero">
-            Every student, <span className="gt">financially intelligent.</span>
+            Every high schooler, <span className="gt">financially intelligent.</span>
           </h1>
-          <p className="sub">Ready-to-teach personal finance lessons, with results you can see.</p>
+          <p className="sub">The personal finance course for high school, ready to teach, with results you can see.</p>
           <div className="row">
             <Link className="btn lg" href="/dashboard/teacher">
               Check out our demo
@@ -39,22 +34,14 @@ export default function SiteHome() {
           <ul className="stats" aria-label="At a glance">
             <li><b>13</b> courses</li>
             <li><b>80</b> class days</li>
-            <li><b>Free</b> for every school</li>
+            <li><b>1</b> semester</li>
           </ul>
         </section>
 
         <section className="sec wrap" id="grades" aria-labelledby="h-grades">
-          <p className="eye">Every grade</p>
-          <h2 id="h-grades">Lessons from kindergarten to senior year</h2>
-          <ul className="bands">
-            {GRADES.map(([g, t, m]) => (
-              <li key={g} className="band">
-                <span className="g">Grades {g}</span>
-                <b>{t}</b>
-                <span className="muted">{m}</span>
-              </li>
-            ))}
-          </ul>
+          <p className="eye">Grades</p>
+          <h2 id="h-grades">Built for high school, with lessons for every grade</h2>
+          <GradeBands />
         </section>
 
         <section className="sec wrap" id="app" aria-labelledby="h-app">
@@ -89,11 +76,11 @@ export default function SiteHome() {
         <section className="sec wrap" id="get-hired" aria-labelledby="h-job">
           <div className="job card">
             <div>
-              <p className="eye">Get Hired · free · ages 16+</p>
+              <p className="eye">Get Hired · free · 11th and 12th graders</p>
               <h2 id="h-job">From résumé to first paycheck</h2>
               <p className="muted">Eight self-paced lessons. Summer 2027 internship pilot in San Francisco and Oakland.</p>
             </div>
-            <Link className="btn" href="/dashboard/student">
+            <Link className="btn" href="/level-up">
               Start Get Hired
             </Link>
           </div>
@@ -111,12 +98,7 @@ export default function SiteHome() {
           </div>
         </section>
       </main>
-      <footer className="ft">
-        <div className="wrap">
-          <span>© 2027 FinStack IQ · info@finstackiq.com</span>
-          <span>Demo only: names and results in the app are made up.</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
