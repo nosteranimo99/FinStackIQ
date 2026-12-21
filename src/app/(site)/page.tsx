@@ -43,8 +43,8 @@ export default function SiteHome() {
               the first pre-test to the last post-test.
             </p>
             <div className="row">
-              <Link className="btn lg" href="/login">
-                Log in
+              <Link className="btn lg" href="/dashboard/teacher">
+                Check out our demo
               </Link>
               <a className="btn ghost lg" href="#how">
                 See how it works
@@ -80,7 +80,7 @@ export default function SiteHome() {
           <div className="sec-h">
             <p className="eye">Inside the app</p>
             <h2 className="h2" id="h-app">One dashboard for teachers and students</h2>
-            <p className="muted">Log in as a teacher to run the class, or as a student to learn at your own pace. Everyone sees the same course.</p>
+            <p className="muted">See the teacher view that runs the class, or the student view that learns at their own pace. Everyone sees the same course.</p>
           </div>
           <div className="grid g2">
             <div className="card appcard t">
@@ -95,8 +95,8 @@ export default function SiteHome() {
                   </li>
                 ))}
               </ul>
-              <Link className="btn" href="/login?as=teacher">
-                Log in as a teacher
+              <Link className="btn" href="/dashboard/teacher">
+                See the teacher demo
               </Link>
             </div>
             <div className="card appcard s">
@@ -111,8 +111,8 @@ export default function SiteHome() {
                   </li>
                 ))}
               </ul>
-              <Link className="btn" href="/login?as=student">
-                Log in as a student
+              <Link className="btn" href="/dashboard/student">
+                See the student demo
               </Link>
             </div>
           </div>
@@ -260,7 +260,7 @@ export default function SiteHome() {
               students pursue employment opportunities.
             </p>
           </div>
-          <Link className="btn" href="/login?as=student">
+          <Link className="btn" href="/dashboard/student">
             Start Get Hired
           </Link>
         </section>
@@ -271,15 +271,15 @@ export default function SiteHome() {
               Bring FinStack IQ to your school
             </h2>
             <p className="muted" style={{ marginTop: 6 }}>
-              Already using FinStack IQ? Log in to your dashboard.
+              Want to see it first? Try the demo, no account needed.
             </p>
           </div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             <a className="btn ghost" href="mailto:edu@finstackiq.com?subject=FinStack%20IQ%20access">
               Request access
             </a>
-            <Link className="btn" href="/login">
-              Log in
+            <Link className="btn" href="/dashboard/teacher">
+              Check out our demo
             </Link>
           </div>
         </section>

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { STUDENT_ME } from "@/lib/dash/content";
 import { useDashReady } from "@/lib/dash/store";
 import { Icon } from "./Icon";
-import { LogOut } from "./LogOut";
+import { BackToSite } from "./BackToSite";
 import { Logo, RoleSwitcher } from "./ui";
 
 const TABS = [
@@ -35,7 +35,7 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
         <Logo href="/dashboard/student" />
         {tabs("top-tabs")}
         <RoleSwitcher role="student" />
-        <LogOut />
+        <BackToSite />
         <span className="avatar" aria-label={`Signed in as ${STUDENT_ME.name}`}>
           {STUDENT_ME.initials}
         </span>
