@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { CLASSES, ROSTER, TEACHER } from "@/lib/dash/content";
 import { useDash, useDashReady } from "@/lib/dash/store";
 import { Icon } from "./Icon";
+import { LogOut } from "./LogOut";
 import { Logo, RoleSwitcher } from "./ui";
 
 const NAV = [
@@ -86,6 +87,7 @@ export function TeacherShell({ children }: { children: React.ReactNode }) {
             <input className="input" type="search" placeholder="Search lessons, students, resources" />
           </label>
           <RoleSwitcher role="teacher" />
+          <LogOut />
           <span className="avatar" aria-label={`Signed in as ${TEACHER.name}`}>
             {TEACHER.initials}
           </span>
