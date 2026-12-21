@@ -9,6 +9,7 @@ export function SiteHeader() {
         </Link>
         <nav className="topnav" aria-label="Site">
           <Link href="/grades">Grades</Link>
+          <Link href="/who">Who it’s for</Link>
           <Link href="/about">About</Link>
           <Link href="/level-up">Get Hired</Link>
         </nav>
