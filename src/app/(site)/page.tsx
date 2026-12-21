@@ -43,7 +43,7 @@ export default function SiteHome() {
 
         <section className="sec wrap" id="app" aria-labelledby="h-app">
           <p className="eye">The demo</p>
-          <h2 id="h-app">One dashboard for the whole class</h2>
+          <h2 id="h-app">The tools teachers need to teach financial literacy</h2>
           <div className="duo">
             {APP.map(([t, href, cta, items]) => (
               <div key={t} className="card">
