@@ -29,7 +29,7 @@ export default function LevelUp() {
           </div>
           <ul className="stats" aria-label="At a glance">
             <li><b>8</b> weeks, summer 2027</li>
-            <li><b>0%</b> cut taken</li>
+            <li><b>2</b> cities, San Francisco and Oakland</li>
           </ul>
         </section>
 
@@ -55,7 +55,7 @@ export default function LevelUp() {
             </div>
             <div className="card">
               <h3>For employers</h3>
-              <p className="muted">Host an intern. You pay them directly; FinStack IQ takes no cut.</p>
+              <p className="muted">Host an intern and pay them directly.</p>
               <a className="btn ghost sm" href={MAIL}>Become an employer</a>
             </div>
           </div>
