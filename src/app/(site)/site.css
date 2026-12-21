@@ -153,3 +153,6 @@
 @media (max-width: 600px) {
   .fs .gb-lessons, .fs .gb-courses { grid-template-columns: 1fr; }
 }
+.fs .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fs .gb-panel > .gb-head .tag { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--blue); padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+.fs #grades .gb-panel { margin-top: 0; }
