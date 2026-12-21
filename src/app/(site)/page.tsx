@@ -41,10 +41,11 @@ export default function SiteHome() {
         <section className="sec wrap" id="grades" aria-labelledby="h-grades">
           <h2 id="h-grades" className="sr">Grades 9–12</h2>
           <GradeBands />
+          <p className="more"><Link href="/grades">See all grades →</Link></p>
         </section>
 
         <section className="sec wrap" id="app" aria-labelledby="h-app">
-          <p className="eye">The app</p>
+          <p className="eye">The demo</p>
           <h2 id="h-app">One dashboard for the whole class</h2>
           <div className="duo">
             {APP.map(([t, href, cta, items]) => (

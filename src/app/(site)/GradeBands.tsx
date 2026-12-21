@@ -1,14 +1,8 @@
 import Link from "next/link";
+import { COURSES, LEVEL_UP } from "@/lib/site/grades";
 
-const COURSES = [
-  "Banking & Everyday Money", "Budgeting & Independent Living", "Employment & Net Income", "Credit & Credit Scores",
-  "Loans & Borrowing", "Insurance & Managing Risk", "Taxes & the Tax System", "Investing & Building Wealth",
-  "Consumer Protection & Scams", "Paying for College & Career Training", "Money Psychology", "Charitable Giving",
-  "Major Decisions & Digital Money",
-];
-const BONUS = ["Get Hired", "Gambling and the Prediction Markets", "Invest in Yourself", "Stack First"];
-
-export function GradeBands() {
+/** The grades 9–12 main course panel (home page and the 9–12 page). */
+export function GradeBands({ cta = true }: { cta?: boolean }) {
   return (
     <div className="gb-panel c-912">
       <div className="gb-head">
@@ -17,14 +11,14 @@ export function GradeBands() {
           <h3>The personal finance course</h3>
           <p className="muted">13 courses in 80 class days, built for state graduation requirements. Pre- and post-tests show growth.</p>
         </div>
-        <Link className="btn" href="/dashboard/teacher">Check out our demo</Link>
+        {cta && <Link className="btn" href="/dashboard/teacher">Check out our demo</Link>}
       </div>
       <ol className="gb-courses">
         {COURSES.map((c, i) => (
           <li key={c}><span>{i + 1}</span>{c}</li>
         ))}
       </ol>
-      <p className="gb-bonus"><b>Free Level Up classes:</b> {BONUS.join(" · ")}</p>
+      <p className="gb-bonus"><b>Free Level Up classes:</b> {LEVEL_UP.join(" · ")}</p>
     </div>
   );
 }
