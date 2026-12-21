@@ -14,7 +14,7 @@ export function SiteHeader() {
           <a href="#get-hired">Get Hired</a>
         </nav>
         <div className="acts">
-          <a className="btn ghost sm req" href="mailto:edu@finstackiq.com?subject=FinStack%20IQ%20access">
+          <a className="btn ghost sm req" href="mailto:info@finstackiq.com?subject=FinStack%20IQ%20access">
             Request access
           </a>
           <Link className="btn sm" href="/dashboard/teacher">

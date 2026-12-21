@@ -105,7 +105,7 @@ export default function SiteHome() {
             <Link className="btn lg" href="/dashboard/teacher">
               Check out our demo
             </Link>
-            <a className="btn ghost lg" href="mailto:edu@finstackiq.com?subject=FinStack%20IQ%20access">
+            <a className="btn ghost lg" href="mailto:info@finstackiq.com?subject=FinStack%20IQ%20access">
               Request access
             </a>
           </div>
@@ -113,7 +113,7 @@ export default function SiteHome() {
       </main>
       <footer className="ft">
         <div className="wrap">
-          <span>© 2027 FinStack IQ · edu@finstackiq.com</span>
+          <span>© 2027 FinStack IQ · info@finstackiq.com</span>
           <span>Demo only: names and results in the app are made up.</span>
         </div>
       </footer>
