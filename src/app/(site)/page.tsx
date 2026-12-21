@@ -39,8 +39,7 @@ export default function SiteHome() {
         </section>
 
         <section className="sec wrap" id="grades" aria-labelledby="h-grades">
-          <p className="eye">Grades</p>
-          <h2 id="h-grades">Built for high school, with lessons for every grade</h2>
+          <h2 id="h-grades" className="sr">Grades 9–12</h2>
           <GradeBands />
         </section>
 
