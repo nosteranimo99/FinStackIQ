@@ -8,9 +8,9 @@ export function SiteHeader() {
           FinStack<span className="iq" role="img" aria-label="IQ" />
         </Link>
         <nav className="topnav" aria-label="Site">
-          <a href="#how">How it works</a>
+          <a href="#grades">Grades</a>
           <a href="#app">The app</a>
-          <a href="#courses">Courses</a>
+          <a href="#states">By state</a>
           <a href="#get-hired">Get Hired</a>
         </nav>
         <div className="acts">

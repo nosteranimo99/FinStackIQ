@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { League_Spartan, Montserrat } from "next/font/google";
+import { Open_Sans } from "next/font/google";
 import "./site.css";
 
-// The public site matches the FinStack IQ 2027 demo: League Spartan headings, Montserrat body.
-const display = League_Spartan({ variable: "--fs-disp", subsets: ["latin"], weight: ["600", "700", "800"] });
-const body = Montserrat({ variable: "--fs-body", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+// Same typeface and colors as the dashboard (Open Sans, green #10B981, blue #2563EB).
+const font = Open_Sans({ variable: "--fs-font", subsets: ["latin"], weight: ["400", "500", "600", "700", "800"] });
 
 export const metadata: Metadata = {
   title: "FinStack IQ · Financial literacy for every classroom",
@@ -13,5 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
-  return <div className={`fs ${display.variable} ${body.variable}`}>{children}</div>;
+  return <div className={`fs ${font.variable}`}>{children}</div>;
 }
