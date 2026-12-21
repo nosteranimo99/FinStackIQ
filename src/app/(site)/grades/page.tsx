@@ -15,7 +15,7 @@ export default function GradesPage() {
         <section className="hero sm wrap" aria-labelledby="h-g">
           <p className="eye">Grades</p>
           <h1 id="h-g">Choose your grades</h1>
-          <p className="sub">Built for high school, with free lessons open now in every grade band.</p>
+          <p className="sub">Built for high school, with lessons for younger grades too.</p>
         </section>
         <section className="wrap pick" aria-label="Grade bands">
           <Link className="pick-main c-912" href={`/grades/${main.slug}`}>
@@ -31,7 +31,6 @@ export default function GradesPage() {
                 <span className="g">Grades {b.label}</span>
                 <b>{b.title}</b>
                 <span className="muted">{b.mins}</span>
-                <span className="pill yes">Free · Open now</span>
               </Link>
             ))}
           </div>
