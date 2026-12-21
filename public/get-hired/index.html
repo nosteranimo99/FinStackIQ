@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinStack IQ Internship Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a shipped product, calm and exact
+   IDEA a job board where a role is a seat that stays filled, with a staff control room behind it
+   PICTURE the student's path and job board; the employer roster; the staff trend chart and pipeline
+   COLOUR white ground, emerald field, pale pink for choices and alerts, black ink; night #04140d
+   TYPE Schibsted Grotesk 800 display + Schibsted Grotesk text
+   LAYOUT emerald header band with view tabs; work area left, status right; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0f0d,#eef6f1);--mut:light-dark(#4b5550,#a9bfb3);--em:#00a86b;--emd:light-dark(#007a4e,#3fd69a);--pk:light-dark(#ffd6e0,#3a1d26);--pki:light-dark(#7a1f38,#ffc2d1);--line:light-dark(#dfe5e2,#1c3329);--card:light-dark(#ffffff,#082119);--soft:light-dark(#f2f8f5,#0a2a1f);--water:light-dark(#d9eef7,#0b2733);--landc:light-dark(#f4f7f5,#0f2c21);--s2:light-dark(#2f6fb0,#7fb6ee);--s3:light-dark(#b0632f,#f0a877)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+button,select,input,textarea{font:inherit;color:inherit}
+.top{background:var(--em);color:#04140d;padding:18px max(4vw,16px) 0}
+.brand{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.brand h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
+.brand p{margin:4px 0 0;font-size:15px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl label{font-size:14px;font-weight:600}
+select,input[type=search],input[type=text],input[type=password],input[type=number],textarea{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-size:16px}
+textarea{padding:10px 12px;width:100%;min-height:90px}
+.top select{border-color:#04140d;background:#fff;color:#04140d}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
+.tabs button{min-height:46px;padding:0 16px;border:0;border-radius:12px 12px 0 0;background:transparent;color:#04140d;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--pki);outline-offset:2px}
+.note{margin:0;padding:10px max(4vw,16px);font-size:13px;color:var(--mut);border-bottom:1px solid var(--line)}
+main{padding:20px max(4vw,16px) 40px;max-width:1320px;margin:0 auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{order:-1}}
+h2{font-size:22px;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.chip{min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip b{font-weight:500;opacity:.7;margin-left:4px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.filters input[type=search]{flex:1 1 220px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:14px;display:flex;flex-direction:column;gap:6px}
+.card.on{border-color:var(--pki);background:var(--pk)}
+.card .role{font-weight:800;font-size:17px;line-height:1.2;display:flex;justify-content:space-between;gap:8px}
+.card .co{font-weight:600}
+.star{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--mut);padding:0 2px;min-width:32px;min-height:32px}
+.star[aria-pressed=true]{color:var(--pki)}
+.meta{font-size:14px;color:var(--mut)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--emd);white-space:nowrap;margin:0 4px 2px 0}
+.tag.pk{background:var(--pk);color:var(--pki)}
+.tag.plain{background:transparent;color:var(--mut);padding-left:0}
+.pay{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.pay strong{font-size:18px;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}
+.row.l{justify-content:flex-start}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.panel{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--card)}
+.side{display:grid;gap:14px}
+.who{display:flex;gap:12px;align-items:center}
+.av{width:48px;height:48px;border-radius:50%;background:var(--em);color:#04140d;display:grid;place-items:center;font-weight:800;flex:none}
+.ok{color:var(--emd);font-weight:700}
+.bad{color:var(--pki);font-weight:700}
+dl.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 0;font-size:14px}
+dl.facts dt{color:var(--mut)}dl.facts dd{margin:0;font-weight:600}
+ol.path{list-style:none;margin:10px 0 12px;padding:0;display:grid;gap:4px}
+ol.path li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:15px;padding:6px 8px;border-radius:8px}
+ol.path li.now{background:var(--pk)}
+ul.badges{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+ul.badges li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;padding:7px 9px;border-radius:10px;border:1.5px solid var(--line);font-size:14px}
+ul.badges li.on{border-color:var(--em);background:var(--soft)}
+ul.badges .bdot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800}
+ul.badges li.on .bdot{background:var(--em);border-color:var(--em);color:#04140d}
+.cert{border:3px double var(--em);border-radius:14px;padding:22px;text-align:center;margin:8px 0}
+ol.path .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800}
+ol.path li.done .dot{background:var(--em);border-color:var(--em);color:#04140d}
+ol.path li.now .dot{border-color:var(--pki);color:var(--pki)}
+details.step{border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+details.step>summary{cursor:pointer;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;gap:10px;list-style:none}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>div{padding:0 16px 16px}
+ul.mods{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:14px}
+ul.mods li{display:flex;justify-content:space-between;gap:8px}
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--em)}
+ol.picks{list-style:none;margin:8px 0 12px;padding:0;display:grid;gap:8px}
+ol.picks li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--pk);color:var(--ink);border-radius:10px;padding:8px}
+ol.picks .n{font-weight:800;font-size:18px;color:var(--pki);text-align:center}
+ol.picks .t{font-size:14px;line-height:1.3}
+.mini{display:flex;gap:2px}
+.mini button{width:34px;height:34px;border:1px solid var(--line);background:var(--card);border-radius:8px;cursor:pointer}
+.qbtn{border:0;background:none;padding:0;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer;color:var(--pki)}
+.qbtn.done{color:var(--emd);text-decoration:none;cursor:default}
+.msg{font-size:14px;margin:10px 0 0;color:var(--emd);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0 20px}
+.kpi{border-radius:14px;padding:14px;background:var(--soft)}
+.kpi.big{background:var(--em);color:#04140d}
+.kpi.al{background:var(--pk);color:var(--ink)}
+.kpi span{display:block;font-size:14px;font-weight:600}
+.kpi strong{display:block;font-size:clamp(22px,3vw,30px);line-height:1.1;font-weight:800;white-space:nowrap}
+.kpi small{font-size:13px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.st{font-size:14px;font-weight:600}.st.open{color:var(--pki)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.add{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.cohead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.prof{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 20px;margin:0 0 12px;padding:16px;border-radius:14px;background:var(--soft)}
+.prof div span{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.two2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin:0 0 24px;align-items:start}
+.foot{background:var(--soft);padding:28px max(4vw,16px)}
+.foot .in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.foot p{margin:4px 0;font-size:15px}
+.hidden{display:none!important}
+.ov{position:fixed;inset:0;background:rgba(4,20,13,.55);display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto;z-index:10}
+.dlg{background:var(--bg);color:var(--ink);border-radius:16px;max-width:800px;width:100%;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.dlg header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dlg h2{margin:0}
+.dlg a,.panel a,.foot a{color:var(--emd);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.two ul,ul.succ,ul.tr,.lesson ul,.lesson ol{margin:4px 0 0;padding-left:20px;font-size:15px}
+.loc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:600px){.loc{grid-template-columns:minmax(0,1fr)}}
+.map{border-radius:12px;overflow:hidden;border:1.5px solid var(--line)}.map svg{display:block;width:100%;height:auto}
+.maps2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:14px}
+.ml{font-size:15px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}.ml.b{font-weight:800}.ml.mut{fill:var(--mut);font-weight:500}
+.mdot{cursor:pointer}
+.lesson{border-top:1px solid var(--line);padding:12px 0}.lesson h3{margin:0 0 4px}.lesson p{margin:4px 0;font-size:15px}
+.warn{padding:10px 12px;border-radius:10px;background:var(--pk);font-size:15px;margin:8px 0}
+pre.slip{white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.5;background:var(--soft);padding:12px;border-radius:10px;margin:0}
+.qcount{font-size:14px;font-weight:700;color:var(--emd)}
+.qtext{font-size:19px;font-weight:700;line-height:1.3;margin:6px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:16px}
+.opt.right{border-color:var(--emd);background:color-mix(in srgb,var(--em) 18%,var(--card))}
+.opt.wrong{border-color:var(--pki);background:var(--pk)}
+.opt:disabled{cursor:default}
+.why{font-size:15px;margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft)}
+.score{font-size:clamp(40px,8vw,64px);font-weight:800;line-height:1}
+.form{display:grid;gap:10px;margin:10px 0}.form label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:15px}.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+.lock{max-width:440px;margin:30px auto}
+.lock form{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.lock input{flex:1 1 160px}
+.meter{height:22px;border-radius:6px;background:var(--soft);overflow:hidden;margin:8px 0 4px;display:flex}.meter i{display:block;height:100%;background:var(--em)}.meter i.b{background:color-mix(in srgb,var(--em) 40%,var(--soft))}
+.funnel{display:grid;gap:8px;margin:8px 0 0}
+.funnel div{display:grid;grid-template-columns:minmax(9em,12em) minmax(0,1fr) 4em 4.5em;gap:10px;align-items:center;font-size:15px}
+.funnel b{display:block;height:22px;border-radius:4px;background:var(--em)}
+.funnel .v{text-align:right;font-weight:700;white-space:nowrap}
+.funnel .c{text-align:right;color:var(--mut);font-size:13px;white-space:nowrap}
+.adm{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start;margin-bottom:24px}
+@media(max-width:900px){.adm{grid-template-columns:minmax(0,1fr)}}
+ul.alerts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.alerts li{padding:10px 12px;border-radius:10px;background:var(--pk);font-size:15px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+ul.alerts li.okk{background:var(--soft)}
+ol.log{margin:0;padding-left:20px;font-size:14px;max-height:240px;overflow-y:auto}
+.fig{position:relative;min-height:280px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin-top:6px}.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.db{display:grid;gap:10px;margin-top:8px}
+.db div{display:grid;grid-template-columns:minmax(8em,11em) minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.db .tr2{position:relative;height:20px;background:var(--soft);border-radius:4px}
+.db .tr2 i{position:absolute;top:8px;height:4px;background:var(--emd)}
+.db .tr2 b{position:absolute;top:3px;width:14px;height:14px;border-radius:50%;margin-left:-7px}
+.sec{margin:28px 0 8px;padding-top:16px;border-top:1.5px solid var(--ink)}
+.thread{display:grid;gap:8px;margin:10px 0;max-height:260px;overflow-y:auto}
+.thread div{padding:8px 12px;border-radius:10px;background:var(--soft);font-size:15px}
+.thread div.me{background:var(--pk)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mut)}.funnel div{grid-template-columns:minmax(0,1fr) 4em 4.5em}.funnel b{grid-column:1/-1;order:4}}
+@media(prefers-reduced-motion:no-preference){.card,.opt{transition:background .2s,border-color .2s}}
+</style>
+<style>/* Embedded in the FinStack IQ dashboard: match its light theme. */:root{color-scheme:light}</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div>
+      <h1>FinStack IQ internships</h1>
+      <p>Paid internships for high school juniors and seniors in San Francisco and Oakland, California.</p>
+    </div>
+    <div class="ctl">
+      <label for="term">Term</label>
+      <select id="term">
+        <option value="su">Summer 2027 pilot</option>
+        <option value="fa">Fall 2027</option>
+        <option value="sp">Spring 2028</option>
+      </select>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Dashboard view">
+    <button id="t-student" aria-pressed="true">Student</button>
+    <button id="t-parent" aria-pressed="false">Parent</button>
+    <button id="t-employer" aria-pressed="false">Employer</button>
+    <button id="t-school" aria-pressed="false">School</button>
+    <button id="t-admin" aria-pressed="false">FinStack IQ (locked)</button>
+  </nav>
+</header>
+<p class="note">Prototype with sample data: every company, school and student shown is fictional. The sample shows the program on July 1, 2027, four weeks into the Summer 2027 pilot. Nothing is saved: the live platform needs real logins and a database, built by a developer.</p>
+
+<main>
+  <!-- STUDENT -->
+  <section id="v-student">
+    <div class="grid">
+      <div>
+        <div id="boardTop"></div>
+        <h2>Open roles</h2>
+        <div class="chips" id="roleChips" role="group" aria-label="Filter by role"></div>
+        <div class="filters">
+          <input type="search" id="q" placeholder="Search company or neighborhood" aria-label="Search company or neighborhood">
+          <select id="city" aria-label="City"><option value="">San Francisco and Oakland</option><option>San Francisco</option><option>Oakland</option></select>
+          <select id="ind" aria-label="Industry"></select>
+          <select id="sort" aria-label="Sort"><option value="match">Sort: best match</option><option value="commute">Sort: shortest commute</option><option value="name">Sort: company A–Z</option></select>
+          <button class="btn ghost sm" id="mapToggle" aria-pressed="false">Show map</button>
+        </div>
+        <div id="boardMaps" class="maps2 hidden"></div>
+        <p class="meta" id="count"></p>
+        <div class="cards" id="cards"></div>
+        <div class="row l" style="margin-top:14px"><button class="btn ghost" id="more">Show more roles</button></div>
+      </div>
+      <aside class="side" id="studentSide"></aside>
+    </div>
+  </section>
+
+  <!-- PARENT -->
+  <section id="v-parent" class="hidden"></section>
+
+  <!-- EMPLOYER -->
+  <section id="v-employer" class="hidden">
+    <div class="cohead">
+      <div><h2 id="coName"></h2><p class="meta" id="coMeta" style="margin:0"></p></div>
+      <select id="co" aria-label="Choose a company"></select>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="two2">
+      <div>
+        <h3>Company profile <span class="meta" style="font-weight:400">· students see this and are quizzed on it</span></h3>
+        <div class="prof" id="prof"></div>
+        <div class="row l" id="profApprove"></div>
+      </div>
+      <div>
+        <h3>Supervisor onboarding</h3>
+        <div id="onboard" class="form"></div>
+      </div>
+    </div>
+    <h3 id="rosterHead">Your roles</h3>
+    <p class="meta" style="margin:0 0 8px" id="refillNote"></p>
+    <div class="scroll"><table class="stack" id="roster"></table></div>
+    <div class="add">
+      <select id="addRole" aria-label="Role to add"></select>
+      <select id="addType" aria-label="Role type"><option value="su">Summer role, 8 weeks</option><option value="sy">School-year role, fall and spring</option></select>
+      <button class="btn" id="addBtn">Add a role</button>
+      <span class="meta" id="addMsg"></span>
+    </div>
+    <h3 class="sec">Updates from your interns</h3>
+    <p class="meta" style="margin:0 0 8px">When an intern is running late, sick or needs a schedule change, they send one update. You, their family, their school and FinStack IQ all get it.</p>
+    <ul class="alerts" id="empUpd"></ul>
+    <h3 class="sec">Timesheets · Summer 2027</h3>
+    <p class="meta" style="margin:0 0 8px">Ages 16 and 17 in summer: up to 8 hours a day and 48 a week. Hours over the limit are flagged before you approve.</p>
+    <div class="scroll"><table class="stack" id="ts"></table></div>
+    <h3 class="sec">Candidates who chose your roles</h3>
+    <p class="meta" style="margin:0 0 8px">Ranked by fit: skills-test match 40%, role quiz 30%, commute 20%, the student's own ranking 10%. Every student is verified, has a signed parent slip, finished the prep course, scored 10 of 10 on your role quiz and answered 6 "Why You" questions in their own words: 4 standard questions every student answers, plus 2 about your company and this job. Read their answers before you invite anyone to interview: they're the best way to see who fits your job. The fit score doesn't grade the answers. You do.</p>
+    <div class="filters"><select id="slRole" aria-label="Role"></select></div>
+    <div class="scroll"><table class="stack" id="interest"></table></div>
+  </section>
+
+  <!-- SCHOOL -->
+  <section id="v-school" class="hidden">
+    <div class="cohead"><div><h2 id="scName"></h2><p class="meta" id="scMeta" style="margin:0"></p></div><select id="sc" aria-label="Choose a school"></select></div>
+    <div class="kpis" id="scKpis"></div>
+    <p class="meta" style="margin:0 0 8px">See which jobs each student applied to and whether they were hired. Confirm enrollment, grade and graduation date; track each student's work permit application (form B1-1) and permit (form B1-4); and record work-experience credit. Employers make the hiring decisions.</p>
+    <div class="filters"><input type="search" id="scQ" placeholder="Search students" aria-label="Search students"></div>
+    <div class="scroll"><table class="stack" id="scTable"></table></div>
+    <h3 class="sec">Updates from your students</h3>
+    <p class="meta" style="margin:0 0 8px">Each update goes to the student's family, employer supervisor, school and FinStack IQ at the same time.</p>
+    <ul class="alerts" id="scUpd"></ul>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="v-admin" class="hidden">
+    <div id="lockBox" class="panel lock">
+      <h2>FinStack IQ staff only</h2>
+      <p class="meta" style="margin:0">Monitor employers, roles, students, compliance, money and outcomes.</p>
+      <form id="lockForm"><input type="password" id="pin" inputmode="numeric" autocomplete="off" placeholder="Staff PIN" aria-label="Staff PIN"><button class="btn" type="submit">Unlock</button></form>
+      <p class="meta" id="lockMsg" style="margin:8px 0 0">Demo PIN: 2027. This lock only hides the section in the prototype; the live platform needs real staff logins.</p>
+    </div>
+    <div id="adminBox" class="hidden"></div>
+  </section>
+</main>
+
+<div class="ov hidden" id="ov" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="dlg" id="dlg"></div></div>
+
+<footer class="foot">
+  <div class="in">
+    <div><h3>Who can apply</h3><p>Students in grades 11 and 12, at least 16 on the first day of their rotation.</p><p>Verify school, age and graduation date, with a signed parent or guardian permission slip and a copy of the parent's driver's license or other government photo ID, plus a resume and a LinkedIn page.</p><p>Finish the free 6-hour prep course, then the pre-work paperwork course and work permit once matched. Every check needs 10 of 10 correct answers.</p></div>
+    <div><h3>Schedule and pay</h3><p>Summer: 8 weeks, June 1–July 31, 2027, part-time or full-time, 20–40 hours a week.</p><p>Fall: 16 weeks, September–December 2027. Spring: 16 weeks, January–April 2028. Both are part-time during the school day, 1–5 pm, at least two days a week (8 or more hours a week).</p><p>Students earn $25 an hour, paid by the employer. FinStack IQ takes no cut. As at any job, taxes come out of each paycheck: Social Security, Medicare, California SDI, and income tax depending on the W-4.</p></div>
+    <div><h3>Free rides to work</h3><p>San Francisco students ride Muni free with Free Muni for Youth. Oakland students get youth discounts on AC Transit and BART with a Youth Clipper card. FinStack IQ is also applying for donated ride credits from Uber and Lyft community programs, like the ones Juma Ventures uses, so students can get to work free when transit takes too long or runs late. Credits cover rides between home and work on scheduled workdays only. Employers and families are never charged for rides.</p></div>
+    <div><h3>Badges and perks</h3><p>Students earn up to 10 badges for steps like finishing the prep course, applying for jobs and getting great work reviews. Badges unlock perks: a certificate, early access to new jobs, first pick of interview times and a written recommendation. No cash or gift cards.</p></div>
+    <div><h3>Invite a friend</h3><p>Students can invite friends who are in high school and at least 16. Once a friend signs up with a school email, is verified, has a signed permission slip and finishes the free prep course, they unlock the job board and can apply for jobs too. Students share their own invite: FinStack IQ never emails or texts their friends.</p></div>
+    <div><h3>Safety</h3><p>Every page has a "Report a problem" button that goes straight to FinStack IQ staff. Messages between employers and students stay on the platform, are logged, and copy a parent or guardian.</p></div>
+  </div>
+</footer>
+
+<script>
+{
+/* ================= DATA ================= */
+const ROLES=[
+ ["Accounts Payable Assistant","Finance",["Enter and match invoices","Track payments that are due","Help reconcile accounts"],"Approve or send payments on your own"],
+ ["Help Desk Support","Technology",["Answer tech support tickets","Set up laptops for new staff","Log each fix in the ticket system"],"Ask a coworker for their password"],
+ ["Data Analytics Assistant","Data",["Clean and organize data","Build simple reports and charts","Check numbers for errors"],"Share company data outside the company"],
+ ["Project Coordinator Assistant","Operations",["Track tasks and deadlines","Update vendor lists","Take notes in team meetings"],"Sign contracts for the company"],
+ ["HR and Recruiting Assistant","People",["Schedule job interviews","Prepare new-hire packets","Update employee records"],"Share employee records with anyone outside the HR team"],
+ ["Social Media Content Assistant","Marketing",["Draft social media posts","Track campaign results","Help run events"],"Post on company accounts without approval"],
+ ["Junior Financial Analyst","Finance",["Track budgets and spending","Prepare expense reports","Build simple forecasts in spreadsheets"],"Change budget numbers without your supervisor's OK"],
+ ["AI Operations Assistant","Technology",["Use approved AI tools to summarize documents","Clean data with AI tools","Keep a log of what worked"],"Paste private company information into a public AI tool"],
+ ["Youth Market Research Analyst","Marketing",["Run surveys with young customers","Help lead focus groups and product tests","Summarize what customers said"],"Collect personal information from survey takers without permission"],
+ ["Investment Research Assistant","Finance",["Gather company facts and earnings dates","Write short news summaries","Organize research files"],"Give investment advice or speak with clients"]];
+const SUCCESS=[
+ ["Careful with numbers and details","Keeps invoices and files in order","Asks before guessing when a number doesn't match","Keeps financial information private"],
+ ["Patient and friendly with people who are stressed","Curious about how computers and apps work","Writes clear notes on each fix","Follows security rules every time"],
+ ["Comfortable with spreadsheets","Spots patterns and errors","Double-checks work before sharing it","Explains findings in plain words"],
+ ["Organized and good with deadlines","Follows up without being asked","Writes short, clear notes","Stays calm when plans change"],
+ ["Friendly and professional by phone and email","Very careful with private information","Organized with calendars and files","Treats every candidate with respect"],
+ ["Creative and a strong writer","Knows how each social platform works","Takes feedback and revises quickly","Follows the brand's voice and approval steps"],
+ ["Strong with math and spreadsheets","Careful and accurate","Asks questions when numbers don't add up","Meets report deadlines"],
+ ["Curious and quick to try new tools","Checks AI output for mistakes","Keeps clear notes on what worked","Follows data privacy rules"],
+ ["A good listener who asks follow-up questions","Comfortable talking with peers and strangers","Sums up what people said fairly","Respects survey takers' privacy"],
+ ["Curious about companies and the news","Reads carefully and sums up facts","Checks sources before sharing","Knows the line: research only, never advice"]];
+const IND={
+ Banking:["Business casual: collared shirt or blouse, slacks or skirt, closed-toe shoes","Excel, Outlook and Microsoft Teams","Sign in at the front desk and pick up your visitor badge"],
+ Technology:["Casual: neat jeans and a clean top","Google Workspace, Slack and Jira","Badge in at the lobby and post a hello in your team's Slack channel"],
+ Hospitality:["Staff shirt provided, black pants, non-slip closed-toe shoes","Google Sheets, the staff scheduling app and email","Clock in at the staff entrance time clock"],
+ Retail:["Company T-shirt provided, jeans, comfortable closed-toe shoes","Google Sheets, the inventory system and Slack","Clock in on the store's register system"],
+ Legal:["Business professional: blazer or dress shirt, slacks or skirt","Word, Excel, Outlook and the document system","Sign in with the receptionist"],
+ Entertainment:["Casual, and all black on event days","Google Workspace, Slack and Canva","Check in with the production coordinator"],
+ Government:["Business casual","Excel, Outlook and the office's case-tracking system","Sign in at the security desk with your ID badge"],
+ Healthcare:["Business casual, with your staff ID badge showing at all times","Excel, Outlook and the scheduling system","Badge in at the staff entrance; enter patient areas only with an escort"],
+ Energy:["Business casual; safety vest and boots on site visits","Excel, Microsoft Teams and the project tracker","Sign in at reception"],
+ Logistics:["Casual, with closed-toe shoes required in the warehouse","Google Sheets, the shipment tracking system and Slack","Clock in at the office time clock"]};
+/* name, industry, neighborhood, roles, what it does, customers, city, nearest corner */
+const CO=[
+ ["Golden Gate Harbor Bank","Banking","Financial District",[0,6,9,2,4,7],"A regional bank offering checking, savings and home loans","Families and small businesses across the Bay Area","San Francisco","California St & Kearny St"],
+ ["Mission Street Community Credit Union","Banking","Mission District",[0,5,8,1,6],"A member-owned credit union with low-fee accounts and first-car loans","Members who live or work in San Francisco","San Francisco","Mission St & 24th St"],
+ ["Presidio Wealth Partners","Banking","Presidio",[9,6,2,4,3],"A wealth management firm that manages investments and retirement plans","Families, retirees and business owners","San Francisco","Letterman Dr, Presidio"],
+ ["Embarcadero Trust & Savings","Banking","Embarcadero",[0,1,6,7,3],"A savings bank focused on small-business loans","Local shops, restaurants and nonprofits","San Francisco","The Embarcadero & Mission St"],
+ ["Fogline Software","Technology","SoMa",[1,7,2,5,4,3],"Builds scheduling software for schools and clinics","School districts and health clinics","San Francisco","4th St & Howard St"],
+ ["Sutro Cloud Systems","Technology","Mission Bay",[1,7,2,3,0],"Runs cloud data storage and security services","Mid-size companies and public agencies","San Francisco","3rd St & 16th St"],
+ ["Bayshore AI Labs","Technology","Dogpatch",[7,2,8,1,5],"Builds AI assistants that answer customer questions","Banks, retailers and airlines","San Francisco","3rd St & 22nd St"],
+ ["Twin Peaks Pay","Technology","Hayes Valley",[8,6,7,5,2],"A fintech app for splitting bills and saving money","Young adults and college students","San Francisco","Hayes St & Gough St"],
+ ["Union Square Grand Hotel","Hospitality","Union Square",[4,3,5,0,1],"A 400-room downtown hotel with event spaces","Travelers, conference groups and wedding parties","San Francisco","Powell St & Geary St"],
+ ["Wharfside Hospitality Group","Hospitality","Fisherman's Wharf",[3,5,4,2,0],"Runs three waterfront restaurants and a tour-boat dock","Tourists and local families","San Francisco","Jefferson St & Taylor St"],
+ ["Nob Hill Dining Co.","Hospitality","Nob Hill",[0,5,3,4,8],"Operates five neighborhood restaurants and a catering kitchen","Diners and office catering clients","San Francisco","California St & Hyde St"],
+ ["Market Street Outfitters","Retail","Mid-Market",[5,8,2,3,0,4],"A clothing and sneaker store with two shops and an online store","Teens and young adults","San Francisco","Market St & 7th St"],
+ ["Haight & Ashbury Supply","Retail","Haight-Ashbury",[5,8,0,3,1],"Sells vintage clothing, records and gifts","Local shoppers and tourists","San Francisco","Haight St & Ashbury St"],
+ ["Clement Street Home Goods","Retail","Inner Richmond",[0,2,5,3,4],"A family-run store for kitchen and home goods","Neighborhood households","San Francisco","Clement St & 6th Ave"],
+ ["Montgomery & Pine LLP","Legal","Financial District",[3,4,2,1,7],"A law firm that handles business contracts and real estate","Companies and property owners","San Francisco","Montgomery St & Pine St"],
+ ["Tenderloin Community Legal Center","Legal","Tenderloin",[3,2,4,5,7],"A nonprofit legal aid office for tenants and workers","Low-income residents of San Francisco","San Francisco","Golden Gate Ave & Larkin St"],
+ ["Fillmore Live Entertainment","Entertainment","Western Addition",[5,8,3,0,2],"Books and runs live music shows at two venues","Concertgoers and touring artists","San Francisco","Fillmore St & Geary Blvd"],
+ ["Bay Stage Productions","Entertainment","Yerba Buena",[3,5,4,0,1],"Produces theater shows and youth drama camps","Theater audiences, schools and families","San Francisco","Mission St & 3rd St"],
+ ["Dogpatch Media Studio","Entertainment","Dogpatch",[5,8,2,7,3],"Makes videos, podcasts and ads for brands","Consumer brands and nonprofits","San Francisco","Minnesota St & 22nd St"],
+ ["Civic Center Small Business Office","Government","Civic Center",[3,2,4,5,7],"A city office that helps people start and grow small businesses","Residents and small-business owners","San Francisco","Polk St & McAllister St"],
+ ["Bay City Youth Workforce Office","Government","Civic Center",[4,3,5,2,1],"Connects young people with jobs and job training","Young people ages 16 to 24 and local employers","San Francisco","Van Ness Ave & Grove St"],
+ ["Sunset Health Network","Healthcare","Outer Sunset",[4,2,1,3,0],"Runs four community health clinics","Patients and families in western San Francisco","San Francisco","Judah St & 45th Ave"],
+ ["Potrero Hill Health Plan","Healthcare","Potrero Hill",[0,2,6,4,7],"A health insurance plan for workers and families","Employers and individual members","San Francisco","18th St & Connecticut St"],
+ ["Hunters Point Clean Energy","Energy","Bayview",[6,2,3,7,4],"Installs solar panels and battery storage","Homeowners, schools and small businesses","San Francisco","3rd St & Evans Ave"],
+ ["SoMa Freight & Logistics","Logistics","SoMa",[3,2,0,1,7],"Moves and stores goods for online sellers","Online stores and local manufacturers","San Francisco","7th St & Folsom St"],
+ ["Lake Merritt Community Bank","Banking","Downtown",[0,6,9,4,2],"A community bank offering checking, savings and small-business loans","Oakland families and small businesses","Oakland","Broadway & 14th St"],
+ ["Fruitvale Federal Credit Union","Banking","Fruitvale",[0,5,8,1,6],"A bilingual credit union with low-fee accounts and youth savings","Members in East Oakland","Oakland","International Blvd & Fruitvale Ave"],
+ ["Uptown Code Collective","Technology","Uptown",[1,7,2,5,3],"Builds websites and apps for nonprofits","Nonprofits and community groups","Oakland","Telegraph Ave & 20th St"],
+ ["Jack London Data Works","Technology","Jack London Square",[2,7,1,6,3],"Turns company data into dashboards and reports","Ports, hospitals and public agencies","Oakland","Broadway & Embarcadero West"],
+ ["Jack London Waterfront Hotel","Hospitality","Jack London Square",[4,3,5,0,1],"A waterfront hotel with a restaurant and event rooms","Travelers, families and event groups","Oakland","Washington St & Embarcadero West"],
+ ["Temescal Goods & Co.","Retail","Temescal",[5,8,0,3,2],"A neighborhood shop selling local food, gifts and home goods","Local shoppers","Oakland","Telegraph Ave & 49th St"],
+ ["College Avenue Outfitters","Retail","Rockridge",[5,8,2,0,4],"Sells outdoor gear and clothing","Hikers, campers and families","Oakland","College Ave & Shafter Ave"],
+ ["Ogawa Plaza Legal Partners","Legal","Downtown",[3,4,2,1,7],"A law firm for small businesses and nonprofits","Small businesses and nonprofits","Oakland","14th St & Clay St"],
+ ["Uptown Stage & Sound","Entertainment","Uptown",[5,8,3,0,2],"Runs a concert hall and records local artists","Music fans and local artists","Oakland","Telegraph Ave & 19th St"],
+ ["Eastbay Youth Jobs Office","Government","Downtown",[4,3,5,2,1],"A public office that connects young people with jobs and training","Young people and local employers","Oakland","Clay St & 15th St"],
+ ["Eastlake Community Clinic","Healthcare","Eastlake",[4,2,1,3,0],"A community health clinic with family and dental care","Patients and families in Oakland","Oakland","International Blvd & 12th Ave"],
+ ["Port Side Logistics","Logistics","West Oakland",[3,2,0,1,7],"Moves shipping containers from the port to warehouses","Importers, stores and manufacturers","Oakland","7th St & Mandela Pkwy"],
+ ["Coliseum Clean Power","Energy","East Oakland",[6,2,3,7,4],"Installs EV chargers and solar for businesses","Businesses, schools and transit agencies","Oakland","San Leandro St & 66th Ave"]];
+/* neighborhood: map point, transit, route from the other city, approx lat/lon */
+const NB={
+ "Financial District":{map:[335,82],ll:[37.794,-122.401],t:["BART: Montgomery St station (5-min walk)","Muni Metro J, K, L, M, N: Montgomery St station","Muni bus: 1 California"],o:"Take BART to Montgomery St"},
+ "Mission District":{map:[288,205],ll:[37.752,-122.418],t:["BART: 24th St Mission station (2-min walk)","Muni bus: 14 Mission, 48 Quintara/24th Street"],o:"Take BART to 24th St Mission"},
+ "Presidio":{map:[150,45],ll:[37.799,-122.449],t:["PresidiGo shuttle from downtown","Muni bus: 43 Masonic, 28 19th Avenue"],o:"Take BART to Embarcadero, then the PresidiGo shuttle"},
+ "Embarcadero":{map:[358,88],ll:[37.793,-122.394],t:["BART and Muni Metro: Embarcadero station (3-min walk)","Muni streetcar: F Market & Wharves","Ferries at the Ferry Building, including from Oakland"],o:"Take BART to Embarcadero, or the ferry from Oakland"},
+ "SoMa":{map:[333,122],ll:[37.781,-122.402],t:["Muni Metro T Third: Yerba Buena/Moscone station","BART: Powell St station (8-min walk)","Muni bus: 14 Mission"],o:"Take BART to Powell St"},
+ "SoMa7":{map:[312,135],ll:[37.774,-122.407],t:["Muni bus: 12 Folsom, 19 Polk","BART and Muni Metro: Civic Center station (10-min walk)"],o:"Take BART to Civic Center"},
+ "Mission Bay":{map:[360,160],ll:[37.766,-122.389],t:["Muni Metro T Third: UCSF/Chase Center station","Caltrain: 4th & King station (15-min walk)","Muni bus: 22 Fillmore"],o:"Take BART to Powell St, then Muni Metro T Third from Union Square/Market St"},
+ "Dogpatch":{map:[372,200],ll:[37.758,-122.388],t:["Muni Metro T Third: 20th St station","Caltrain: 22nd St station (3-min walk)"],o:"Take BART to Powell St, then Muni Metro T Third from Union Square/Market St"},
+ "Hayes Valley":{map:[273,130],ll:[37.777,-122.423],t:["Muni bus: 21 Hayes","Muni Metro J, K, L, M, N: Van Ness station (8-min walk)","BART: Civic Center station (10-min walk)"],o:"Take BART to Civic Center"},
+ "Union Square":{map:[315,97],ll:[37.788,-122.408],t:["BART: Powell St station (3-min walk)","Muni Metro T Third: Union Square/Market St station","Powell Street cable cars (Free Muni for Youth Clipper card needed)"],o:"Take BART to Powell St"},
+ "Fisherman's Wharf":{map:[298,32],ll:[37.808,-122.415],t:["Muni streetcar: F Market & Wharves","Powell-Mason cable car (Free Muni for Youth Clipper card needed)","Muni bus: 47 Van Ness"],o:"Take BART to Embarcadero, then the F streetcar"},
+ "Nob Hill":{map:[298,75],ll:[37.791,-122.417],t:["California Street cable car (Free Muni for Youth Clipper card needed)","Muni bus: 1 California, 19 Polk"],o:"Take BART to Montgomery St, then Muni bus 1 California"},
+ "Mid-Market":{map:[303,113],ll:[37.779,-122.413],t:["BART and Muni Metro: Civic Center station (2-min walk)","Muni streetcar: F Market & Wharves"],o:"Take BART to Civic Center"},
+ "Haight-Ashbury":{map:[212,150],ll:[37.770,-122.447],t:["Muni bus: 7 Haight-Noriega, 33 Ashbury-18th, 6 Haight-Parnassus","Muni Metro N Judah: Carl & Cole stop (10-min walk)"],o:"Take BART to Civic Center, then Muni bus 7 Haight-Noriega"},
+ "Inner Richmond":{map:[150,98],ll:[37.783,-122.465],t:["Muni bus: 38 and 38R Geary, 1 California"],o:"Take BART to Montgomery St, then Muni bus 38R Geary"},
+ "Tenderloin":{map:[297,106],ll:[37.781,-122.417],t:["BART and Muni Metro: Civic Center station (5-min walk)","Muni bus: 19 Polk, 31 Balboa, 5 Fulton"],o:"Take BART to Civic Center"},
+ "Western Addition":{map:[248,105],ll:[37.784,-122.433],t:["Muni bus: 22 Fillmore, 38 and 38R Geary"],o:"Take BART to Montgomery St, then Muni bus 38R Geary"},
+ "Yerba Buena":{map:[330,108],ll:[37.786,-122.401],t:["Muni Metro T Third: Yerba Buena/Moscone station","BART: Montgomery St station (5-min walk)","Muni bus: 14 Mission"],o:"Take BART to Montgomery St"},
+ "Civic Center":{map:[286,122],ll:[37.780,-122.420],t:["BART and Muni Metro: Civic Center station (5-min walk)","Muni bus: 19 Polk, 5 Fulton"],o:"Take BART to Civic Center"},
+ "Outer Sunset":{map:[48,192],ll:[37.760,-122.505],t:["Muni Metro N Judah: Judah & 45th Ave stop","Muni bus: 29 Sunset"],o:"Take BART to Embarcadero, then Muni Metro N Judah"},
+ "Potrero Hill":{map:[338,190],ll:[37.762,-122.398],t:["Muni bus: 10 Townsend, 19 Polk","Caltrain: 22nd St station (15-min walk)"],o:"Take BART to Montgomery St, then Muni bus 10 Townsend"},
+ "Bayview":{map:[352,268],ll:[37.743,-122.388],t:["Muni Metro T Third: stops along Third St near Evans Ave","Muni bus: 44 O'Shaughnessy, 19 Polk"],o:"Take BART to Powell St, then Muni Metro T Third from Union Square/Market St"},
+ "OAK Downtown":{map:[172,182],ll:[37.804,-122.271],t:["BART: 12th St/Oakland City Center station (3-min walk)","AC Transit: 1T Tempo and other downtown lines"],o:"Take BART to 12th St/Oakland City Center"},
+ "OAK Uptown":{map:[186,146],ll:[37.808,-122.268],t:["BART: 19th St/Oakland station (3-min walk)","AC Transit: 6 Telegraph, 1T Tempo"],o:"Take BART to 19th St/Oakland"},
+ "OAK Jack London Square":{map:[168,232],ll:[37.795,-122.276],t:["Ferry: Oakland ferry terminal at Jack London Square","Amtrak Capitol Corridor: Jack London Square station","BART: 12th St/Oakland City Center (15-min walk)"],o:"Take the ferry from the San Francisco Ferry Building, or BART to 12th St/Oakland City Center"},
+ "OAK Fruitvale":{map:[276,247],ll:[37.775,-122.224],t:["BART: Fruitvale station (5-min walk)","AC Transit: 1T Tempo on International Blvd"],o:"Take BART to Fruitvale"},
+ "OAK Temescal":{map:[206,80],ll:[37.835,-122.263],t:["BART: MacArthur station (15-min walk)","AC Transit: 6 Telegraph"],o:"Take BART to MacArthur, then AC Transit 6"},
+ "OAK Rockridge":{map:[252,46],ll:[37.844,-122.251],t:["BART: Rockridge station (3-min walk)","AC Transit: 51A"],o:"Take BART to Rockridge"},
+ "OAK Eastlake":{map:[240,205],ll:[37.795,-122.247],t:["BART: Lake Merritt station (15-min walk)","AC Transit: 1T Tempo on International Blvd"],o:"Take BART to Lake Merritt, then AC Transit 1T"},
+ "OAK West Oakland":{map:[92,168],ll:[37.805,-122.295],t:["BART: West Oakland station (8-min walk)","AC Transit local buses"],o:"Take BART to West Oakland"},
+ "OAK East Oakland":{map:[330,298],ll:[37.754,-122.197],t:["BART: Coliseum station (5-min walk)","AC Transit: 1T Tempo"],o:"Take BART to Coliseum"}};
+const SCHOOLS=[
+ {name:"Harbor View High School",city:"Oakland",t1:true,nb:"OAK Downtown"},
+ {name:"Lakeshore High School",city:"Oakland",t1:true,nb:"OAK Eastlake"},
+ {name:"Eastside Prep Academy",city:"Oakland",t1:true,nb:"OAK East Oakland"},
+ {name:"Temescal Arts High School",city:"Oakland",t1:false,nb:"OAK Temescal"},
+ {name:"Bayside Technical High School",city:"San Francisco",t1:true,nb:"Mission District"},
+ {name:"Golden Hill High School",city:"San Francisco",t1:true,nb:"Bayview"},
+ {name:"Sunset Ridge High School",city:"San Francisco",t1:false,nb:"Outer Sunset"}];
+const MODS=["Professional basics","Your paycheck and your money","Your rights and safety at work","Digital tools and AI at work","Resume, interview and first impressions","Succeeding in your rotation"];
+const PREWORK=[
+ ["Before your first day: the checklist","<ul><li>California work permit: ask your school for the Statement of Intent to Employ a Minor (form B1-1). Your employer fills it in, and your school issues the work permit (form B1-4). It must be renewed every school year, and each new job needs its own permit.</li><li>Form I-9, with your original documents</li><li>Form W-4 (federal taxes) and Form DE 4 (California taxes)</li><li>Direct deposit form, if you want your pay sent to a bank account</li><li>Emergency contact form and your signed parent or guardian permission</li></ul>"],
+ ["Form I-9: proving you can work","<p>The I-9 proves who you are and that you are allowed to work in the United States. You fill out Section 1 by your first day. Your employer checks your documents within 3 business days of your start date.</p><ul><li>Bring one document from List A, such as a U.S. passport, or</li><li>One from List B, such as a California ID or a school ID with a photo (under 18, a school record or report card can count), plus one from List C, such as your Social Security card or birth certificate.</li></ul><p>Bring originals, not photos or photocopies.</p>"],
+ ["Form W-4 and Form DE 4: taxes taken from each paycheck","<p>The W-4 tells your employer how much federal income tax to take out of each paycheck. The DE 4 does the same for California income tax. You'll need your Social Security number. Most students with one job fill in their name and address and sign; ask a parent or guardian to look it over with you.</p><p>Some taxes come out of every paycheck no matter what: Social Security, Medicare and California State Disability Insurance (SDI).</p>"],
+ ["Form W-2: your year-end pay summary","<p>By January 31 each year, your employer sends you a W-2. It shows what you earned and the taxes taken out for the whole year. You use it to file your tax return. If more federal income tax was taken out than you owe, filing gets that money back to you as a refund. Keep your W-2 somewhere safe.</p>"],
+ ["Form W-9 and the 1099: not for interns","<p>A W-9 is for independent contractors, people paid as a business rather than as an employee. Contractors get a 1099 instead of a W-2, and no taxes are taken out of their pay.</p><p class=\"warn\"><strong>FinStack IQ interns are employees.</strong> You fill out a W-4, not a W-9. If anyone asks you to sign a W-9 for this internship, don't sign it, and tell your FinStack IQ coordinator.</p>"],
+ ["Your first paycheck and pay stub","<p>At $25 an hour, 20 hours a week is $500 a week before taxes. That's your gross pay. Your pay stub lists each tax taken out. What's left is your net pay, the amount you actually get.</p><ul><li>Check your hours on every pay stub, and tell your supervisor if something is wrong.</li><li>Never pay anyone to get a job, and never share your Social Security number by text or social media.</li></ul>"]];
+const PWQ=[
+ ["Which form tells your employer how much federal income tax to take out of each paycheck?","Form W-4",["Form W-2","Form W-9","Form 1099"],"The W-4 sets your federal tax withholding. The DE 4 does the same for California."],
+ ["Which form shows your total pay and taxes for the year, and arrives by January 31?","Form W-2",["Form W-4","Form I-9","Form DE 4"],"Your W-2 is your year-end pay summary. You use it to file your tax return."],
+ ["Someone asks you to sign a W-9 for your FinStack IQ internship. What should you do?","Don't sign it, and tell your FinStack IQ coordinator",["Sign it so you get paid faster","Sign it and a W-4 too","Ask a friend what they did"],"Interns are employees and fill out a W-4. A W-9 is for independent contractors."],
+ ["What does Form I-9 prove?","Who you are and that you can work in the United States",["How much tax to take out","How many hours you worked","That you finished the prep course"],"The I-9 checks identity and work eligibility, using your original documents."],
+ ["Which pair of documents could you bring for your I-9?","A California ID card plus your Social Security card",["A photo of your Social Security card on your phone","A library card and a bus pass","Last year's W-2"],"List B (like a California ID) plus List C (like your Social Security card) works. Bring originals."],
+ ["What is California's version of the W-4?","Form DE 4",["Form B1-4","Form W-9","Form 1099"],"The DE 4 sets your California income tax withholding."],
+ ["Which work permit form does your school issue to you?","Form B1-4",["Form B1-1","Form W-2","Form DE 4"],"You apply with form B1-1. Your school then issues your work permit, form B1-4."],
+ ["When do you need a new work permit?","Every school year, and for each new job",["Only once, when you turn 16","Only during the summer","Never, if your parent signs the permission slip"],"Permits are renewed every school year, and each new job needs its own permit."],
+ ["Which taxes come out of every paycheck, no matter what you put on your W-4?","Social Security, Medicare and California SDI",["None, because you're under 18","Only sales tax","Only federal income tax"],"Being under 18 doesn't stop Social Security, Medicare or SDI. Your W-4 and DE 4 only change income tax."],
+ ["You earn $25 an hour and work 20 hours this week. What is your gross pay?","$500",["$250","$450","$5,000"],"Gross pay is $25 × 20 = $500 before taxes. Your net pay, after taxes, will be less."]];
+const SKILLQ=[
+ ["Which school subject do you enjoy most?",[["Math",[0,6,9,2]],["Computer science",[1,7,2]],["English or writing",[5,3,4]],["Social studies or psychology",[8,4,9]],["Art or media",[5,8]]]],
+ ["What do you like to do in your free time?",[["Fix phones or computers for family",[1,7]],["Make videos or social posts",[5,8]],["Track my money or a budget",[0,6]],["Organize events or club activities",[3,4]],["Follow companies, stocks or the news",[9,2]]]],
+ ["In a group project, you're usually the...",[["Planner who keeps everyone on track",[3,4]],["Researcher who finds the facts",[9,8,2]],["Numbers person",[6,0,2]],["Tech person",[1,7]],["Designer or presenter",[5,8]]]],
+ ["Which task sounds most fun?",[["Finding a mistake in a spreadsheet",[0,6,2]],["Helping someone fix a tech problem",[1]],["Interviewing people about a product",[8,4]],["Testing a new AI tool",[7,2]],["Writing a post that gets shared",[5]]]],
+ ["What are you best at?",[["Details and accuracy",[0,6,2]],["Talking with people",[4,8,1]],["Coming up with creative ideas",[5,8]],["Staying organized",[3,4,0]],["Learning new tools fast",[7,1,2]]]],
+ ["How do you like to work?",[["Quiet and focused on a screen",[2,0,6,9]],["Moving around and helping people",[1,4]],["Brainstorming with a team",[5,8,3]],["A mix of both",[3,7]]]],
+ ["Which career sounds most interesting?",[["Finance and investing",[9,6,0]],["Technology and AI",[7,1,2]],["Business and management",[3,4]],["Marketing and media",[5,8]],["Not sure yet",[3,2,4]]]],
+ ["What are you proudest of?",[["A high grade in math",[6,0,2]],["Helping a friend or family member",[1,4]],["Something I created",[5,8]],["Leading a club or team",[3,4]],["Figuring something out on my own",[7,9,2]]]],
+ ["Which would you rather do on a Saturday?",[["Volunteer at a community event",[4,3,8]],["Build or code something",[7,1]],["Plan a budget for a trip",[6,0]],["Read about a company or the economy",[9,2]],["Shoot photos or video",[5,8]]]],
+ ["What do teachers say about you most often?",[["You're very accurate",[0,6,2]],["You explain things clearly",[1,4]],["You're creative",[5,8]],["You're a strong leader",[3,4]],["You ask great questions",[9,8,7]]]]];
+const PAPERS=[
+ ["Get matched and interviewed","Your California work permit is tied to a specific job, so you get it after FinStack IQ confirms your match and the employer offers you the role."],
+ ["Get the application from your school","Ask your school's work permit office or counselor for the Statement of Intent to Employ a Minor and Request for a Work Permit (form B1-1). If your school is closed for summer, contact your school district office."],
+ ["Fill it out with your parent and employer","You fill in the student section. Your parent or guardian signs it. Your employer fills in the job details, such as your hours and duties, and signs it too. FinStack IQ can help your employer with their part."],
+ ["Return it to your school","Your school reviews it and issues your Permit to Employ and Work (form B1-4). The permit lists the most hours you can work. Your school can limit or refuse a permit if your grades or attendance slip."],
+ ["Give it to your employer before day one","Your employer must keep your permit on file before you start. The dashboard won't let a start date go ahead until FinStack IQ confirms the permit."],
+ ["Renew it every school year","Permits must be renewed every school year, and each new job needs its own permit. You need a permit in the summer too. High school graduates don't need one."]];
+const SLIP={
+ en:["English",`FinStack IQ internship program: parent or guardian permission slip
+
+I give permission for my child to take part in the FinStack IQ internship program, including:
+- Completing the free 6-hour internship prep course, the skills test, role quizzes, written "Why You" answers for each job and the pre-work paperwork course
+- Working at a placement FinStack IQ confirms, for no more hours than California law allows for my child's age
+- Traveling to and from work on their own by public transportation or another way we arrange
+- FinStack IQ sharing my child's name, school, grade, resume, LinkedIn page, quiz scores and written answers with the employers my child applies to
+- FinStack IQ contacting me about my child's placement
+
+I understand that:
+- My child will be hired and paid $25 an hour by the employer, with normal payroll taxes taken out
+- My child needs a California work permit (form B1-4) from their school before starting
+- I can withdraw this permission at any time by contacting FinStack IQ
+- A copy of my driver's license or other government photo ID is attached so FinStack IQ can confirm who signed
+
+Student name · School · Grade
+Parent or guardian name · Relationship · Phone · Email
+Emergency contact (if different) · Phone
+Copy of parent or guardian's driver's license or other government photo ID: attached
+Parent or guardian signature · Date`],
+ es:["Español",`Programa de prácticas de FinStack IQ: permiso del padre, la madre o el tutor
+
+Doy permiso para que mi hijo o hija participe en el programa de prácticas de FinStack IQ, incluido lo siguiente:
+- Completar el curso gratuito de preparación de 6 horas, la prueba de habilidades, los cuestionarios de cada puesto, las respuestas escritas "¿Por qué tú?" para cada puesto y el curso de documentos previos al trabajo
+- Trabajar en un puesto que FinStack IQ confirme, sin superar las horas que la ley de California permite para su edad
+- Ir y volver del trabajo por su cuenta en transporte público o de otra forma que acordemos
+- Que FinStack IQ comparta con los empleadores a los que mi hijo o hija se postule su nombre, escuela, grado, currículum, página de LinkedIn, resultados de los cuestionarios y respuestas escritas
+- Que FinStack IQ se comunique conmigo sobre el puesto de mi hijo o hija
+
+Entiendo que:
+- El empleador contratará a mi hijo o hija y le pagará $25 por hora, con los impuestos de nómina habituales descontados
+- Mi hijo o hija necesita un permiso de trabajo de California (formulario B1-4) de su escuela antes de empezar
+- Puedo retirar este permiso en cualquier momento comunicándome con FinStack IQ
+- Adjunto una copia de mi licencia de conducir u otra identificación oficial con foto para que FinStack IQ confirme quién firmó
+
+Nombre del estudiante · Escuela · Grado
+Nombre del padre, la madre o el tutor · Parentesco · Teléfono · Correo electrónico
+Contacto de emergencia (si es otra persona) · Teléfono
+Copia de la licencia de conducir u otra identificación oficial con foto del padre, la madre o el tutor: adjunta
+Firma del padre, la madre o el tutor · Fecha`],
+ zh:["中文",`FinStack IQ 实习项目：家长或监护人许可书
+
+我同意我的孩子参加 FinStack IQ 实习项目，包括：
+- 完成免费的6小时实习准备课程、技能测试、职位测验、每个职位的书面“为什么选你”回答和上岗前文件课程
+- 在 FinStack IQ 确认的岗位工作，工作时数不超过加州法律对其年龄的规定
+- 自行乘坐公共交通或以我们安排的其他方式上下班
+- FinStack IQ 与我孩子申请的雇主分享我孩子的姓名、学校、年级、简历、LinkedIn 页面、测验成绩和书面回答
+- FinStack IQ 就我孩子的实习岗位与我联系
+
+我了解：
+- 我的孩子将由雇主聘用，时薪25美元，并按常规扣除工资税
+- 我的孩子开始工作前需要从学校取得加州工作许可（B1-4表）
+- 我可以随时联系 FinStack IQ 撤回此许可
+- 我已附上驾照或其他政府签发带照片证件的复印件，以便 FinStack IQ 确认签名人身份
+
+学生姓名 · 学校 · 年级
+家长或监护人姓名 · 关系 · 电话 · 电子邮件
+紧急联系人（如不同）· 电话
+家长或监护人驾照或其他政府签发带照片证件的复印件：已附上
+家长或监护人签名 · 日期`],
+ vi:["Tiếng Việt",`Chương trình thực tập FinStack IQ: giấy cho phép của cha mẹ hoặc người giám hộ
+
+Tôi cho phép con tôi tham gia chương trình thực tập FinStack IQ, bao gồm:
+- Hoàn thành khóa chuẩn bị thực tập miễn phí 6 giờ, bài kiểm tra kỹ năng, các bài kiểm tra theo vị trí, các câu trả lời viết "Tại sao là bạn?" cho từng vị trí và khóa học giấy tờ trước khi đi làm
+- Làm việc tại vị trí được FinStack IQ xác nhận, không quá số giờ luật California cho phép theo độ tuổi của con tôi
+- Tự đi làm và về bằng phương tiện công cộng hoặc cách khác do chúng tôi sắp xếp
+- FinStack IQ chia sẻ tên, trường, lớp, sơ yếu lý lịch, trang LinkedIn, điểm kiểm tra và các câu trả lời viết của con tôi với các nhà tuyển dụng mà con tôi ứng tuyển
+- FinStack IQ liên lạc với tôi về vị trí thực tập của con tôi
+
+Tôi hiểu rằng:
+- Con tôi sẽ được nhà tuyển dụng thuê và trả 25 đô la một giờ, có khấu trừ thuế lương thông thường
+- Con tôi cần giấy phép làm việc California (mẫu B1-4) do trường cấp trước khi bắt đầu
+- Tôi có thể rút lại sự cho phép này bất cứ lúc nào bằng cách liên hệ FinStack IQ
+- Tôi đính kèm bản sao bằng lái xe hoặc giấy tờ tùy thân có ảnh do chính phủ cấp để FinStack IQ xác nhận người ký
+
+Tên học sinh · Trường · Lớp
+Tên cha mẹ hoặc người giám hộ · Quan hệ · Điện thoại · Email
+Người liên lạc khẩn cấp (nếu khác) · Điện thoại
+Bản sao bằng lái xe hoặc giấy tờ tùy thân có ảnh do chính phủ cấp của cha mẹ hoặc người giám hộ: đã đính kèm
+Chữ ký của cha mẹ hoặc người giám hộ · Ngày`]};
+const RESUME=`Your full name
+City, California · your.email@example.com · linkedin.com/in/your-name
+
+EDUCATION
+School name, expected graduation Month Year
+Classes that fit the job: for example, personal finance, computer science
+
+SKILLS
+Spreadsheets (Google Sheets or Excel) · AI tools · Languages you speak · Other skills
+
+EXPERIENCE
+Job, volunteer role or club · Organization · Dates
+- What you did, with a number if you can: "Tracked $500 in club dues for 30 members"
+- A second thing you did and what came of it
+
+ACTIVITIES AND AWARDS
+- FinStack IQ 6-hour internship prep course, completed Month Year
+- Clubs, teams, awards`;
+const LINKEDIN=["You must be at least 16 to join LinkedIn. Use your real name.","Add a clear, friendly photo of just you, in school or work clothes.","Write a headline like: \"High school junior at your school · Interested in finance and technology\".","Add your school under Education, and 5 to 10 skills, such as spreadsheets or customer service.","Add the FinStack IQ prep course under Licenses & certifications.","Never list your phone number, home address or birth date on your profile.","Copy your profile link (it looks like linkedin.com/in/your-name) and paste it here."];
+const COORD=["Unassigned","Oakland coordinator","San Francisco coordinator","Employer partnerships lead"];
+const TERMS={su:"Summer 2027 pilot",fa:"Fall 2027",sp:"Spring 2028"};const TORDER=["su","fa","sp"];
+const WEEK0=Date.UTC(2027,0,4),wkDate=w=>new Date(WEEK0+w*7*864e5).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
+const DEMO="July 1, 2027";
+
+/* ================= HELPERS ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const cityOf=ci=>CO[ci][6];
+const nbKey=ci=>ci===24?"SoMa7":cityOf(ci)==="Oakland"?"OAK "+CO[ci][2]:CO[ci][2];
+const nbOf=ci=>NB[nbKey(ci)];
+const km=(a,b)=>Math.hypot((a[0]-b[0])*111,(a[1]-b[1])*88);
+const OAK12=[37.803,-122.272],EMB=[37.793,-122.397];
+function commute(fromNb,ci){const a=NB[fromNb].ll,b=nbOf(ci).ll,ac=fromNb.startsWith("OAK"),bc=cityOf(ci)==="Oakland";
+  let m=ac===bc?10+km(a,b)*4:12+km(a,ac?OAK12:EMB)*3.5+14+km(ac?EMB:OAK12,b)*3.5;return Math.max(10,Math.round(m/5)*5)}
+const prof=ci=>{const c=CO[ci],d=IND[c[1]];return{does:c[4],cust:c[5],dress:d[0],tools:d[1],checkin:d[2],late:"Before your shift starts, send one update in the FinStack IQ app. It goes to your supervisor, your family, your school and FinStack IQ at the same time."}};
+const SCHED={su:"8 weeks, June 1–July 31, 2027, 20–40 hours a week",fa:"16 weeks, September–December 2027, 1–5 pm, at least two days a week",sp:"16 weeks, January–April 2028, 1–5 pm, at least two days a week"};
+const sched=o=>SCHED[S.term];
+const termLen=()=>S.term==="su"?"8-week summer role":"16-week semester";
+// FinStack IQ fees (starting prices from the Spring 2027 consulting proposal)
+const FEE={setup:3000,summer:5000,semester:5000,schoolYear:10000};
+const earn=o=>S.term==="su"?"$4,000–$8,000":"$3,200 or more";
+const otherCity=ci=>cityOf(ci)==="Oakland"?"From San Francisco":"From Oakland";
+function skillScores(ans){const sc=ROLES.map(()=>0);ans.forEach((a,qi)=>SKILLQ[qi][1][a][1].forEach(r=>sc[r]++));const mx=Math.max(...sc)||1;return sc.map(s=>Math.round(s/mx*100))}
+const topRoles=pcts=>pcts.map((p,i)=>({i,p})).sort((a,b)=>b.p-a.p).slice(0,3);
+
+/* ================= SAMPLE RECORDS ================= */
+const OPEN=[];CO.forEach((c,ci)=>c[3].forEach((ri,k)=>OPEN.push({id:ci+"-"+ri,ci,ri,type:"sy"})));
+const byId=Object.fromEntries(OPEN.map(o=>[o.id,o]));
+const SIGN=CO.map((_,i)=>i%4===3?"In talks":i%5===1?"Signed, invoice sent":"Signed, setup fee paid");
+const signed=ci=>SIGN[ci]!=="In talks";
+const SIGNWK=CO.map((_,i)=>signed(i)?Math.min(21,Math.floor(i*0.55+rnd()*4)):null);
+const CO_ST=CO.map((_,i)=>({approved:signed(i)&&i%6!==2,onboard:[signed(i),signed(i)&&i%5!==0,signed(i)&&i%7!==3,signed(i)],note:""}));
+const FIRST=["Aaliyah","Marcus","Sofia","Jayden","Linh","Diego","Imani","Kevin","Grace","Andre","Priya","Mateo","Destiny","Wei","Jasmine","Omar","Nia","Carlos","Hana","Tyrell","Elena","Darius","Mei","Isaiah","Zoe","Luis","Amara","Ethan","Rosa","Malik","Keanu","Fatima","Noel","Ayana","Bao","Camila","Jamal","Lena","Rafael","Trinh"];
+const INI="ABCDEFGHJKLMNPRSTVW";
+const STU=[];
+// Maya: the interactive student
+STU.push({id:0,name:"Maya T.",school:0,grade:12-1,grad:"June 2028",wk:25,ver:true,slip:true,res:"Maya_T_Resume.pdf",li:"linkedin.com/in/maya-t-sample",prep:10,ans:[1,4,1,3,4,0,1,4,1,4],picks:["4-7","0-9"],scores:{"4-7":10},wyStd:null,wy:{},sub:false,fg:true,pre:58,post:null,permit:"Not started",b11:"Not started",i9:false,pw:0,credit:false,coord:"Oakland coordinator",note:"",slipId:true});
+for(let i=1;i<240;i++){
+  const sc=Math.floor(rnd()*7),g=rnd()<.55?11:12,wk=Math.min(25,Math.floor(rnd()*rnd()*26+rnd()*6));
+  const ver=rnd()<.9,slip=ver&&rnd()<.95,res=rnd()<.92,li=rnd()<.88,prep=ver&&rnd()<.88?10:null;
+  const ans=SKILLQ.map(q=>Math.floor(rnd()*q[1].length));const top=topRoles(skillScores(ans)).map(t=>t.i);
+  const picks=[];let tries=0;while(picks.length<3&&tries<60){tries++;const o=OPEN[Math.floor(rnd()*OPEN.length)];if(!picks.includes(o.id)&&signed(o.ci)&&(top.includes(o.ri)||rnd()<.25))picks.push(o.id)}
+  const quizOK=prep&&rnd()<.93,scores={},wy={},essays=quizOK&&i%17!==4,wyStd=essays?{sample:i%3,sub:true,ai:"Cleared"}:null;picks.forEach(p=>{if(quizOK)scores[p]=10;if(essays)wy[p]={sample:i%3,sub:true,ai:"Cleared"}});
+  const sub=!!(quizOK&&slip&&res&&li&&picks.length&&essays);
+  STU.push({id:i,name:FIRST[i%FIRST.length]+" "+INI[(i*7+Math.floor(i/FIRST.length))%INI.length]+".",school:sc,grade:g,grad:g===11?"June 2028":"June 2027",wk,ver,slip,res:res?"resume.pdf":"",li:li?"linkedin.com/in/sample":"",prep,ans,picks,scores,wyStd,wy,sub,fg:rnd()<.45,pre:Math.round(48+rnd()*25),post:null,permit:"Not started",b11:"Not started",i9:false,pw:0,credit:false,coord:SCHOOLS[sc].city==="Oakland"?"Oakland coordinator":"San Francisco coordinator",note:"",slipId:slip&&i%11!==5});
+}
+const sName=id=>id==null?null:STU[id].name;
+for(let i=1;i<44;i++){rnd();rnd();rnd()}// keeps the demo numbers below unchanged
+/* student invites: a friend unlocks the job board after the same steps every student takes (no reward) */
+const FSTEPS=["Signed up with a school email","School confirmed enrollment and age 16+","Parent permission signed","Finished the 6-hour course (10 of 10)","Unlocked the job board"];
+const FREFS=[{by:0,friend:"Jordan P.",school:0,step:4,date:"Jun 20"},{by:0,friend:"Ava R.",school:0,step:2,date:"Jun 30",mod:3}];
+for(let i=0;i<58;i++){const st=STU[1+Math.floor(rnd()*239)],r=rnd();FREFS.push({by:st.id,friend:FIRST[(i*11+5)%FIRST.length]+" "+INI[(i*5+3)%INI.length]+".",school:st.school,step:r<.28?4:r<.38?3:r<.6?2:r<.8?1:0,date:wkDate(Math.floor(rnd()*26)),mod:1+Math.floor(rnd()*5)})}
+const REFCODE="MAYA-T27";
+const PERSONAL=/@(gmail|yahoo|hotmail|outlook|icloud|aol|proton|protonmail|live|msn|me)\./i;
+// matching for summer: submitted students by application week, first open pick
+const assign={su:{},fa:{},sp:{}};OPEN.forEach(o=>{assign.su[o.id]=null;assign.fa[o.id]=null;assign.sp[o.id]=null});
+const MATCH={};// student id -> {role, wk}
+STU.filter(s=>s.sub).sort((a,b)=>a.wk-b.wk).forEach(s=>{const id=s.picks.find(p=>assign.su[p]==null);if(id){assign.su[id]=s.id;MATCH[s.id]={role:id,wk:Math.min(21,s.wk+2+Math.floor(rnd()*3))}}});
+// paperwork, hours, reviews for matched
+const HOURS={};// role id -> [[d1..d5] x 4 weeks]
+Object.entries(MATCH).forEach(([sid,m])=>{const s=STU[sid],r=rnd();s.b11=r<.92?"Returned to school":"Given to student";s.permit=r<.88?"Issued":"Not issued yet";s.i9=s.permit==="Issued"&&rnd()<.96;s.pw=rnd()<.92?10:0;s.credit=rnd()<.4;
+  if(s.permit==="Issued"){const hrs=[];const base=rnd()<.5?4:rnd()<.5?6:8;for(let w=0;w<4;w++){const d=[];for(let k=0;k<5;k++)d.push(base);hrs.push(d)}if(rnd()<.04)hrs[3][2]=9;HOURS[m.role]=hrs;
+    s.post=s.pre+Math.round(6+rnd()*16);s.mid=3+Math.floor(rnd()*3);s.back=rnd()<.85}});
+// fall: invited back keep the role; others refilled from unmatched submitted students
+const unmatched=STU.filter(s=>s.sub&&!MATCH[s.id]).map(s=>s.id);
+OPEN.forEach(o=>{const sid=assign.su[o.id];if(sid!=null&&STU[sid].back)assign.fa[o.id]=sid;else if(signed(o.ci)&&unmatched.length&&rnd()<.6)assign.fa[o.id]=unmatched.shift();assign.sp[o.id]=assign.fa[o.id]});
+Object.keys(HOURS).forEach((id,k)=>{if(k%7===2)HOURS[id][1][3]=0});// sample: a few interns missed one scheduled day
+/* one update from a student goes to everyone: family, school, employer supervisor and FinStack IQ */
+const UPD_KINDS=["Running late","Can't come in today","I'm sick","Schedule change request","Other update"];
+const UPD_SAMPLE={"Running late":"My bus is running about 20 minutes behind. I'll be there by 1:20.","Can't come in today":"My little brother is home sick and no one else can watch him. I can make up the hours Thursday if that works.","I'm sick":"I woke up with a fever, so I'm staying home today. I'll send another update tomorrow morning.","Schedule change request":"I have a school field trip next Tuesday. Can I work Wednesday instead?"};
+const UPDATES=[];Object.entries(MATCH).filter(([sid,m])=>HOURS[m.role]).forEach(([sid,m],k)=>{if(k%6===1){const kind=UPD_KINDS[k%4];UPDATES.push({sid:+sid,kind,text:UPD_SAMPLE[kind],time:"Jun "+(3+k%25)})}});
+const updTo=s=>{const m=MATCH[s.id];return[s.id===0?`${S.slip.name} (${S.slip.rel.toLowerCase()})`:"Parent or guardian",SCHOOLS[s.school].name,m?`Supervisor at ${CO[byId[m.role].ci][0]}`:"Employer supervisor, after matching",`FinStack IQ (${s.coord})`]};
+const updLi=u=>`<li><span><strong>${esc(STU[u.sid].name)}</strong> · ${esc(u.kind)} · ${esc(u.time)}<br>${esc(u.text)}<br><span class="meta">Sent to: ${esc(updTo(STU[u.sid]).join(" · "))}</span></span></li>`;
+const INVOICES=CO.map((c,i)=>{if(!signed(i))return[];const n=c[3].length,w=SIGNWK[i],paid=SIGN[i]==="Signed, setup fee paid";
+  return[{what:"Setup fee, 2027",amt:FEE.setup,date:wkDate(w),days:Math.round((Date.UTC(2027,6,1)-(WEEK0+w*7*864e5))/864e5),paid},{what:`Summer role fees, paid in full (${n} roles × $5,000)`,amt:n*FEE.summer,date:"Mar 1, 2027",days:122,paid}]});
+
+
+/* ================= WHY YOU ESSAYS ================= */
+// 4 standard questions answered once (every employer reads them) + 2 questions for each job. 50 to 300 words each, typed by the student, no AI.
+const WY_MIN=50,WY_MAX=300;
+const lc1=t=>/^[A-Z]{2}/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1);
+const an=w=>(/^[AEIOU]/i.test(w)?"an ":"a ")+w;
+const wc=t=>String(t||"").trim().split(/\s+/).filter(Boolean).length;
+const WY_STD=[
+ ["Tell us about you","What should an employer know about you that isn't on your Résumé? Tell us about something you care about or something you do that shows who you are."],
+ ["Show us you can do it","Tell a true story about a time you were responsible, helped a team or solved a problem, at school, at home, in a club or at a job. What happened, what did you do, and how did it turn out?"],
+ ["When it got hard","Tell us about a time something went wrong or felt really hard. What did you do, what did you learn, and how will that help you at work?"],
+ ["Your future","Where do you want to be in 5 years? How will an internship help you get there, and what will you bring to a team in return?"]];
+function wyJobQs(id){const o=byId[id],c=CO[o.ci],r=ROLES[o.ri];return[
+ ["Why "+c[0]+"?",`${c[0]} serves ${lc1(c[5])}. What do you know about ${c[0]}, and why do you want to work here instead of somewhere else? Name one thing from its company profile that stood out to you, and anything you know from your own school or neighborhood that could help it serve people better.`],
+ ["Why you for this job?",`Picture your first week as ${an(r[0])}. The job includes: ${r[2].map(lc1).join("; ")}. Two things that help in this job: ${SUCCESS[o.ri].slice(0,2).map(lc1).join("; ")}. Which part are you most excited to learn, and what have you done that shows you'd be good at it?`]]}
+const wyQs=id=>WY_STD.concat(wyJobQs(id));// the 6 answers an employer reads
+// sample answers for the demo students ({C} company, {R} role, {U} who the company serves)
+const WY_SAMPLES=[
+ {std:["Something that isn't on my Résumé: I'm the person my family calls when something needs to get organized. I plan my little cousins' birthday parties, keep the calendar in our family group chat, and help my mom track her braiding appointments in a notebook. I like making messy things simple. I'm also on my school's step team, which taught me to practice until I get it right, even when I'm tired.",
+  "Last spring our robotics club almost missed the regional deadline because our parts order got lost. I made a spreadsheet of every part, who was getting it and when. I texted people every night until everything came in. We turned in our robot two days early. It wasn't exciting work, but it showed me I'm good at keeping things from falling through the cracks, even when people get stressed.",
+  "Sophomore year I failed my first chemistry test. I was embarrassed and wanted to drop the class. Instead I went to lunch tutoring twice a week and explained problems out loud to my little brother, even though he didn't understand any of it. I finished with a B+. I learned that asking for help early isn't weak. At work, if I don't understand something, I'll ask instead of guessing.",
+  "In five years I want to be finishing college, maybe studying business or accounting, and working part time. This internship would be my first real office job. I'd learn how a team works and how to talk to adults professionally. In return I'll bring hard work, a good attitude and a teenager's point of view, which could help my team understand younger customers."],
+  job:["I looked at {C}'s profile and the part that stuck with me is who it serves: {U}. My mom runs a small braiding business out of our apartment, and I've seen how hard it is to keep track of money and customers when nobody helps you. In East Oakland, most people I know trust a person more than a website, so {C} should show up where people already go, like churches and school events.",
+  "When I read the {R} tasks, I got most excited about learning to do things the right way, step by step, the way a real team does it. At school I'm the one who makes the checklist for group projects, and I kept our robotics club's parts list on track, so I think I'd be good at the organized side of this job. I'd rather learn the hard parts now, with a supervisor checking my work."]},
+ {std:["I'm a gamer, but not just for fun. I like figuring out how games are built, and I taught myself to make simple levels with free tools. I'm also the oldest of three, so I help my brother and sister with homework most nights. People say I'm quiet at first, but once I'm comfortable I ask a lot of questions, because I want to understand how things work.",
+  "I run the Discord server for my school's gaming club, which has about 140 members. When people started posting mean stuff, I wrote rules, picked three moderators and set up a way to report problems. Some members got mad at first. After a month the server was calmer and more people joined. It taught me that being organized and fair matters more than being popular.",
+  "Last year my grandma got sick and I had to pick up my little sister from school every day. My grades dropped because I had less time, and at first I didn't tell anyone. Then my counselor noticed and helped me get extensions and a study period. Now I plan my week every Sunday. That habit will help me show up on time and keep track of my work at an internship.",
+  "In five years I hope to be in college studying computer science, maybe with a tech internship. This would be my first step. I'd learn what working in an office is really like and get a reference from a real supervisor. I'll bring curiosity, I'm not scared of new software, and I'll be honest when I don't know something."],
+  job:["I first heard of {C} from my uncle, but I didn't know much until I read its profile. What stood out is that it serves {U}, which includes a lot of people who look like my family. In the Mission, teenagers are basically tech support for our parents. If something confuses my parents, it probably confuses many of {U} too, and I could help {C} see that.",
+  "As {R}, I'd get to see how a real company does its everyday work, not just what you see from the outside. The task I'm most curious about is the first one on the list, because I've never done it and I want to know if I'm good at it. Running our club's Discord taught me to stay organized and fair when things get messy, and I learn fastest by doing, then asking questions."]},
+ {std:["I grew up in my parents' restaurant, so I learned early how to talk to customers, count change and stay calm when it's busy. Outside of work, I draw. I sell stickers of my art at school fairs and keep track of what sells best so I know what to make next. I'm shy at first, but I'm reliable, and I always finish what I start.",
+  "I help at my parents' restaurant on weekends. One Saturday our cashier quit with no warning, and I had to run the register, answer the phone and take online orders by myself during the lunch rush. I wrote every order on a sticky note so nothing got lost. We didn't miss a single order. I learned I can stay calm and careful when things get busy.",
+  "I'm shy, and presentations used to make me feel sick. In tenth grade I froze halfway through my history presentation. My teacher let me finish later. Over the next few months I practiced in front of a mirror and joined the debate club, even though it scared me. I still get a little nervous, but now I can speak up in meetings, which I'll need to do at work.",
+  "Five years from now I want to be at a UC, studying design or business, and helping my parents grow the restaurant. This internship would teach me how professional teams plan, talk to each other and solve problems. I'll bring reliability: I've worked weekends for years and I don't miss shifts. I'll also bring a fresh view on how young people think."],
+  job:["What I like about {C} is that it does work people actually need. Its profile says it serves {U}. My neighborhood has a lot of older people and immigrant families who are careful about trusting new businesses. I speak Cantonese and English, so I often translate for neighbors. That's the kind of listening and explaining {C} needs to serve people well.",
+  "I picked {R} because my skills test said it was one of my best matches, and when I read the tasks I could picture myself doing them. Running the register alone during a lunch rush showed me I can stay careful when it's busy. I'm most excited to learn from people who have done this work for years, and to see how my part fits into the bigger picture."]}];
+const wyFill=(t,id)=>{const o=byId[id],c=CO[o.ci];return t.replace(/\{C\}/g,c[0]).replace(/\{R\}/g,ROLES[o.ri][0]).replace(/\{U\}/g,lc1(c[5]))};
+const wyStdDone=s=>!!(s.wyStd&&s.wyStd.sub);
+const wyJobDone=(s,id)=>!!(s.wy&&s.wy[id]&&s.wy[id].sub);
+const wyDone=(s,id)=>wyStdDone(s)&&wyJobDone(s,id);
+function wyAnswers(s,id){if(!wyDone(s,id))return null;const st=s.wyStd,jb=s.wy[id];
+  return(st.a||WY_SAMPLES[st.sample].std).concat(jb.a||WY_SAMPLES[jb.sample].job.map(t=>wyFill(t,id)))}
+const wyGet=Z=>Z.std?M.wyStd:M.wy[Z.id];
+const wySet=(Z,v)=>{if(Z.std)M.wyStd=v;else M.wy[Z.id]=v};
+const openWY=id=>{const std=id==="std",w=std?M.wyStd:M.wy[id];openD({kind:"wy",std,id:std?null:id,a:w&&w.a?w.a.slice():std?["","","",""]:["",""],pledge:!!(w&&w.sub),err:""})};
+
+/* ================= BADGES AND PERKS ================= */
+// No cash or gift cards. Badges come from steps students already take; perks unlock at badge counts.
+const BADGES=[// name, what it means, how to earn, test, before or during work
+ ["Verified","Your school confirmed you, and your parent signed the permission slip","Get verified by your school and get your permission slip signed",s=>!!(s.ver&&s.slip),"pre"],
+ ["Profile ready","Your Résumé and LinkedIn page are on file","Upload your Résumé and add your LinkedIn page",s=>!!s.res&&(s.id===0?liOk(s.li):!!s.li),"pre"],
+ ["Prep course pro","10 of 10 on the 6-hour prep course","Finish the 6-hour prep course with 10 of 10",s=>s.prep===10,"pre"],
+ ["Perfect 10","10 of 10 on a role quiz","Get 10 of 10 on any role quiz",s=>Object.keys(s.scores).length>0,"pre"],
+ ["In my own words","Your Why You answers are in for at least one job","Answer your Why You questions for at least one job",s=>s.picks.some(id=>wyDone(s,id)),"pre"],
+ ["Applied","You submitted your job choices","Submit your job choices",s=>!!s.sub,"pre"],
+ ["Paperwork done","Pre-work course passed and work permit on file","After you're matched: pass the pre-work course and get your work permit",s=>s.pw===10&&s.permit==="Issued","work"],
+ ["Every shift","Worked every scheduled day for 4 weeks","After you start: work every scheduled day for 4 weeks",s=>{const m=MATCH[s.id];return!!(m&&HOURS[m.role]&&HOURS[m.role].flat().every(h=>h>0)&&s.pw===10&&s.permit==="Issued")},"work"],
+ ["Supervisor shout-out","4 or 5 out of 5 on your mid-rotation review","After you start: get 4 or 5 out of 5 on your mid-rotation review",s=>(s.mid||0)>=4,"work"],
+ ["Invited back","Your employer asked you to come back next term","At the end of your rotation: get invited back",s=>!!s.back,"work"]];
+const PERKS=[// badges needed, name, what you get
+ [3,"Certificate","A FinStack IQ certificate to add to your Résumé and LinkedIn"],
+ [5,"Early access","See new jobs 48 hours before everyone else"],
+ [6,"First pick of interview times","When an employer invites you to interview, you pick your time first. Employers still decide who gets hired."],
+ [10,"Recommendation","A written recommendation from FinStack IQ for jobs, scholarships and college applications"]];
+const badgeCount=s=>BADGES.filter(b=>b[3](s)).length;
+const hasPerk=(s,name)=>{const p=PERKS.find(x=>x[1]===name);return badgeCount(s)>=p[0]};
+
+/* ================= STATE ================= */
+const S={view:"student",term:"su",role:-1,topOnly:false,savedOnly:false,saved:new Set(["17-3"]),map:false,nb:null,more:1,sort:"match",msg:"",quiz:null,tries:{},co:0,back:{},refills:{},interview:{},unlocked:false,log:[],
+  slip:{name:"Denise T.",rel:"Mother",phone:"(510) 555-0142",email:"denise.t@example.com",ec:"Marcus T. (uncle)",ecPhone:"(510) 555-0177",date:"November 20, 2026",lang:"en",idFile:"Denise_T_drivers_license.jpg",idOk:true},
+  msgs:[{co:4,sid:0,from:"Fogline Software",text:"Hi Maya, thanks for your interest in our AI Operations Assistant role. Interviews for fall start in August.",time:"Jun 28"}],
+  reports:[{who:"Student (sample)",what:"Supervisor asked me to stay past 5 pm",time:"Jun 24",status:"Resolved: supervisor coached"}],
+  approved:{},ts:{},sc:0,stuPage:0,stuQ:"",stuSchool:"",costPer:3000,alertDone:{},slRole:""};
+const M=STU[0];
+const $s=()=>skillScores(M.ans);
+try{const v=localStorage.getItem("fsq-view");if(["student","parent","employer","school"].includes(v))S.view=v}catch(e){}
+{const h=location.hash.slice(1);if(["student","parent","employer","school","admin"].includes(h))S.view=h}
+const now=()=>new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+const log=m=>{S.log.unshift(now()+" · "+m);if(S.log.length>60)S.log.pop()};
+
+/* ================= MAPS ================= */
+const SFBART=[[358,88],[338,96],[318,106],[294,118],[288,170],[288,207],[255,262],[222,302]];
+const OAKBART=[[[92,172],[170,178],[182,150],[192,104],[250,44]],[[170,178],[200,205],[272,252],[328,300]]];
+function baseMap(oak){const pts=a=>a.map(p=>p.join(",")).join(" "),dots=a=>a.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--bg)" stroke="var(--em)" stroke-width="2.5"/>`).join("");
+  const land=oak?`<path d="M70 0 L400 0 L400 340 L232 340 L150 262 L120 240 L60 224 L30 196 L40 120 Z" fill="var(--landc)" stroke="var(--line)" stroke-width="1.5"/><ellipse cx="224" cy="166" rx="20" ry="28" fill="var(--water)"/>`:`<path d="M18 40 L95 22 L200 14 L285 16 L340 40 L372 62 L386 92 L388 150 L394 210 L398 268 L378 318 L378 340 L22 340 L10 260 L8 170 L12 100 Z" fill="var(--landc)" stroke="var(--line)" stroke-width="1.5"/>`;
+  const lines=oak?`<polyline points="92,172 0,206" fill="none" stroke="var(--em)" stroke-width="5" stroke-dasharray="8 6"/>${OAKBART.map(l=>`<polyline points="${pts(l)}" fill="none" stroke="var(--em)" stroke-width="5" stroke-linejoin="round"/>`).join("")}${dots([...OAKBART[0],...OAKBART[1].slice(1)])}<text x="6" y="230" class="ml">BART to San Francisco</text><text x="8" y="330" class="ml mut">San Francisco Bay</text>`
+   :`<polyline points="358,88 400,60" fill="none" stroke="var(--em)" stroke-width="5" stroke-dasharray="8 6"/><polyline points="${pts(SFBART)}" fill="none" stroke="var(--em)" stroke-width="5" stroke-linejoin="round"/>${dots(SFBART)}<text x="396" y="50" text-anchor="end" class="ml">BART to Oakland</text><text x="24" y="330" class="ml mut">Pacific Ocean</text>`;
+  return `<rect width="400" height="340" fill="var(--water)"/>${land}${lines}`}
+function pinMap(ci){const [x,y]=nbOf(ci).map;
+  return `<svg viewBox="0 0 400 340" role="img" aria-label="Map of ${esc(cityOf(ci))} showing ${esc(CO[ci][0])} in ${esc(CO[ci][2])}">${baseMap(cityOf(ci)==="Oakland")}<g transform="translate(${x},${y})"><path d="M0 0 C-10 -14 -14 -20 -14 -27 A14 14 0 0 1 14 -27 C14 -20 10 -14 0 0 Z" fill="var(--pki)"/><circle cy="-27" r="5" fill="var(--bg)"/></g><text x="${x>260?x-20:x+20}" y="${y-30}" text-anchor="${x>260?"end":"start"}" class="ml b">${esc(CO[ci][2])}</text></svg>`}
+function overviewMap(city,list){const oak=city==="Oakland",cnt={};list.forEach(o=>{if(cityOf(o.ci)===city){const k=nbKey(o.ci);cnt[k]=(cnt[k]||0)+1}});
+  const dots=Object.entries(cnt).map(([k,n])=>{const [x,y]=NB[k].map,r=Math.min(22,7+n*1.6),on=S.nb===k;return `<g class="mdot" data-nb="${esc(k)}" role="button" tabindex="0" aria-label="${esc(k.replace("OAK ",""))}: ${n} roles"><circle cx="${x}" cy="${y}" r="${r}" fill="${on?"var(--pki)":"var(--emd)"}" fill-opacity=".85" stroke="var(--bg)" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" style="font-size:13px;font-weight:800;fill:var(--bg)">${n}</text></g>`}).join("");
+  return `<div class="map"><svg viewBox="0 0 400 340" role="img" aria-label="Open roles by neighborhood in ${city}">${baseMap(oak)}${dots}<text x="${oak?392:200}" y="${oak?24:330}" text-anchor="${oak?"end":"middle"}" class="ml b">${city}</text></svg></div>`}
+
+/* ================= QUIZZES ================= */
+function pickOthers(pool,correct,n){const out=[];const p=[...new Set(pool)].filter(x=>x!==correct);while(out.length<n&&p.length){const k=Math.floor(rnd()*p.length);out.push(p.splice(k,1)[0])}return out}
+function mkQ(q,correct,wrong,why){const opts=[correct,...wrong].map(t=>({t,ok:t===correct}));for(let i=opts.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}return{q,opts,why}}
+function buildQuiz(o,attempt){
+  const c=CO[o.ci],r=ROLES[o.ri],p=prof(o.ci),otherRoles=ROLES.filter((_,i)=>i!==o.ri);
+  const otherCo=CO.filter(x=>x[1]!==c[1]);const otherInd=Object.keys(IND).filter(k=>k!==c[1]).map(k=>IND[k]);
+  const scheds=[SCHED.su,SCHED.fa,SCHED.sp,"8 weeks, 1–5 pm, one day a week","Weekends only, 9 am–5 pm","Every school day, 8 am–noon"].filter((x,i)=>!(S.term!=="su"&&(i===1||i===2)));// pickOthers drops the right answer; in fall and spring the two 16-week schedules look alike, so neither is a wrong option
+  const mine=sched(o),nb=nbOf(o.ci);
+  return [
+   mkQ(`What is the main job of a ${r[0]}?`,r[2].join(", ").toLowerCase(),pickOthers(otherRoles.map(x=>x[2].join(", ").toLowerCase()),"",3),`A ${r[0]} handles: ${r[2].join(", ").toLowerCase()}.`),
+   mkQ(`Which task is part of this role at ${c[0]}?`,r[2][attempt%3],pickOthers(otherRoles.map(x=>x[2][0]),"",3),`"${r[2][attempt%3]}" is one of this role's core duties.`),
+   mkQ(`Which of these should a ${r[0]} never do?`,r[3],r[2].slice(0,3),`Never ${r[3].toLowerCase()}. The other three are normal parts of the job.`),
+   mkQ(`What does ${c[0]} do?`,p.does,pickOthers(otherCo.map(x=>x[4]),"",3),`${c[0]}: ${p.does}.`),
+   mkQ(`Who are ${c[0]}'s main customers?`,p.cust,pickOthers(otherCo.map(x=>x[5]),"",3),`${c[0]} serves ${p.cust.toLowerCase()}.`),
+   mkQ(`What is your schedule for ${TERMS[S.term]}?`,mine,pickOthers(scheds,mine,3),`This term the role runs ${mine}.`),
+   mkQ(`What should you wear to work at ${c[0]}?`,p.dress,pickOthers(otherInd.map(x=>x[0]),"",3),`The dress code here: ${p.dress.toLowerCase()}.`),
+   attempt%2?mkQ(`What is a good public transit option to get to ${c[0]}?`,nb.t[0],pickOthers(Object.values(NB).filter(x=>x!==nb).map(x=>x.t[0]),nb.t[0],3),`Near ${c[7]}: ${nb.t[0]}.`):mkQ(`Which tools will you use most at ${c[0]}?`,p.tools,pickOthers(otherInd.map(x=>x[1]),p.tools,3),`At ${c[0]} you'll use ${p.tools}.`),
+   mkQ("Your bus is running 20 minutes late. What should you do?",p.late,["Show up late and explain when you get there","Skip the shift and explain next time","Ask a friend to tell your supervisor"],"Send one update in the app before your shift starts. It reaches your supervisor, your family, your school and FinStack IQ at once."),
+   attempt%2?mkQ("You notice a mistake you made in a shared spreadsheet. What is the best next step?","Tell your supervisor, explain what happened and fix it with their OK",["Delete the spreadsheet so no one sees it","Fix it quietly and say nothing","Wait to see if anyone notices"],"Owning a mistake quickly builds trust. Fix it with your supervisor's OK."):
+   mkQ("Someone outside the company asks you for a customer's information. What do you do?","Don't share it, and tell your supervisor",["Share it if they seem friendly","Email it to them so there's a record","Post it in a group chat to ask for advice"],"Customer and company information stays private. Always check with your supervisor.")];
+}
+const PASS=10;
+
+/* ================= DIALOGS ================= */
+const wyCount=n=>n>WY_MAX?`<span class="bad">${n} of ${WY_MAX} words: cut ${n-WY_MAX}</span>`:n<WY_MIN?`${n} of ${WY_MAX} words · at least ${WY_MIN}`:`<span class="ok">${n} of ${WY_MAX} words</span>`;
+const head=(sub,title)=>`<header><div><p class="meta" style="margin:0">${sub}</p><h2 id="dTitle">${title}</h2></div><button class="btn sm ghost" data-q="close" aria-label="Close">Close</button></header>`;
+function openD(o){S.quiz=o;renderDlg()}
+function quizBody(Z,n,doneHtml){
+  if(Z.i<n){const q=Z.qs[Z.i];
+    return `<p class="qcount">Question ${Z.i+1} of ${n} · ${Z.score} right so far · you need all ${n}</p><p class="qtext">${esc(q.q)}</p><div class="opts">${q.opts.map((x,k)=>`<button class="opt${Z.ans!==null?(x.ok?" right":(k===Z.ans?" wrong":"")):""}" data-a="${k}" ${Z.ans!==null?"disabled":""}>${esc(x.t)}</button>`).join("")}</div>
+    ${Z.ans!==null?`<p class="why"><strong class="${q.opts[Z.ans].ok?"ok":"bad"}">${q.opts[Z.ans].ok?"Right.":"Not quite."}</strong> ${esc(q.why)}</p><div class="row" style="margin-top:12px"><button class="btn" data-q="next">${Z.i===n-1?"See my score":"Next question"}</button></div>`:""}`}
+  const ok=Z.score>=PASS;
+  return `<p class="score ${ok?"ok":"bad"}">${Z.score}/${n}</p><p style="font-size:18px;font-weight:700;margin:8px 0">${ok?"Perfect score. You passed.":`You need all ${n} correct to pass. Review the lessons and try a new version.`}</p><div class="row l">${ok?doneHtml:`<button class="btn" data-q="retake">Retake the quiz</button>`}<button class="btn ghost" data-q="info">Back to the details</button></div>`;
+}
+function renderDlg(){
+  const Z=S.quiz,ov=$("ov");if(!Z){ov.classList.add("hidden");return}
+  ov.classList.remove("hidden");let html="";
+  if(Z.kind==="skill"){
+    if(Z.i<SKILLQ.length){const q=SKILLQ[Z.i];html=`<p class="qcount">Question ${Z.i+1} of ${SKILLQ.length} · there are no wrong answers</p><p class="qtext">${esc(q[0])}</p><div class="opts">${q[1].map((x,k)=>`<button class="opt" data-sa="${k}">${esc(x[0])}</button>`).join("")}</div>${Z.i?`<div class="row l" style="margin-top:12px"><button class="btn ghost sm" data-q="sback">Back</button></div>`:""}`}
+    else{const top=topRoles(skillScores(Z.ans));html=`<p style="font-size:18px;font-weight:700;margin:12px 0 8px">Your best-fit roles</p>${top.map((t,k)=>`<div class="lesson"><h3>${k+1}. ${esc(ROLES[t.i][0])} <span class="ok" style="font-size:14px">${t.p}% match</span></h3><div class="bar"><i style="width:${t.p}%"></i></div><p class="meta" style="margin:6px 0 0">You'd do well if you're: ${esc(SUCCESS[t.i].slice(0,2).join("; ").toLowerCase())}.</p></div>`).join("")}<div class="row l"><button class="btn" data-q="sdone">Save and show these jobs</button><button class="btn ghost" data-q="sretake">Retake</button></div>`}
+    $("dlg").innerHTML=head("10 questions · about 6 minutes","Skills test")+html;return}
+  if(Z.kind==="frrules"){$("dlg").innerHTML=head("Invite a friend","How friend invites work")+`<ol class="tr"><li style="margin-bottom:6px">Copy your invite and send it to a friend yourself. FinStack IQ never emails or texts your friends.</li><li style="margin-bottom:6px">Your friend signs up with their own school email address and your code.</li><li style="margin-bottom:6px">Their school confirms they're enrolled in high school, and that they're at least 16.</li><li style="margin-bottom:6px">Their parent or guardian signs the permission slip, with a copy of their photo ID.</li><li style="margin-bottom:6px">Your friend finishes the 6-hour internship prep course with 10 of 10 on the final check.</li><li style="margin-bottom:6px">Your friend unlocks the job board and can apply for jobs, just like you.</li></ol><div class="lesson"><h3>Good to know</h3><ul><li>You'll see each friend's progress on your page, but not their quiz scores or answers.</li><li>Your friend applies on their own. Inviting someone doesn't change who gets hired.</li><li>You can't use your own code, and accounts with personal email addresses don't count.</li></ul></div>`;return}
+  if(Z.kind==="signup"){$("dlg").innerHTML=head("Preview of the new-student sign-up","Join FinStack IQ")+`<form class="form" id="suForm"><label>First name and last initial<input type="text" id="suName" placeholder="Jordan P." autocomplete="off"></label><label>Your school email<input type="text" id="suEmail" placeholder="name@yourschool.org" autocomplete="off"></label><label>Your high school<select id="suSchool">${SCHOOLS.map((x,i)=>`<option value="${i}">${esc(x.name)}</option>`).join("")}</select></label><label>Date of birth<input type="text" id="suDob" placeholder="MM/DD/YYYY" autocomplete="off"></label><label>Invite code (optional)<input type="text" id="suCode" value="${REFCODE}" autocomplete="off"></label><label class="chk"><input type="checkbox" id="suOk"> I'll ask my parent or guardian to sign the permission slip.</label><button class="btn" type="submit">Create my account</button><p class="meta" id="suMsg" style="margin:0"></p></form><p class="meta">Your school email is used only to sign in and confirm you're a student. FinStack IQ doesn't send ads to school email addresses, sell student information or use it for targeted ads.</p>`;return}
+  if(Z.kind==="papers"){$("dlg").innerHTML=head("California work permit for students under 18","How to get your working papers")+PAPERS.map((p,i)=>`<div class="lesson"><h3>${i+1}. ${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join("")+`<div class="lesson"><h3>Hours your permit allows at ages 16 and 17</h3><ul><li>School days: up to 4 hours a day</li><li>Non-school days: up to 8 hours a day</li><li>No more than 48 hours a week</li></ul></div><p class="meta">Questions? Ask your school's work permit office or your FinStack IQ coordinator.</p>`;return}
+  if(Z.kind==="cert"){const sch=SCHOOLS[M.school],n=badgeCount(M),earned=BADGES.filter(b=>b[3](M)).map(b=>b[0]),txt=`FinStack IQ Internship Readiness Certificate\n${M.name}, ${sch.name}\nCompleted the FinStack IQ 6-hour internship prep course with 10 of 10 and earned ${n} of ${BADGES.length} FinStack IQ badges: ${earned.join(", ")}.\nIssued by FinStack IQ, 2026–27 school year.`;
+    $("dlg").innerHTML=head("Perk unlocked at 3 badges","Your certificate")+`<div class="cert"><p class="meta" style="margin:0">FinStack IQ</p><h2 style="margin:6px 0">Internship Readiness Certificate</h2><p style="font-size:18px;margin:10px 0 4px"><strong>${esc(M.name)}</strong></p><p class="meta" style="margin:0 0 10px">${esc(sch.name)}</p><p style="margin:0 0 8px">Completed the FinStack IQ 6-hour internship prep course with 10 of 10 and earned ${n} of ${BADGES.length} badges:</p><p style="margin:0 0 10px;font-weight:700">${esc(earned.join(" · "))}</p><p class="meta" style="margin:0">Issued by FinStack IQ · 2026–27 school year</p></div>
+    <pre class="slip hidden" id="certTxt">${esc(txt)}</pre>
+    <div class="lesson"><h3>Add it to your profile</h3><ul><li>LinkedIn: go to your profile, choose Add profile section, then Licenses &amp; certifications. Name: FinStack IQ Internship Readiness Certificate. Issuing organization: FinStack IQ.</li><li>Résumé: list it under a "Certifications" heading.</li></ul></div>
+    <div class="row l"><button class="btn" data-copy="certTxt">Copy the certificate text</button><span class="meta" id="copyMsg"></span></div>`;return}
+  if(Z.kind==="resume"){$("dlg").innerHTML=head("Copy it, then fill in your own details","Resume template")+`<pre class="slip" id="resTxt">${esc(RESUME)}</pre><div class="row l" style="margin-top:12px"><button class="btn" data-copy="resTxt">Copy the template</button><span class="meta" id="copyMsg"></span></div><p class="meta">Keep it to one page. Save it as a PDF and upload it in step 4.</p>`;return}
+  if(Z.kind==="linkedin"){$("dlg").innerHTML=head("About 20 minutes","Set up your LinkedIn page")+`<ol class="tr">${LINKEDIN.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join("")}</ol><p class="meta">Your profile is public. Ask a parent, guardian or your coordinator to look it over before you share it.</p>`;return}
+  if(Z.kind==="wy"){const o=Z.std?null:byId[Z.id],qs=Z.std?WY_STD:wyJobQs(Z.id),off=Z.std?0:4,locked=M.sub;
+    $("dlg").innerHTML=head(Z.std?`4 questions about you · ${WY_MIN} to ${WY_MAX} words each · every employer you apply to reads these`:`${esc(ROLES[o.ri][0])} at ${esc(CO[o.ci][0])} · 2 questions just for this job · ${WY_MIN} to ${WY_MAX} words each`,Z.std?"Why you? About you":"Why you? This job")+`
+    <div class="lesson" style="border-color:var(--pki)"><h3>Use your own words. No AI.</h3><ul>
+     <li>Don't use ChatGPT, Claude, Gemini, Snapchat My AI or any other AI tool to write, rewrite or "fix" your answers.</li>
+     <li><strong>We check every answer for AI writing.</strong> If we have a concern, a FinStack IQ coach will talk with you first. You may be asked to explain an answer or write a short one with us live.</li>
+     <li>Answers written by AI, copied from the internet or written by someone else are removed, and you can't apply to that job this term.</li>
+     <li>OK to use: spell check, and a parent, teacher or friend who reads your answers and gives you feedback. The words have to be yours.</li>
+     <li>Copy and paste is turned off. Type your answers here. Typos are OK: employers care more about your story than perfect grammar.</li></ul></div>
+    <p class="meta" style="margin:0 0 4px">Tip: tell real stories with details only you would know. What happened, what you did, how it turned out and what you learned. Your answers save as drafts, so you don't have to finish in one sitting.</p>
+    ${Z.std?'<p class="meta" style="margin:0 0 4px">You answer these 4 once. Then you answer 2 short questions for each job you pick.</p>':`<p class="meta" style="margin:0 0 4px">${wyStdDone(M)?"Your 4 answers about you are already done and go with this application.":'Don\'t forget the 4 questions about you. <button class="qbtn" type="button" data-q="wystd">Answer them</button>'}</p>`}
+    <form class="form" id="wyForm">${qs.map((q,i)=>{const n=wc(Z.a[i]);return `<label>${i+1+off}. ${esc(q[0])}<span class="meta" style="font-weight:400">${esc(q[1])}</span><textarea data-wyi="${i}" rows="6" style="min-height:150px" spellcheck="true" autocomplete="off" ${locked?"readonly":""}>${esc(Z.a[i])}</textarea><span class="meta" id="wyc${i}">${wyCount(n)}</span></label>`}).join("")}
+     <label class="chk" style="font-weight:600"><input type="checkbox" id="wyPledge" ${Z.pledge?"checked":""} ${locked?"disabled":""}> I wrote ${Z.std?"all 4":"both"} answers myself, in my own words, without using AI.</label>
+     ${locked?'<p class="meta">Your choices are submitted, so these answers are locked.</p>':`<div class="row l"><button class="btn" type="submit">Submit my answers</button><button class="btn ghost" type="button" data-q="wysave">Save draft</button></div>`}
+     <p class="msg" id="wyMsg">${Z.err?`<span class="bad">${esc(Z.err)}</span>`:""}</p></form>`;return}
+  if(Z.kind==="wyread"){const s=STU[Z.sid],o=byId[Z.id],a=wyAnswers(s,Z.id)||[],key=o.ci+"|"+s.id+"|"+Z.id,on=S.interview[key];
+    $("dlg").innerHTML=head(`${esc(s.name)} · ${esc(ROLES[o.ri][0])} · their choice #${s.picks.indexOf(Z.id)+1}`,"Why You answers")+`
+    <p class="meta" style="margin:0 0 8px">${s.wy[Z.id]&&s.wy[Z.id].sample!=null?"Sample answers for this demo. ":""}Questions 1 to 4 are the same for every employer. Questions 5 and 6 are about your company and this job. The student signed a pledge that they wrote these in their own words without AI. FinStack IQ reviewed them for AI writing: <span class="ok">${esc((s.wy[Z.id]&&s.wy[Z.id].ai)||"In review")}</span>.</p>
+    ${wyQs(Z.id).map((q,i)=>`<div class="lesson"><h3>${i+1}. ${esc(q[0])} <span class="meta" style="font-weight:400">· ${wc(a[i])} words</span></h3><p class="meta" style="margin:0 0 6px">${esc(q[1])}</p><p style="margin:0;white-space:pre-wrap">${esc(a[i]||"")}</p></div>`).join("")}
+    <div class="row l"><button class="btn${on?" ghost":""}" data-q="wyinv">${on?"Invited to interview":"Invite to interview"}</button><button class="btn ghost" data-q="close">Back to candidates</button></div>`;return}
+  if(Z.kind==="report"){$("dlg").innerHTML=head("Goes straight to FinStack IQ staff","Report a problem")+`<form class="form" id="repForm"><label>What kind of problem?<select id="repKind"><option>I feel unsafe or was harassed</option><option>I was asked to work hours over the limit</option><option>I wasn't paid correctly</option><option>A problem with my supervisor or tasks</option><option>Something else</option></select></label><label>What happened?<textarea id="repText" placeholder="Tell us what happened, when and who was involved."></textarea></label><button class="btn" type="submit">Send to FinStack IQ</button></form><p class="warn">If anyone is in danger, call 911 first.</p><p class="meta" id="repMsg"></p>`;return}
+  if(Z.kind==="msg"){const th=S.msgs.filter(m=>m.co===Z.co&&m.sid===Z.sid);$("dlg").innerHTML=head(`${esc(CO[Z.co][0])} and ${esc(sName(Z.sid))} · parent or guardian copied · logged`,"Messages")+`<div class="thread">${th.map(m=>`<div class="${m.from===CO[Z.co][0]?"me":""}"><strong>${esc(m.from)}</strong> <span class="meta">${esc(m.time)}</span><br>${esc(m.text)}</div>`).join("")||'<p class="meta">No messages yet.</p>'}</div><form class="form" id="msgForm"><label>Message<textarea id="msgText" placeholder="Keep messages about the internship: schedule, tasks, interviews."></textarea></label><button class="btn" type="submit">Send</button></form><p class="meta">Messages stay on the platform. Don't share personal phone numbers or social media.</p>`;return}
+  if(Z.kind==="note"){$("dlg").innerHTML=head("Visible to FinStack IQ staff only",esc(Z.title))+`<form class="form" id="noteForm"><label>Staff notes<textarea id="noteText">${esc(Z.get())}</textarea></label><button class="btn" type="submit">Save note</button></form>`;return}
+  if(Z.kind==="slip"){const sl=S.slip,L=SLIP[sl.lang];
+    $("dlg").innerHTML=head("Required for every student under 18","Parent or guardian permission slip")+`<div class="row l"><label class="meta" for="slipLang">Language</label><select id="slipLang">${Object.entries(SLIP).map(([k,v])=>`<option value="${k}" ${k===sl.lang?"selected":""}>${v[0]}</option>`).join("")}</select></div><pre class="slip" id="slipTxt" style="margin-top:10px">${esc(L[1])}</pre><div class="row l" style="margin-top:12px"><button class="btn ghost" data-copy="slipTxt">Copy the slip</button><span class="meta" id="copyMsg"></span></div><p style="margin:10px 0 0;font-weight:700">${sl&&sl.idFile?`<span class="ok">Parent ID on file</span> <span class="meta">(${sl.idOk?"checked by FinStack IQ":"waiting for a check"}; staff only)</span>`:'<span class="bad">Parent ID copy missing</span>'}</p><p class="meta">Translations are samples; have a native speaker and FinStack IQ's legal adviser review every version before families sign.</p>`;return}
+  if(Z.kind==="pw"){
+    const body=Z.mode==="info"?PREWORK.map((l,i)=>`<div class="lesson"><h3>${i+1}. ${esc(l[0])}</h3>${l[1]}</div>`).join("")+`<p class="meta">FinStack IQ explains these forms but doesn't give tax advice. Ask a parent, guardian or tax professional about your own situation.</p><div class="row l"><button class="btn" data-q="start">${M.pw?"Retake the 10-question check":"Take the 10-question check"}</button>${M.pw?`<span class="ok">Passed ${M.pw} of 10</span>`:""}</div>`:quizBody(Z,10,`<button class="btn" data-q="close">Done</button>`);
+    $("dlg").innerHTML=head("1 hour · required before your first day","Pre-work paperwork course")+body;return}
+  // job
+  const o=byId[Z.id],c=CO[o.ci],r=ROLES[o.ri],p=prof(o.ci),best=M.scores[Z.id],nb=nbOf(o.ci),cm=commute(SCHOOLS[M.school].nb,o.ci);
+  let body="";
+  if(Z.mode==="info"){
+    const hist=TORDER.map(t=>({t,who:assign[t][o.id]}));
+    body=`<div class="two"><div><h3>The role</h3><ul>${r[2].map(d=>`<li>${esc(d)}</li>`).join("")}</ul><p class="meta" style="margin:8px 0 0">Never: ${esc(r[3].toLowerCase())}.</p></div><div><h3>The company</h3><p style="margin:0">${esc(p.does)}.</p><p class="meta" style="margin:6px 0 0">Customers: ${esc(p.cust)}</p></div></div>
+    <h3>What it takes to succeed in this job</h3><ul class="succ">${SUCCESS[o.ri].map(d=>`<li>${esc(d)}</li>`).join("")}<li>In every role: show up on time, speak up early, ask questions and own your mistakes.</li></ul>
+    <h3 style="margin-top:16px">Location and getting there</h3>
+    <div class="loc"><div class="map">${pinMap(o.ci)}</div><div><p style="margin:0;font-weight:700">Near ${esc(c[7])}</p><p class="meta" style="margin:2px 0 8px">${esc(c[2])}, ${esc(cityOf(o.ci))}, California · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c[7]+", "+cityOf(o.ci)+", CA")}">Open in Google Maps</a></p>
+    <p style="margin:0 0 6px;font-weight:700" class="${cm>45?"bad":"ok"}">About ${cm} minutes from ${esc(SCHOOLS[M.school].name)}${cm>45?" · long commute":""}</p>
+    <ul class="tr">${nb.t.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><p style="margin:8px 0 0;font-size:15px"><strong>${otherCity(o.ci)}:</strong> ${esc(nb.o)}.</p>
+    <p class="meta" style="margin:8px 0 0">Commute times are estimates. ${cityOf(o.ci)==="Oakland"?"BART is 50% off with a Youth Clipper card, and AC Transit has youth fares too.":"Muni is free for riders 18 and under. BART is 50% off with a Youth Clipper card."} Plan your trip at 511.org.</p></div></div>
+    <h3 style="margin-top:16px">Daily work expectations</h3><dl class="facts"><dt>Schedule</dt><dd>${esc(sched(o))}</dd><dt>Pay</dt><dd>$25 an hour before taxes · ${earn(o)} this term</dd><dt>Dress</dt><dd>${esc(p.dress)}</dd><dt>Tools</dt><dd>${esc(p.tools)}</dd><dt>Arriving</dt><dd>${esc(p.checkin)}</dd><dt>Running late</dt><dd>${esc(p.late)}</dd></dl>
+    <h3 style="margin-top:16px">Role history</h3><ul class="tr">${hist.map(x=>`<li>${TERMS[x.t]}: ${x.who!=null?"Held by a FinStack IQ intern":"Open"}${x.t===S.term?" (this term)":TORDER.indexOf(x.t)>TORDER.indexOf(S.term)?" (planned)":""}</li>`).join("")}</ul><p class="meta" style="margin:4px 0 0">To protect students' privacy, names are shown only to the employer and FinStack IQ staff.</p>
+    <div class="row l" style="margin-top:16px"><button class="btn" data-q="start">${best?"Retake the 10-question quiz":"Take the 10-question quiz"}</button>${best?`<span class="ok">Passed ${best} of 10</span>`:`<span class="meta">You need 10 of 10 to pass.</span>`}</div>`;
+  }else body=quizBody(Z,10,M.picks.includes(Z.id)?`<button class="btn" data-q="close">Back to my choices</button>`:`<button class="btn" data-q="choose" ${M.picks.length>=3?"disabled":""}>Add to my choices</button>`);
+  $("dlg").innerHTML=`<header><div><p class="meta" style="margin:0">${esc(c[0])} · ${esc(c[1])} · ${esc(c[2])}, ${esc(cityOf(o.ci))}</p><h2 id="dTitle">${esc(r[0])}</h2><span class="tag">${termLen()}</span><span class="tag pk">${TERMS[S.term]}</span></div><button class="btn sm ghost" data-q="close" aria-label="Close">Close</button></header>${body}`;
+}
+const closeDlg=()=>{S.quiz=null;renderDlg();render()};
+const openJob=(id,q)=>openD({kind:"job",id,mode:q?"quiz":"info",i:0,score:0,ans:null,qs:q?buildQuiz(byId[id],S.tries[id]=(S.tries[id]||0)+1):null});
+const openPW=q=>openD({kind:"pw",mode:q?"quiz":"info",i:0,score:0,ans:null,qs:q?PWQ.map(x=>mkQ(x[0],x[1],x[2],x[3])):null});
+$("ov").addEventListener("click",e=>{const Z=S.quiz;if(!Z)return;if(e.target.id==="ov"){closeDlg();return}
+  const cp=e.target.closest("[data-copy]");if(cp){const t=$(cp.dataset.copy).textContent,m=$("copyMsg");try{navigator.clipboard.writeText(t).then(()=>{m.textContent="Copied."},()=>{m.textContent="Copy didn't work here. Select the text instead."})}catch(err){m.textContent="Copy didn't work here. Select the text instead."}return}
+  const sa=e.target.closest("[data-sa]");if(sa&&Z.kind==="skill"){Z.ans[Z.i]=+sa.dataset.sa;Z.i++;renderDlg();return}
+  const a=e.target.closest("[data-a]"),b=e.target.closest("[data-q]");
+  if(a&&Z.ans===null){Z.ans=+a.dataset.a;if(Z.qs[Z.i].opts[Z.ans].ok)Z.score++;renderDlg();return}
+  if(!b)return;const k=b.dataset.q;
+  if(k==="close"){closeDlg();return}
+  if(k==="wystd"&&Z.kind==="wy"){openWY("std");return}
+  if(k==="wynext"){const nx=M.picks.find(p=>!wyJobDone(M,p));if(nx)openWY(nx);return}
+  if(k==="wysave"&&Z.kind==="wy"){wySet(Z,{a:Z.a.slice(),sub:false});Z.err="";renderDlg();$("wyMsg").innerHTML='<span class="ok">Draft saved.</span>';render();return}
+  if(k==="wyinv"&&Z.kind==="wyread"){const o=byId[Z.id],key=o.ci+"|"+Z.sid+"|"+Z.id;S.interview[key]=!S.interview[key];if(S.interview[key])log(`${CO[o.ci][0]} invited ${STU[Z.sid].name} to interview after reading their Why You answers`);renderDlg();render();return}
+  if(Z.kind==="skill"){if(k==="sback"){Z.i--;renderDlg()}if(k==="sretake"){Z.i=0;Z.ans=[];renderDlg()}if(k==="sdone"){M.ans=Z.ans.slice();S.topOnly=true;S.role=-1;log("Maya T. finished the skills test: top match "+ROLES[topRoles($s())[0].i][0]);closeDlg()}return}
+  if(k==="start"||k==="retake"){if(Z.kind==="pw")openPW(true);else openJob(Z.id,true);return}
+  if(k==="info"){Z.mode="info";renderDlg();return}
+  if(k==="next"){Z.i++;Z.ans=null;if(Z.i===10){const ok=Z.score>=PASS;
+      if(Z.kind==="pw"){if(ok)M.pw=10;log(`Maya T. ${ok?"passed":"did not pass"} the pre-work paperwork check (${Z.score}/10)`)}
+      else{if(ok)M.scores[Z.id]=10;const o=byId[Z.id];log(`Maya T. ${ok?"passed":"did not pass"} the ${ROLES[o.ri][0]} quiz at ${CO[o.ci][0]} (${Z.score}/10)`)}}
+    renderDlg();render();return}
+  if(k==="choose"){if(M.picks.length<3&&!M.picks.includes(Z.id))M.picks.push(Z.id);closeDlg()}});
+$("ov").addEventListener("submit",e=>{e.preventDefault();const Z=S.quiz;
+  if(e.target.id==="suForm"){const n=$("suName").value.trim(),em=$("suEmail").value.trim().toLowerCase(),dob=$("suDob").value.trim(),code=$("suCode").value.trim().toUpperCase(),m=$("suMsg");
+    if(!n||!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){m.innerHTML='<span class="bad">Enter your name and your school email address.</span>';return}
+    if(PERSONAL.test(em)){m.innerHTML='<span class="bad">Use your school email address, not a personal one.</span>';return}
+    const dm=dob.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(!dm){m.innerHTML='<span class="bad">Enter your date of birth as MM/DD/YYYY.</span>';return}
+    const b=new Date(+dm[3],+dm[1]-1,+dm[2]),ref=new Date(2027,6,1);let age=ref.getFullYear()-b.getFullYear();if(ref<new Date(ref.getFullYear(),b.getMonth(),b.getDate()))age--;
+    if(age<16){m.innerHTML='<span class="bad">You need to be at least 16 to join. You can sign up after your 16th birthday.</span>';return}
+    if(age>19){m.innerHTML='<span class="bad">FinStack IQ internships are for current high school students.</span>';return}
+    if(!$("suOk").checked){m.innerHTML='<span class="bad">Check the box to confirm you\'ll get a parent or guardian to sign.</span>';return}
+    if(code&&code!==REFCODE){m.innerHTML='<span class="bad">That invite code wasn\'t found. Check it, or leave it blank.</span>';return}
+    if(code===REFCODE)FREFS.push({by:0,friend:n,school:+$("suSchool").value,step:0,date:"Today"});
+    log(`${n} signed up with a school email${code?" using Maya T.'s invite code":""} (preview)`);$("dlg").innerHTML=head("Account created (preview)","Welcome to FinStack IQ")+`<p>Next: your school confirms you're enrolled and at least 16, your parent or guardian signs the permission slip, and you start the 6-hour prep course.</p>`;render();return}
+  if(e.target.id==="repForm"){const t=$("repText").value.trim();if(!t){$("repMsg").textContent="Please tell us what happened.";return}S.reports.unshift({who:Z.who||"Maya T.",what:$("repKind").value+": "+t,time:"Today",status:"New"});log(`${Z.who||"Maya T."} reported a problem: ${$("repKind").value}`);$("dlg").innerHTML=head("Sent","Thank you for telling us")+`<p>FinStack IQ staff have your report and will contact you within one school day. If anyone is in danger, call 911.</p>`;return}
+  if(e.target.id==="msgForm"){const t=$("msgText").value.trim();if(!t)return;S.msgs.push({co:Z.co,sid:Z.sid,from:CO[Z.co][0],text:t,time:"Today"});log(`${CO[Z.co][0]} messaged ${sName(Z.sid)} (parent copied)`);renderDlg();return}
+  if(e.target.id==="wyForm"){const off=Z.std?0:4,bad=Z.a.map((t,i)=>{const n=wc(t);return n<WY_MIN?`question ${i+1+off} needs at least ${WY_MIN} words`:n>WY_MAX?`question ${i+1+off} is over ${WY_MAX} words`:""}).filter(Boolean);
+    if(bad.length){Z.err="Almost there: "+bad.join("; ")+".";wySet(Z,{a:Z.a.slice(),sub:false});renderDlg();return}
+    if(!$("wyPledge").checked){Z.err="Check the box to confirm you wrote these yourself, without AI.";renderDlg();return}
+    wySet(Z,{a:Z.a.slice(),sub:true,ai:"In review"});
+    if(Z.std){log("Maya T. submitted her 4 Why You answers about herself");const nx=M.picks.find(p=>!wyJobDone(M,p));
+      $("dlg").innerHTML=head("Saved","Your 4 answers about you are in")+`<p>Thanks, Maya. Every employer you apply to will read these. ${nx?"Next, answer 2 short questions for each job you picked.":"Your job questions are done too."}</p><p class="meta">FinStack IQ checks every answer for AI writing before employers see it. You can still edit your answers until you submit your choices.</p><div class="row l">${nx?`<button class="btn" data-q="wynext">Answer the questions for ${esc(ROLES[byId[nx].ri][0])}</button>`:""}<button class="btn${nx?" ghost":""}" data-q="close">Done</button></div>`;render();return}
+    const o=byId[Z.id];log(`Maya T. submitted Why You answers for the ${ROLES[o.ri][0]} at ${CO[o.ci][0]}`);
+    $("dlg").innerHTML=head("Saved","Your answers are in")+`<p>Thanks, Maya. ${esc(CO[o.ci][0])} will read your answers when it decides who to interview. You can still edit them until you submit your choices.</p><p class="meta">FinStack IQ checks every answer for AI writing before employers see it.</p><div class="row l"><button class="btn" data-q="close">Done</button></div>`;render();return}
+  if(e.target.id==="noteForm"){Z.set($("noteText").value);log("Staff saved a note: "+Z.title);closeDlg()}});
+$("ov").addEventListener("input",e=>{const t=e.target.closest("[data-wyi]");const Z=S.quiz;if(!t||!Z||Z.kind!=="wy")return;const i=+t.dataset.wyi;Z.a[i]=t.value;$("wyc"+i).innerHTML=wyCount(wc(t.value));const was=wyGet(Z);wySet(Z,{a:Z.a.slice(),sub:false});if(was&&was.sub){Z.pledge=false;const pl=$("wyPledge");if(pl)pl.checked=false;$("wyMsg").innerHTML='<span class="bad">You changed an answer. Submit again to send the new version.</span>'}});
+["paste","drop"].forEach(ev=>$("ov").addEventListener(ev,e=>{if(e.target.closest&&e.target.closest("[data-wyi]")){e.preventDefault();const m=$("wyMsg");if(m)m.innerHTML='<span class="bad">Copy and paste is turned off for these answers. Please type them in your own words.</span>'}}));
+$("ov").addEventListener("change",e=>{if(e.target.id==="wyPledge"&&S.quiz)S.quiz.pledge=e.target.checked;if(e.target.id==="slipLang"){S.slip.lang=e.target.value;renderDlg()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&S.quiz)closeDlg()});
+
+/* ================= STUDENT ================= */
+function mayaSteps(){const passed=M.picks.filter(id=>M.scores[id]).length,matched=!!MATCH[0];
+  return[
+   ["Take the skills test",!!M.ans,()=>openD({kind:"skill",i:0,ans:[]})],
+   ["Verify your school, age and graduation date",M.ver,null],
+   ["Get your parent's permission slip signed, with ID",!!S.slip&&!!S.slip.idFile,()=>openD({kind:"slip"})],
+   ["Add your resume and LinkedIn page",!!M.res&&liOk(M.li),()=>{const d=$("stp-res");if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"center"})}}],
+   ["Finish the 6-hour prep course (10 of 10)",M.prep===10,null],
+   ["Pass a 10-question quiz for each job you pick",M.picks.length>0&&passed===M.picks.length,()=>{const id=M.picks.find(p=>!M.scores[p]);if(id)openJob(id,true);else{S.topOnly=true;render()}}],
+   ["Answer the \"Why You\" questions: 4 about you, then 2 for each job",M.picks.length>0&&M.picks.every(id=>wyDone(M,id)),()=>{if(!wyStdDone(M)){openWY("std");return}const id=M.picks.find(p=>!wyJobDone(M,p));if(id)openWY(id);else{S.topOnly=true;render()}}],
+   ["Submit your choices",M.sub,()=>{const d=$("stp-picks");if(d){d.open=true;d.scrollIntoView({behavior:"smooth",block:"center"})}}],
+   ["Get matched and interview",matched,null],
+   ["Pre-work course and work permit",M.pw===10&&M.permit==="Issued",()=>openPW(false)],
+   ["Your first day",false,null]]}
+const liOk=v=>/(^|\/\/|www\.)linkedin\.com\/in\/[A-Za-z0-9\-_%]{3,}\/?$/i.test(String(v).trim());
+function renderStudent(){
+  const steps=mayaSteps(),ni=steps.findIndex(s=>!s[1]),done=steps.filter(s=>s[1]).length,pc=$s(),tops=topRoles(pc),top=tops.map(t=>t.i);
+  const passed=M.picks.filter(id=>M.scores[id]).length,need=M.picks.length-passed,wyJobNeed=M.picks.filter(id=>!wyJobDone(M,id)).length,wyNeed=(wyStdDone(M)?0:1)+wyJobNeed,profOk=!!M.res&&liOk(M.li),sch=SCHOOLS[M.school];
+  $("studentSide").innerHTML=`
+  <div class="panel"><div class="who"><div class="av">MT</div><div><strong>Maya T.</strong><div class="meta">Grade 11 · ${esc(sch.name)} · Oakland, California</div><span class="ok">Verified</span></div></div>
+   <h3 style="margin-top:14px">Your path · ${done} of ${steps.length} done</h3><div class="bar"><i style="width:${pct(done,steps.length)}%"></i></div>
+   <ol class="path">${steps.map((s,i)=>`<li class="${s[1]?"done":i===ni?"now":""}"><span class="dot">${s[1]?"✓":i+1}</span><span>${esc(s[0])}</span><span></span></li>`).join("")}</ol>
+   ${ni>=0&&steps[ni][2]?`<button class="btn wide" id="nextStep">Do this next: ${esc(steps[ni][0].toLowerCase())}</button>`:ni>=0?`<p class="meta" style="margin:0">Next: ${esc(steps[ni][0].toLowerCase())}. FinStack IQ will contact you.</p>`:""}
+   <button class="btn ghost wide" id="repOpen" style="margin-top:8px">Report a problem</button></div>
+  <div class="panel" style="border-color:var(--pki)"><h3>Send one update to everyone</h3>
+   <p class="meta" style="margin:0 0 6px">One message goes to your supervisor, your family, your school and FinStack IQ at the same time. Running late or can't come in? Send it before your shift starts.</p>
+   <form id="updForm" class="form" style="margin:0"><label>What's going on?<select id="updKind">${UPD_KINDS.map(k=>`<option>${esc(k)}</option>`).join("")}</select></label><label>Your message<textarea id="updText" placeholder="Example: My bus is 20 minutes late. I'll be there by 1:20."></textarea></label>
+   <p class="meta" style="margin:0">Goes to: ${esc(updTo(M).join(" · "))}</p><button class="btn" type="submit">Send to everyone</button><p class="meta" id="updMsg" style="margin:0"></p></form>
+   <p class="meta" style="margin:8px 0 0">Feel unsafe, or something's wrong at work? Use Report a problem instead. It goes only to FinStack IQ staff.</p>
+   ${UPDATES.filter(u=>u.sid===0).length?`<h3 style="margin-top:12px">Updates you sent</h3><ul class="alerts">${UPDATES.filter(u=>u.sid===0).map(updLi).join("")}</ul>`:""}</div>
+  ${(()=>{const n=badgeCount(M);return `<div class="panel"><h3>Your badges · ${n} of ${BADGES.length}</h3><div class="bar"><i style="width:${pct(n,BADGES.length)}%"></i></div>
+   <ul class="badges">${BADGES.map(b=>{const on=b[3](M);return `<li class="${on?"on":""}"><span class="bdot">${on?"★":""}</span><span><strong>${esc(b[0])}</strong>${on?' <span class="ok">Earned</span>':""}<br><span class="meta">${esc(on?b[1]:b[2])}</span></span></li>`}).join("")}</ul>
+   <h3 style="margin-top:14px">Perks you unlock</h3>
+   <ul class="badges">${PERKS.map(p=>{const on=n>=p[0];return `<li class="${on?"on":""}"><span class="bdot">${on?"✓":p[0]}</span><span><strong>${esc(p[1])}</strong> ${on?'<span class="ok">Unlocked</span>':`<span class="meta">at ${p[0]} badges · ${p[0]-n} to go</span>`}<br><span class="meta">${esc(p[2])}</span>${on&&p[1]==="Certificate"?'<br><button class="qbtn" id="certOpen">View my certificate</button>':""}</span></li>`}).join("")}</ul></div>`})()}
+  <div class="panel"><h3>Getting to work</h3><p style="margin:0 0 6px;font-size:15px">${SCHOOLS[M.school].city==="Oakland"?"Use a Youth Clipper card for youth discounts on AC Transit and BART.":"Muni is free for you with Free Muni for Youth. Use your Clipper card."}</p><p class="meta" style="margin:0">Coming soon: free ride credits for scheduled workdays when transit takes too long or runs late. FinStack IQ is applying for donated credits from Uber and Lyft community programs. Credits will only work for rides between home and work, and you'll never pay for them.</p></div>
+  <div class="panel" style="border-color:var(--em)"><h3>Invite a friend to the job board</h3>
+   <p style="margin:0 0 8px;font-size:15px">Know someone in high school who's at least 16 and wants a paid internship? Share your invite. When they sign up with their school email, get verified and finish the free 6-hour prep course, they unlock the job board and can apply for jobs too.</p>
+   <p style="margin:0 0 8px">Your invite code: <strong style="font-size:18px;letter-spacing:.04em">${REFCODE}</strong></p>
+   <div class="row l"><button class="btn sm" id="frShare">Copy an invite to send a friend</button><button class="btn sm ghost" id="frPreview">See what your friend sees</button><button class="btn sm ghost" id="frRules">How it works</button></div><p class="meta" id="frShareMsg" style="margin:6px 0 0"></p>
+   <ul class="alerts" style="margin-top:10px">${FREFS.filter(r=>r.by===0).map(r=>`<li class="${r.step===4?"okk":""}"><span><strong>${esc(r.friend)}</strong> · ${esc(SCHOOLS[r.school].name)}<br><span class="${r.step===4?"ok":"meta"}">${r.step===4?"Unlocked the job board on "+esc(r.date):"Next: "+esc(FSTEPS[r.step+1].toLowerCase())+(r.step===2&&r.mod?` (on module ${r.mod} of 6)`:"")}</span></span></li>`).join("")}</ul>
+   <p class="meta" style="margin:8px 0 0">We never email or text your friends for you: you share your own invite.</p></div>
+  <details class="step"><summary>Skills test <span class="ok">Done</span></summary><div><ol class="tr" style="margin:0 0 8px">${tops.map(t=>`<li><strong>${esc(ROLES[t.i][0])}</strong> · ${t.p}% match</li>`).join("")}</ol><div class="row l"><button class="btn sm" id="skTop">Show my top matches</button><button class="btn sm ghost" id="skRe">Retake</button></div></div></details>
+  <details class="step"><summary>Verification and permission <span class="ok">Done</span></summary><div><dl class="facts"><dt>School</dt><dd>${esc(sch.name)}</dd><dt>Grade</dt><dd>11</dd><dt>Age</dt><dd>16 (17 on June 1, 2027)</dd><dt>Graduates</dt><dd>June 2028</dd><dt>Parent permission</dt><dd>Signed by ${esc(S.slip.name)} <button class="qbtn" id="slipOpen">View slip</button></dd><dt>Eligible for</dt><dd>Summer 2027, fall 2027, spring 2028</dd></dl></div></details>
+  <details class="step" id="stp-res" ${!profOk?"open":""}><summary>Resume and LinkedIn ${profOk?'<span class="ok">Done</span>':'<span class="bad">Required</span>'}</summary><div>
+   <label for="resFile" style="font-size:14px;font-weight:600">Resume (PDF or Word)</label><input type="file" id="resFile" accept=".pdf,.doc,.docx" style="display:block;margin:4px 0;font-size:15px;max-width:100%">
+   <p class="meta" style="margin:0 0 6px">${M.res?`<span class="ok">Uploaded:</span> ${esc(M.res)}`:'<span class="bad">No resume uploaded yet</span>'} · <button class="qbtn" id="resTpl">Use the resume template</button></p>
+   <label for="li" style="font-size:14px;font-weight:600">LinkedIn page</label><input type="text" id="li" value="${esc(M.li)}" placeholder="linkedin.com/in/your-name" style="width:100%;margin-top:4px" autocomplete="off">
+   <p class="meta" id="liMsg" style="margin:4px 0 0">${liOk(M.li)?'<span class="ok">Saved</span>':'<span class="bad">Use your profile link, like linkedin.com/in/your-name</span>'} · <button class="qbtn" id="liGuide">How to set up LinkedIn</button></p></div></details>
+  <details class="step"><summary>6-hour prep course <span class="ok">10 of 10</span></summary><div><ul class="mods">${MODS.map((m,i)=>`<li><span>${i+1}. ${esc(m)}</span><span class="ok">1 hr · done</span></li>`).join("")}</ul><p class="meta" style="margin:8px 0 0">Final check: 10 of 10 correct, passed.</p></div></details>
+  <details class="step" id="stp-picks" open><summary>My choices ${M.sub?'<span class="ok">Submitted</span>':`<span class="bad">${need?need+" quiz"+(need>1?"zes":"")+" to pass":wyNeed?"Why You answers needed":"Ready"}</span>`}</summary><div>
+   <p class="meta" style="margin:0">Pick up to 3, in order. Each job needs 10 of 10 on its quiz and your "Why You" answers. Employers read your answers to decide who to interview.</p>
+   <p style="margin:8px 0 0;font-size:15px"><strong>About you</strong> · 4 questions you answer once, for every job: ${wyStdDone(M)?'<button class="qbtn done" data-wy="std">Done</button>':`<button class="qbtn" data-wy="std">${M.wyStd?"Finish":"Answer"} the 4 questions</button>`}</p>
+   <ol class="picks">${M.picks.map((id,k)=>{const o=byId[id];return `<li><span class="n">${k+1}</span><span class="t"><strong>${esc(ROLES[o.ri][0])}</strong><br>${esc(CO[o.ci][0])}<br>${M.scores[id]?`<span class="qbtn done">Quiz passed 10/10</span>`:`<button class="qbtn" data-quiz="${id}">Take the 10-question quiz</button>`}<br>${wyJobDone(M,id)?`<button class="qbtn done" data-wy="${id}">2 job questions done</button>`:`<button class="qbtn" data-wy="${id}">${M.wy[id]?"Finish":"Answer"} the 2 job questions</button>`}</span><span class="mini"><button data-up="${k}" aria-label="Move up">↑</button><button data-rm="${k}" aria-label="Remove">×</button></span></li>`}).join("")}</ol>
+   <button class="btn wide" id="submit" ${!M.picks.length||need||wyNeed||!profOk||M.sub?"disabled":""}>${M.sub?"Choices submitted":"Submit my choices"}</button>
+   <p class="msg">${!M.picks.length?"Choose up to 3 roles from the board.":need?`Pass the quiz for ${need} more job${need>1?"s":""} to submit.`:!wyStdDone(M)?"Answer the 4 Why You questions about you to submit.":wyJobNeed?`Answer the 2 job questions for ${wyJobNeed} more job${wyJobNeed>1?"s":""} to submit.`:!profOk?"Add your resume and LinkedIn page to submit.":esc(S.msg)}</p></div></details>
+  <details class="step"><summary>Paperwork and working papers <span class="bad">After you're matched</span></summary><div>
+   <p class="meta" style="margin:0 0 8px">1-hour pre-work paperwork course (10 of 10 to pass) and your California work permit (form B1-4).</p>
+   <p style="margin:0 0 8px;font-weight:700">Course: ${M.pw?'<span class="ok">Passed 10 of 10</span>':'<span class="bad">Not started</span>'} · Permit: <span class="bad">${esc(M.permit)}</span></p>
+   <div class="row l"><button class="btn sm ghost" id="pwOpen">Open the course</button><button class="btn sm ghost" id="papersOpen">How to get your working papers</button></div></div></details>`;
+  // board
+  const q=$("q").value.trim().toLowerCase(),ind=$("ind").value,city=$("city").value;
+  const base=OPEN.filter(o=>{const c=CO[o.ci];return(!ind||c[1]===ind)&&(!city||c[6]===city)&&(!q||(c[0]+" "+c[2]+" "+c[6]).toLowerCase().includes(q))});
+  const cnt=ROLES.map((_,i)=>base.filter(o=>o.ri===i).length);
+  $("roleChips").innerHTML=`<button class="chip" data-r="top" aria-pressed="${S.topOnly}">My top matches<b>${base.filter(o=>top.includes(o.ri)).length}</b></button><button class="chip" data-r="saved" aria-pressed="${S.savedOnly}">Saved<b>${base.filter(o=>S.saved.has(o.id)).length}</b></button><button class="chip" data-r="-1" aria-pressed="${S.role===-1&&!S.topOnly&&!S.savedOnly}">All roles<b>${base.length}</b></button>`+ROLES.map((r,i)=>`<button class="chip" data-r="${i}" aria-pressed="${S.role===i&&!S.topOnly&&!S.savedOnly}">${esc(r[0])}<b>${cnt[i]}</b></button>`).join("");
+  let list=base.filter(o=>S.savedOnly?S.saved.has(o.id):S.topOnly?top.includes(o.ri):(S.role<0||o.ri===S.role));
+  if(S.nb)list=list.filter(o=>nbKey(o.ci)===S.nb);
+  const cm=o=>commute(sch.nb,o.ci);
+  list.sort(S.sort==="commute"?(a,b)=>cm(a)-cm(b):S.sort==="name"?(a,b)=>CO[a.ci][0].localeCompare(CO[b.ci][0]):(a,b)=>(pc[b.ri]-pc[a.ri])||(cm(a)-cm(b)));
+  $("boardMaps").classList.toggle("hidden",!S.map);$("mapToggle").setAttribute("aria-pressed",S.map);$("mapToggle").textContent=S.map?"Hide map":"Show map";
+  if(S.map)$("boardMaps").innerHTML=overviewMap("San Francisco",list.length||!S.nb?list:base)+overviewMap("Oakland",list.length||!S.nb?list:base);
+  const shown=list.slice(0,24*S.more);
+  $("count").innerHTML=`${list.length} roles at ${new Set(list.map(o=>o.ci)).size} companies · ${TERMS[S.term]}${S.nb?` · ${esc(S.nb.replace("OAK ",""))} only <button class="qbtn" id="clearNb">Show all neighborhoods</button>`:""} · commute times are estimates from ${esc(sch.name)}${hasPerk(M,"Early access")?' · <span class="ok">Early access on: you see new jobs 48 hours early</span>':""}`;
+  $("cards").innerHTML=shown.length?shown.map(o=>{const c=CO[o.ci],r=ROLES[o.ri],k=M.picks.indexOf(o.id),sc=M.scores[o.id],m=cm(o),filled=assign[S.term][o.id]!=null;
+    return `<article class="card${k>=0?" on":""}"><div class="role"><span>${esc(r[0])}</span><button class="star" data-save="${o.id}" aria-pressed="${S.saved.has(o.id)}" aria-label="Save this job">${S.saved.has(o.id)?"★":"☆"}</button></div><div class="co">${esc(c[0])}</div>
+    <div class="meta">${esc(c[1])} · Near ${esc(c[7])}, ${esc(c[2])}, ${esc(c[6])}</div>
+    <div class="meta"><span class="${m>45?"bad":""}">About ${m} min away${m>45?" · long commute":""}</span> · ${esc(nbOf(o.ci).t[0].split(":")[0])}</div>
+    <div><span class="tag">${termLen()}</span>${top.includes(o.ri)?`<span class="tag pk">${pc[o.ri]}% match</span>`:""}${sc?`<span class="tag">Quiz passed 10/10</span>`:""}${wyJobDone(M,o.id)?`<span class="tag">Job questions done</span>`:""}<span class="tag plain">${filled?"Filled this term":"Open now"}</span></div>
+    <div class="meta">${esc(r[2].join(", "))}</div>
+    <div class="pay"><div><strong>${earn(o)}</strong><div class="meta">this term at $25/hr, before taxes</div></div>
+    <div class="row"><button class="btn sm ghost" data-job="${o.id}">Job and quiz</button><button class="btn sm${k>=0?" ghost":""}" data-pick="${o.id}" ${(k<0&&M.picks.length>=3)||M.sub?"disabled":""}>${k>=0?"Choice "+(k+1):"Choose"}</button></div></div></article>`}).join(""):`<p class="meta">No roles match these filters. Try another city or industry, or clear the search.</p>`;
+  $("more").classList.toggle("hidden",shown.length>=list.length);$("more").textContent=`Show more roles (${list.length-shown.length} more)`;
+  $("boardTop").innerHTML="";
+}
+$("studentSide").addEventListener("click",e=>{const t=e.target,id=t.id;
+  if(id==="nextStep"){const st=mayaSteps(),ni=st.findIndex(s=>!s[1]);if(ni>=0&&st[ni][2])st[ni][2]();return}
+  if(id==="repOpen"){openD({kind:"report",who:"Maya T."});return}
+  if(id==="frRules"){openD({kind:"frrules"});return}
+  if(id==="frPreview"){openD({kind:"signup"});return}
+  if(id==="frShare"){const t=`Want a paid internship? Take FinStack IQ's free 6-hour internship prep course. Sign up at finstackiq.com with your school email and my code ${REFCODE}. You need to be in high school and at least 16, and a parent has to sign a permission slip. Then you can apply for paid internships on the job board.`;const m=$("frShareMsg");try{navigator.clipboard.writeText(t).then(()=>{m.textContent="Copied. Send it to your friend yourself."},()=>{m.textContent=t})}catch(err){m.textContent=t}return}
+  if(id==="skRe"){openD({kind:"skill",i:0,ans:[]});return}
+  if(id==="skTop"){S.topOnly=true;S.savedOnly=false;S.role=-1;render();return}
+  if(id==="slipOpen"){openD({kind:"slip"});return}
+  if(id==="certOpen"){openD({kind:"cert"});return}
+  if(id==="resTpl"){openD({kind:"resume"});return}
+  if(id==="liGuide"){openD({kind:"linkedin"});return}
+  if(id==="pwOpen"){openPW(false);return}
+  if(id==="papersOpen"){openD({kind:"papers"});return}
+  if(id==="submit"){if(M.picks.some(p=>!M.scores[p]||!wyDone(M,p)))return;M.sub=true;S.msg=`Submitted ${M.picks.length} choices. FinStack IQ will confirm your match.`;log(`Maya T. submitted ${M.picks.length} role choices`);render();return}
+  const qz=t.closest("[data-quiz]");if(qz){openJob(qz.dataset.quiz,true);return}
+  const wq=t.closest("[data-wy]");if(wq){openWY(wq.dataset.wy);return}
+  const u=t.closest("[data-up]"),r=t.closest("[data-rm]");if(M.sub&&(u||r))return;
+  if(u){const k=+u.dataset.up;if(k>0)[M.picks[k-1],M.picks[k]]=[M.picks[k],M.picks[k-1]];render()}
+  if(r){M.picks.splice(+r.dataset.rm,1);render()}});
+$("studentSide").addEventListener("submit",e=>{if(e.target.id!=="updForm")return;e.preventDefault();const t=$("updText").value.trim(),k=$("updKind").value;
+  if(!t){$("updMsg").innerHTML='<span class="bad">Write a short message so everyone knows what\'s going on.</span>';return}
+  UPDATES.unshift({sid:0,kind:k,text:t,time:"Today"});log(`Maya T. sent one update to her family, school, supervisor and FinStack IQ: ${k}`);render()});
+$("studentSide").addEventListener("change",e=>{if(e.target.id==="resFile"){const f=e.target.files&&e.target.files[0];if(f){M.res=f.name;log("Maya T. uploaded a resume");render()}}if(e.target.id==="li"){M.li=e.target.value;if(liOk(M.li))log("Maya T. added a LinkedIn page");render()}});
+$("studentSide").addEventListener("input",e=>{if(e.target.id==="li"){M.li=e.target.value;$("liMsg").firstChild&&($("liMsg").innerHTML=(liOk(M.li)?'<span class="ok">Looks right; press Tab to save</span>':'<span class="bad">Use your profile link, like linkedin.com/in/your-name</span>')+' · <button class="qbtn" id="liGuide">How to set up LinkedIn</button>')}});
+$("roleChips").onclick=e=>{const b=e.target.closest("[data-r]");if(!b)return;const r=b.dataset.r;S.topOnly=r==="top";S.savedOnly=r==="saved";S.role=r==="top"||r==="saved"?-1:+r;S.more=1;render()};
+$("cards").onclick=e=>{const sv=e.target.closest("[data-save]");if(sv){const id=sv.dataset.save;S.saved.has(id)?S.saved.delete(id):S.saved.add(id);render();return}
+  const j=e.target.closest("[data-job]");if(j){openJob(j.dataset.job,false);return}
+  const b=e.target.closest("[data-pick]");if(!b||M.sub)return;const id=b.dataset.pick,k=M.picks.indexOf(id);if(k>=0)M.picks.splice(k,1);else if(M.picks.length<3)M.picks.push(id);render()};
+$("boardMaps").addEventListener("click",e=>{const g=e.target.closest("[data-nb]");if(g){S.nb=S.nb===g.dataset.nb?null:g.dataset.nb;S.more=1;render()}});
+$("boardMaps").addEventListener("keydown",e=>{const g=e.target.closest("[data-nb]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();S.nb=S.nb===g.dataset.nb?null:g.dataset.nb;render()}});
+$("count").addEventListener("click",e=>{if(e.target.id==="clearNb"){S.nb=null;render()}});
+$("mapToggle").onclick=()=>{S.map=!S.map;render()};
+$("more").onclick=()=>{S.more++;render()};
+["q","ind","city"].forEach(id=>$(id).addEventListener("input",()=>{S.more=1;render()}));
+$("sort").addEventListener("input",e=>{S.sort=e.target.value;render()});
+
+/* ================= PARENT ================= */
+function renderParent(){const sl=S.slip,st=mayaSteps(),ni=st.findIndex(s=>!s[1]);
+  $("v-parent").innerHTML=`<div class="cohead"><div><h2>Denise T. · parent of Maya T.</h2><p class="meta" style="margin:0">Harbor View High School · grade 11 · Oakland, California</p></div><button class="btn ghost" id="pRep">Report a problem</button></div>
+  <div class="kpis"><div class="kpi big"><span>Maya's progress</span><strong>${st.filter(s=>s[1]).length} of ${st.length} steps</strong><small>Next: ${ni>=0?esc(st[ni][0].toLowerCase()):"all done"}</small></div><div class="kpi ${sl&&sl.idFile?"":"al"}"><span>Permission slip</span><strong>${sl?"Signed":"Not signed"}</strong><small>${sl?esc(sl.date)+(sl.idFile?" · ID on file":" · ID copy missing"):"Sign below"}</small></div><div class="kpi"><span>Work permit (B1-4)</span><strong>${esc(M.permit)}</strong><small>Comes after Maya is matched</small></div><div class="kpi"><span>Schedule</span><strong>${M.sub?"Waiting":"Not yet"}</strong><small>${M.sub?"Choices submitted; FinStack IQ will confirm a match":"Maya is still choosing roles"}</small></div></div>
+  <div class="two2"><div class="panel"><h3>Sign the permission slip</h3><p class="meta" style="margin:0">${sl?`Signed by ${esc(sl.name)} (${esc(sl.rel)}) on ${esc(sl.date)}. You can review it or sign again to update your details.`:"Read the slip, then sign below."}</p>
+   <div class="row l" style="margin:10px 0"><button class="btn ghost sm" id="pSlip">Read the slip (English, Español, 中文, Tiếng Việt)</button></div>
+   <form class="form" id="signForm"><label>Your full name<input type="text" id="sgName" value="${esc(sl?sl.name:"")}" required></label><label>Relationship to the student<input type="text" id="sgRel" value="${esc(sl?sl.rel:"")}" required></label><label>Phone<input type="text" id="sgPhone" value="${esc(sl?sl.phone:"")}"></label><label>Email<input type="text" id="sgEmail" value="${esc(sl?sl.email:"")}"></label>
+   <label>Copy of your driver's license or other government photo ID<input type="file" id="sgId" accept="image/*,.pdf" style="min-height:auto;padding:8px 0;border:0;background:none"></label><p class="meta" id="sgIdMsg" style="margin:-4px 0 0">${sl&&sl.idFile?`<span class="ok">On file:</span> ${esc(sl.idFile)}${sl.idOk?" · checked by FinStack IQ":" · waiting for FinStack IQ to check"}. Upload a new one only if it has changed.`:'<span class="bad">Required.</span>'} A driver's license, state ID, passport or consular ID all work. You may cover the ID number. Only FinStack IQ staff can see it; it's used only to confirm who signed.</p>
+   <label class="chk"><input type="checkbox" id="sgOk" required> I have read the permission slip and agree to it.</label><label>Type your name to sign<input type="text" id="sgSig" required></label><button class="btn" type="submit">Sign the slip</button><p class="meta" id="sgMsg" style="margin:0"></p></form></div>
+  <div class="side"><div class="panel"><h3>Emergency contact</h3><form class="form" id="ecForm"><label>Name<input type="text" id="ecName" value="${esc(sl?sl.ec:"")}"></label><label>Phone<input type="text" id="ecPhone" value="${esc(sl?sl.ecPhone:"")}"></label><button class="btn ghost" type="submit">Save</button><p class="meta" id="ecMsg" style="margin:0"></p></form></div>
+   ${(()=>{const n=badgeCount(M),earned=BADGES.filter(b=>b[3](M)),perks=PERKS.filter(p=>n>=p[0]),next=PERKS.find(p=>n<p[0]);return `<div class="panel"><h3>Maya's badges: ${n} of ${BADGES.length}</h3><p style="margin:0 0 6px">${earned.length?esc(earned.map(b=>b[0]).join(" · ")):"No badges yet"}</p><p class="meta" style="margin:0">Perks unlocked: ${perks.length?esc(perks.map(p=>p[1].toLowerCase()).join(", ")):"none yet"}.${next?` Next perk, ${esc(next[1].toLowerCase())}, at ${next[0]} badges.`:""} Badges come from steps Maya takes in the program. There are no cash prizes or gift cards.</p></div>`})()}
+   <div class="panel"><h3>Updates from Maya</h3>${UPDATES.filter(u=>u.sid===0).length?`<ul class="alerts">${UPDATES.filter(u=>u.sid===0).map(updLi).join("")}</ul>`:'<p class="meta" style="margin:0">No updates yet. When Maya sends one, like running late or sick, you get the same message as her supervisor, her school and FinStack IQ.</p>'}</div>
+   <div class="panel"><h3>Updates about Maya</h3><ul class="alerts"><li class="okk">Maya passed the AI Operations Assistant quiz at Fogline Software with 10 of 10.</li>${M.picks.filter(id=>!M.scores[id]).map(id=>`<li>Maya still needs to pass the ${esc(ROLES[byId[id].ri][0])} quiz before submitting.</li>`).join("")}${!wyStdDone(M)?'<li>Maya still needs to answer the 4 "Why You" questions about herself. You can read them with her and give feedback, but the words must be hers, with no AI.</li>':""}${M.picks.filter(id=>!wyJobDone(M,id)).map(id=>`<li>Maya still needs to answer the 2 job questions for the ${esc(ROLES[byId[id].ri][0])} at ${esc(CO[byId[id].ci][0])}.</li>`).join("")}<li class="okk">Fogline Software sent Maya a message about fall interviews (you were copied).</li></ul></div>
+   <div class="panel"><h3>Working papers</h3><p class="meta" style="margin:0 0 8px">Once Maya is matched, you'll sign her work permit application (form B1-1) with her employer.</p><button class="btn ghost wide" id="pPapers">How working papers work</button></div></div></div>`;
+}
+$("v-parent").addEventListener("click",e=>{const id=e.target.id;if(id==="pRep")openD({kind:"report",who:"Denise T. (parent)"});if(id==="pSlip")openD({kind:"slip"});if(id==="pPapers")openD({kind:"papers"})});
+$("v-parent").addEventListener("submit",e=>{e.preventDefault();
+  if(e.target.id==="signForm"){const n=$("sgName").value.trim(),sig=$("sgSig").value.trim();if(!n||!sig||!$("sgOk").checked){$("sgMsg").textContent="Fill in your name, check the box and type your name to sign.";return}if(sig.toLowerCase()!==n.toLowerCase()){$("sgMsg").textContent="Your signature should match your full name.";return}
+    const f=$("sgId").files&&$("sgId").files[0];if(!f&&!(S.slip&&S.slip.idFile)){$("sgMsg").textContent="Please attach a copy of your driver's license or other government photo ID.";return}
+    S.slip=Object.assign({},S.slip,{name:n,rel:$("sgRel").value.trim(),phone:$("sgPhone").value.trim(),email:$("sgEmail").value.trim(),date:"Today"},f?{idFile:f.name,idOk:false}:{});log(`${n} e-signed Maya T.'s permission slip${f?" and uploaded a photo ID":""}`);render()}
+  if(e.target.id==="ecForm"){S.slip.ec=$("ecName").value.trim();S.slip.ecPhone=$("ecPhone").value.trim();log("Maya T.'s emergency contact was updated");$("ecMsg").textContent="Saved."}});
+
+/* ================= EMPLOYER ================= */
+function fit(s,o,k){const sp=skillScores(s.ans)[o.ri]/100,cmv=Math.max(0,Math.min(1,1-(commute(SCHOOLS[s.school].nb,o.ci)-15)/60));return Math.round((sp*.4+.3+cmv*.2+(3-k)/3*.1)*100)}
+function renderEmployer(){
+  const ci=S.co,c=CO[ci],mine=OPEN.filter(o=>o.ci===ci),A=assign[S.term],p=prof(ci),cs=CO_ST[ci];
+  $("co").value=ci;$("coName").textContent=c[0];$("coMeta").textContent=`${c[1]} · ${c[2]}, ${c[6]}, California · ${mine.length} of 10 roles · ${signed(ci)?"Signed":"In talks"}`;
+  $("prof").innerHTML=[["What we do",p.does],["Customers",p.cust],["Dress code",p.dress],["Tools",p.tools],["Arriving",p.checkin],["Running late",p.late],["Location","Near "+c[7]+", "+c[2]+", "+c[6]],["Public transit",nbOf(ci).t.join("; ")]].map(x=>`<div><span>${x[0]}</span>${esc(x[1])}</div>`).join("");
+  $("profApprove").innerHTML=cs.approved?`<span class="ok">Profile approved by ${esc(c[0])}</span><button class="btn sm ghost" data-unapprove="1">Request changes</button>`:`<span class="bad">Needs your approval: role quizzes and "Why You" questions are built from this profile</span><button class="btn sm" data-approve="1">Approve profile</button>`;
+  const OB=["Read the working-with-teens guide","Supervisor screening complete","Emergency plan and contacts reviewed","California hours rules for ages 16 and 17 reviewed"];
+  $("onboard").innerHTML=OB.map((t,i)=>`<label class="chk"><input type="checkbox" data-ob="${i}" ${cs.onboard[i]?"checked":""}> ${t}</label>`).join("")+`<p class="meta" style="margin:0">${cs.onboard.every(Boolean)?'<span class="ok">Onboarding complete</span>':`<span class="bad">${cs.onboard.filter(x=>!x).length} step(s) left before students start</span>`}</p>`;
+  const inv=INVOICES[ci];
+  const pilot=mine.length*FEE.summer,yearly=mine.length*FEE.schoolYear,filled=mine.filter(o=>A[o.id]!=null);
+  const wages=S.term==="su"?mine.reduce((s,o)=>s+(HOURS[o.id]?HOURS[o.id].flat().reduce((a,b)=>a+b,0)*25:0),0):filled.length*3200;
+  const used=mine.reduce((s,o)=>s+(S.refills[o.id]||0),0);
+  $("kpis").innerHTML=[["","Roles filled this term",filled.length+" of "+mine.length,used?used+" refill"+(used>1?"s":"")+" used":"Refills included, up to 2 per role a year"],["","Rides for your interns","$0","Free for students through donated ride credits (applying now)"],["",S.term==="su"?"Wages paid so far":"Student wages this term",money(wages),S.term==="su"?"4 of 8 weeks, at $25 an hour":"At least 128 hours per student at $25 an hour, paid by you"]].map(k=>`<div class="kpi ${k[0]}"><span>${k[1]}</span><strong>${k[2]}</strong><small>${k[3]}</small></div>`).join("");
+  $("rosterHead").textContent=`Your roles · ${TERMS[S.term]}`;
+  $("refillNote").textContent="Each role includes up to 2 refills a year at no extra fee. A student's start date is blocked until FinStack IQ has their work permit.";
+  $("roster").innerHTML=`<thead><tr><th>Role</th><th>Length</th><th>Student this term</th><th>Ready to start</th><th class="num">Mid review</th><th>Next rotation</th><th></th></tr></thead><tbody>`+mine.map(o=>{
+    const sid=A[o.id],s=sid!=null?STU[sid]:null,b=S.back[S.term+o.id],ref=S.refills[o.id]||0,ready=s&&s.permit==="Issued"&&s.i9&&s.pw;
+    const act=s?(b?`<span class="st">Invited back</span> <button class="btn sm ghost" data-undo="${o.id}">Undo</button>`:`<span class="acts"><button class="btn sm" data-back="${o.id}">Invite back</button><button class="btn sm ghost" data-not="${o.id}" ${ref>=2?"disabled":""}>Not invited back</button>${ref>=2?'<span class="meta">Refill limit reached</span>':""}</span>`):`<span class="acts"><span class="st open">FinStack IQ is refilling</span><button class="btn sm ghost" data-fill="${o.id}">Fill now</button></span>`;
+    return `<tr><td data-l="Role"><strong>${esc(ROLES[o.ri][0])}</strong></td><td data-l="Length">${S.term==="su"?"8 weeks":"16 weeks"}</td><td data-l="Student">${s?esc(s.name):'<span class="st open">Open</span>'}</td><td data-l="Ready to start">${!s?"":ready?'<span class="ok">Yes</span>':`<span class="bad">Start blocked: ${s.permit!=="Issued"?"no work permit":!s.i9?"I-9 missing":"paperwork course"}</span>`}</td><td data-l="Mid review" class="num">${s&&s.mid&&S.term==="su"?s.mid+" of 5":""}</td><td data-l="Next rotation">${act}</td><td>${s?`<button class="btn sm ghost" data-msg="${sid}">Message</button>`:""}</td></tr>`}).join("")+"</tbody>";
+  $("addBtn").disabled=mine.length>=10;$("addMsg").textContent=mine.length>=10?"10-role maximum reached":"";
+  {const ids=new Set(mine.map(o=>assign.su[o.id]).filter(x=>x!=null));const us=UPDATES.filter(u=>ids.has(u.sid));$("empUpd").innerHTML=us.length?us.map(updLi).join(""):'<li><span class="meta">No updates from your interns yet.</span></li>'}
+  // timesheets
+  const tsRows=mine.filter(o=>assign.su[o.id]!=null&&HOURS[o.id]);
+  $("ts").innerHTML=tsRows.length?`<thead><tr><th>Student</th><th>Role</th><th class="num">Week 1</th><th class="num">Week 2</th><th class="num">Week 3</th><th class="num">Week 4</th><th>Check</th><th>Week 4</th></tr></thead><tbody>`+tsRows.map(o=>{const h=HOURS[o.id],tot=h.map(w=>w.reduce((a,b)=>a+b,0)),over=h.some(w=>w.some(d=>d>8))||tot.some(t=>t>48),ap=S.ts[o.id];
+    return `<tr><td data-l="Student"><strong>${esc(sName(assign.su[o.id]))}</strong></td><td data-l="Role">${esc(ROLES[o.ri][0])}</td>${tot.map((t,i)=>`<td data-l="Week ${i+1}" class="num">${t} hrs</td>`).join("")}<td data-l="Check" class="${over?"bad":"ok"}">${over?"Over 8 hours on a day":"Within limits"}</td><td data-l="Week 4">${ap?'<span class="ok">Approved</span>':`<button class="btn sm" data-ts="${o.id}" ${over?"disabled":""}>Approve</button>${over?' <span class="meta">Fix hours first</span>':""}`}</td></tr>`}).join("")+"</tbody>":`<tbody><tr><td>No timesheets: no students are working in your roles yet.</td></tr></tbody>`;
+  // shortlist
+  const roles=[...new Set(mine.map(o=>o.id))];if(!roles.includes(S.slRole))S.slRole=roles[0]||"";
+  $("slRole").innerHTML=mine.map(o=>`<option value="${o.id}" ${o.id===S.slRole?"selected":""}>${esc(ROLES[o.ri][0])}</option>`).join("");
+  const o=byId[S.slRole];const cands=o?STU.filter(s=>s.picks.includes(o.id)&&s.scores[o.id]&&wyDone(s,o.id)).map(s=>({s,k:s.picks.indexOf(o.id),f:fit(s,o,s.picks.indexOf(o.id))})).sort((a,b)=>b.f-a.f):[];
+  $("interest").innerHTML=cands.length?`<thead><tr><th class="num">Fit</th><th>Student</th><th>School</th><th class="num">Grade</th><th class="num">Commute</th><th class="num">Their rank</th><th>Why You</th><th>Resume</th><th>LinkedIn</th><th>Interview</th><th></th></tr></thead><tbody>`+cands.map(r=>{const key=ci+"|"+r.s.id+"|"+o.id,on=S.interview[key];
+    return `<tr><td data-l="Fit" class="num"><strong>${r.f}</strong></td><td data-l="Student"><strong>${esc(r.s.name)}</strong> <span class="ok" style="font-size:13px">Verified</span></td><td data-l="School">${esc(SCHOOLS[r.s.school].name)}</td><td data-l="Grade" class="num">${r.s.grade}</td><td data-l="Commute" class="num">${commute(SCHOOLS[r.s.school].nb,o.ci)} min</td><td data-l="Their rank" class="num">#${r.k+1}</td><td data-l="Why You"><button class="btn sm ghost" data-wyread="${r.s.id}">Read answers</button></td><td data-l="Resume">${r.s.res?"On file":'<span class="bad">Missing</span>'}</td><td data-l="LinkedIn">${liOk(r.s.li)||r.s.li?"On file":'<span class="bad">Missing</span>'}</td><td data-l="Interview"><button class="btn sm${on?" ghost":""}" data-iv="${esc(key)}">${on?"Invited":"Invite to interview"}</button></td><td><button class="btn sm ghost" data-msg="${r.s.id}">Message</button></td></tr>`}).join("")+"</tbody>":`<tbody><tr><td>No candidates for this role yet.</td></tr></tbody>`;
+}
+$("v-employer").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,A=assign[S.term],ci=S.co,cn=CO[ci][0],rn=id=>ROLES[byId[id].ri][0];
+  if(d.approve){CO_ST[ci].approved=true;log(`${cn} approved its company profile`)}
+  if(d.unapprove){CO_ST[ci].approved=false;log(`${cn} asked for profile changes`)}
+  if(d.back){S.back[S.term+d.back]=1;log(`${cn} invited back ${sName(A[d.back])} (${rn(d.back)})`)}
+  if(d.undo)delete S.back[S.term+d.undo];
+  if(d.not){if((S.refills[d.not]||0)>=2)return;log(`${cn} did not invite back ${sName(A[d.not])} (${rn(d.not)}); role is refilling`);A[d.not]=null;S.refills[d.not]=(S.refills[d.not]||0)+1}
+  if(d.fill){const used=new Set(Object.values(A));const cand=STU.find(s=>s.sub&&s.picks.includes(d.fill)&&!used.has(s.id))||STU.find(s=>s.sub&&!used.has(s.id)&&s.id!==0);if(cand){A[d.fill]=cand.id;log(`FinStack IQ placed ${cand.name} in the ${rn(d.fill)} at ${cn}`)}}
+  if(d.ts){S.ts[d.ts]=1;log(`${cn} approved week 4 hours for ${sName(assign.su[d.ts])}`)}
+  if(d.iv){S.interview[d.iv]=!S.interview[d.iv];if(S.interview[d.iv]){const p=d.iv.split("|");log(`${cn} invited ${STU[+p[1]].name} to interview`)}}
+  if(d.msg){openD({kind:"msg",co:ci,sid:+d.msg});return}
+  if(d.wyread){openD({kind:"wyread",sid:+d.wyread,id:S.slRole});return}
+  if(b.id==="addBtn"){const ri=+$("addRole").value,type=$("addType").value;let id=ci+"-"+ri,n=2;while(byId[id])id=ci+"-"+ri+"-"+n++;const o={id,ci,ri,type};OPEN.push(o);byId[id]=o;for(const t in assign)assign[t][id]=null;log(`${cn} added a ${type==="su"?"summer":"school-year"} ${ROLES[ri][0]} role`)}
+  render()});
+$("v-employer").addEventListener("change",e=>{const ob=e.target.closest("[data-ob]");if(ob){CO_ST[S.co].onboard[+ob.dataset.ob]=ob.checked;render()}if(e.target.id==="co"){S.co=+e.target.value;render()}if(e.target.id==="slRole"){S.slRole=e.target.value;render()}});
+
+/* ================= SCHOOL ================= */
+function appStatus(s,id){const m=MATCH[s.id],o=byId[id];
+  if(m&&m.role===id)return["Hired","ok"];
+  if(m)return["Not selected: hired for another job","meta"];
+  if(S.interview[o.ci+"|"+s.id+"|"+id])return["Invited to interview","ok"];
+  if(s.sub)return["Applied · waiting for the employer","meta"];
+  if(s.scores[id]&&!wyDone(s,id))return["Quiz passed · Why You answers needed","bad"];
+  if(s.scores[id])return["Quiz passed · not submitted yet","meta"];
+  return["Role quiz still needed","bad"]}
+function renderSchool(){const si=S.sc,sc=SCHOOLS[si],list=STU.filter(s=>s.school===si),q=$("scQ").value.trim().toLowerCase();
+  $("sc").value=si;$("scName").textContent=sc.name;$("scMeta").textContent=`${sc.city}, California${sc.t1?" · Title I school":""} · sample school`;
+  const placed=list.filter(s=>MATCH[s.id]);
+  {const us=UPDATES.filter(u=>STU[u.sid].school===si);$("scUpd").innerHTML=us.length?us.map(updLi).join(""):'<li><span class="meta">No updates from your students yet.</span></li>'}
+  const apps=list.reduce((a,s)=>a+s.picks.length,0);
+  $("scKpis").innerHTML=[["big","Students applied",list.length,`${list.filter(s=>s.grade===11).length} juniors, ${list.filter(s=>s.grade===12).length} seniors`],["","Verified by school",list.filter(s=>s.ver).length,`${list.filter(s=>!s.ver).length} waiting for you`],["","Job applications",apps,`${list.filter(s=>s.picks.length).length} students applied to jobs`],["","Hired this summer",placed.length,"Hired by the employer"],["","Work permits issued",placed.filter(s=>s.permit==="Issued").length+" of "+placed.length,"Form B1-4"]].map(k=>`<div class="kpi ${k[0]}"><span>${k[1]}</span><strong>${k[2]}</strong><small>${k[3]}</small></div>`).join("");
+  const rows=list.filter(s=>!q||s.name.toLowerCase().includes(q));
+  $("scTable").innerHTML=`<thead><tr><th>Student</th><th class="num">Grade</th><th>Graduates</th><th>Enrollment</th><th>B1-1 application</th><th>B1-4 permit</th><th>Job applications</th><th>Hired</th><th>Work-experience credit</th></tr></thead><tbody>`+rows.map(s=>{const m=MATCH[s.id];
+    return `<tr><td data-l="Student"><strong>${esc(s.name)}</strong></td><td data-l="Grade" class="num">${s.grade}</td><td data-l="Graduates">${esc(s.grad)}</td><td data-l="Enrollment">${s.ver?'<span class="ok">Confirmed</span>':`<button class="btn sm" data-ver="${s.id}">Confirm</button>`}</td><td data-l="B1-1 application">${m?`<select data-b11="${s.id}" aria-label="B1-1 status for ${esc(s.name)}">${["Not started","Given to student","Returned to school"].map(x=>`<option ${x===s.b11?"selected":""}>${x}</option>`).join("")}</select>`:'<span class="meta">After match</span>'}</td><td data-l="B1-4 permit">${!m?"":s.permit==="Issued"?'<span class="ok">Issued</span>':s.b11==="Returned to school"?`<button class="btn sm" data-permit="${s.id}">Issue permit</button>`:'<span class="meta">Waiting for B1-1</span>'}</td><td data-l="Job applications">${s.picks.length?`<ol style="margin:0;padding-left:18px;font-size:14px;display:grid;gap:4px">${s.picks.map(id=>{const o=byId[id],st=appStatus(s,id);return `<li>${esc(ROLES[o.ri][0])}, ${esc(CO[o.ci][0])}<br><span class="${st[1]}">${st[0]}</span></li>`}).join("")}</ol>`:'<span class="meta">No applications yet</span>'}</td><td data-l="Hired">${m?`<span class="ok">Hired</span><br>${esc(ROLES[byId[m.role].ri][0]+", "+CO[byId[m.role].ci][0])}`:'<span class="meta">Not hired yet</span>'}</td><td data-l="Work-experience credit">${m?`<label class="chk"><input type="checkbox" data-credit="${s.id}" ${s.credit?"checked":""}> Credit</label>`:""}</td></tr>`}).join("")+"</tbody>";
+}
+$("v-school").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.ver){const s=STU[+b.dataset.ver];s.ver=true;log(`${SCHOOLS[s.school].name} confirmed ${s.name}'s enrollment`);render()}if(b.dataset.permit){const s=STU[+b.dataset.permit];s.permit="Issued";log(`${SCHOOLS[s.school].name} issued a work permit to ${s.name}`);render()}});
+$("v-school").addEventListener("change",e=>{const t=e.target;if(t.id==="sc"){S.sc=+t.value;render()}if(t.dataset.b11){const s=STU[+t.dataset.b11];s.b11=t.value;log(`${s.name}'s B1-1 is now: ${t.value}`);render()}if(t.dataset.credit){STU[+t.dataset.credit].credit=t.checked;render()}});
+$("scQ").addEventListener("input",render);
+
+/* ================= ADMIN ================= */
+function stage(s){if(MATCH[s.id])return HOURS[MATCH[s.id].role]&&assign.su[MATCH[s.id].role]===s.id?"Working":"Matched";if(s.sub)return"Submitted";const qp=s.picks.length&&s.picks.every(p=>s.scores[p]);if(qp)return"Quizzes passed";if(s.prep===10)return"Prep course done";if(s.ver)return"Verified";return"Applied"}
+const STAGES=["Applied","Verified","Prep course done","Quizzes passed","Submitted","Matched","Working"];
+function adminData(fCity,fSchool){
+  const st=STU.filter(s=>(!fCity||SCHOOLS[s.school].city===fCity)&&(fSchool===""||s.school===+fSchool));
+  const reached=STAGES.map((_,i)=>st.filter(s=>STAGES.indexOf(stage(s))>=i).length);
+  return{st,reached}}
+function renderAdmin(){
+  $("lockBox").classList.toggle("hidden",S.unlocked);$("adminBox").classList.toggle("hidden",!S.unlocked);if(!S.unlocked)return;
+  const signedIdx=CO.map((_,i)=>i).filter(signed),sRoles=OPEN.filter(o=>signed(o.ci)),A=assign[S.term];
+  const booked=signedIdx.length*FEE.setup+sRoles.length*FEE.summer,collected=INVOICES.flat().filter(x=>x.paid).reduce((a,x)=>a+x.amt,0),unpaid=INVOICES.flat().filter(x=>!x.paid);
+  const matched=Object.keys(MATCH).length,working=STU.filter(s=>stage(s)==="Working").length;
+  const hrs=Object.values(HOURS).flat(2).reduce((a,b)=>a+b,0),wages=hrs*25;
+  const mStu=Object.keys(MATCH).map(id=>STU[id]);
+  const ready=mStu.filter(s=>s.permit==="Issued"&&s.slip&&s.i9).length;
+  const overs=Object.entries(HOURS).filter(([id,h])=>assign.su[id]!=null&&h.some(w=>w.some(d=>d>8))&&!S.ts[id]);
+  const backRate=pct(mStu.filter(s=>s.back).length,mStu.filter(s=>s.back!==undefined).length);
+  const midAvg=(mStu.filter(s=>s.mid).reduce((a,s)=>a+s.mid,0)/Math.max(1,mStu.filter(s=>s.mid).length)).toFixed(1);
+  const refills=Object.values(S.refills).reduce((a,b)=>a+b,0)+OPEN.filter(o=>assign.su[o.id]!=null&&assign.fa[o.id]!=null&&assign.fa[o.id]!==assign.su[o.id]).length;
+  const withPost=STU.filter(s=>s.post!=null),pre=withPost.reduce((a,s)=>a+s.pre,0)/Math.max(1,withPost.length),post=withPost.reduce((a,s)=>a+s.post,0)/Math.max(1,withPost.length);
+  const t1App=pct(STU.filter(s=>SCHOOLS[s.school].t1).length,STU.length),t1Pl=pct(mStu.filter(s=>SCHOOLS[s.school].t1).length,mStu.length),fgPl=pct(mStu.filter(s=>s.fg).length,mStu.length);
+  const cost=matched*S.costPer,margin=booked-cost;
+  const fall=OPEN.filter(o=>assign.fa[o.id]!=null),fallFees=[...new Set(fall.map(o=>o.ci))].reduce((a,ci)=>a+OPEN.filter(o=>o.ci===ci).length*FEE.schoolYear,0);
+  const {reached}=adminData(S.fCity||"",S.fSchool??"");
+  const aging=[[0,30],[31,60],[61,90],[91,999]].map(([a,b])=>unpaid.filter(x=>x.days>=a&&x.days<=b).reduce((s,x)=>s+x.amt,0));
+  const alerts=[
+   ["permit",mStu.filter(s=>s.permit!=="Issued").length,`${mStu.filter(s=>s.permit!=="Issued").length} matched students can't start: no work permit`,"Remind schools"],
+   ["hours",overs.length,`${overs.length} timesheets show a day over 8 hours`,"Contact employers"],
+   ["ver",STU.filter(s=>!s.ver).length,`${STU.filter(s=>!s.ver).length} applicants waiting on school verification`,"Remind schools"],
+   ["slip",STU.filter(s=>!s.slip).length,`${STU.filter(s=>!s.slip).length} students without a signed permission slip`,"Remind parents"],
+   ["slipid",STU.filter(s=>s.slip&&!s.slipId).length,`${STU.filter(s=>s.slip&&!s.slipId).length} signed slips are missing a parent ID copy`,"Remind parents"],
+   ["prof",STU.filter(s=>!s.res||!s.li).length,`${STU.filter(s=>!s.res||!s.li).length} students missing a resume or LinkedIn page`,"Remind students"],
+   ["inv",unpaid.length,`${unpaid.length} unpaid invoices (${money(unpaid.reduce((a,x)=>a+x.amt,0))})`,"Send reminders"],
+   ["obd",CO_ST.filter((c,i)=>signed(i)&&!c.onboard.every(Boolean)).length,`${CO_ST.filter((c,i)=>signed(i)&&!c.onboard.every(Boolean)).length} employers haven't finished supervisor onboarding`,"Remind employers"],
+   ["pa",CO_ST.filter((c,i)=>signed(i)&&!c.approved).length,`${CO_ST.filter((c,i)=>signed(i)&&!c.approved).length} employer profiles need approval`,"Remind employers"],
+   ["rep",S.reports.filter(r=>r.status==="New").length,`${S.reports.filter(r=>r.status==="New").length} new problem reports`,"Open reports"]];
+  const page=STU.filter(s=>(!S.stuQ||s.name.toLowerCase().includes(S.stuQ.toLowerCase()))&&(S.stuSchool===""||s.school===+S.stuSchool));const pg=Math.min(S.stuPage,Math.max(0,Math.ceil(page.length/25)-1));
+  $("adminBox").innerHTML=`
+  <div class="cohead"><div><h2>Summer 2027 pilot: ${pct(booked,750000)}% of the $750,000 goal booked, ${money(collected)} collected</h2><p class="meta" style="margin:0">Sample data as of ${DEMO} · ${CO.length} employers (${CO.filter(c=>c[6]==="San Francisco").length} San Francisco, ${CO.filter(c=>c[6]==="Oakland").length} Oakland) · ${STU.length} applicants · term shown: ${TERMS[S.term]}</p></div><button class="btn ghost sm" id="relock">Lock</button></div>
+  <div class="kpis">${[["big","Employers signed",signedIdx.length+" of 30",`${CO.length-signedIdx.length} in talks`],["","Roles signed",sRoles.length+" of 150",`${OPEN.length} listed`],["","Revenue booked",money(booked),"Setup fees + summer role fees"],["","Revenue collected",money(collected),`${pct(collected,booked)}% of booked`],["","Students working",String(working),`${matched} matched`],["","Wages paid to students",money(wages),`${hrs.toLocaleString()} hours so far`],[ready<matched?"al":"","Ready before day one",pct(ready,matched)+"%","Permit, slip and I-9 on file (target 100%)"]].map(k=>`<div class="kpi ${k[0]}"><span>${k[1]}</span><strong>${k[2]}</strong><small>${k[3]}</small></div>`).join("")}</div>
+  <div class="adm"><div class="panel"><h3>Applications, signings and placements by week</h3><div class="fig" id="trend"><svg></svg></div><div class="legend"><span><i style="background:var(--emd)"></i>Applications per week</span><span><i style="background:var(--s2)"></i>Employers signed (total)</span><span><i style="background:var(--s3)"></i>Students matched (total)</span></div></div>
+   <div class="panel"><h3>Alerts</h3><ul class="alerts">${alerts.map(a=>`<li class="${a[1]?"":"okk"}"><span>${esc(a[2])}</span>${a[1]?(S.alertDone[a[0]]?`<span class="ok">${S.alertDone[a[0]]}</span>`:`<button class="btn sm ghost" data-alert="${a[0]}">${a[3]}</button>`):""}</li>`).join("")}</ul></div></div>
+  <div class="adm"><div class="panel"><h3>Student pipeline and conversion</h3><div class="filters"><select id="fCity" aria-label="City"><option value="">Both cities</option>${["San Francisco","Oakland"].map(c=>`<option ${S.fCity===c?"selected":""}>${c}</option>`).join("")}</select><select id="fSchool" aria-label="School"><option value="">All schools</option>${SCHOOLS.map((s,i)=>`<option value="${i}" ${String(S.fSchool)===String(i)?"selected":""}>${esc(s.name)}</option>`).join("")}</select></div>
+    <div class="funnel">${STAGES.map((n,i)=>`<div><span>${n}</span><b style="width:${pct(reached[i],reached[0])}%"></b><span class="v">${reached[i]}</span><span class="c">${i?pct(reached[i],reached[i-1])+"% of prior":""}</span></div>`).join("")}</div><p class="meta" style="margin:8px 0 0">Biggest drop: ${(()=>{let w=1,lo=101;for(let i=1;i<STAGES.length;i++){const c=pct(reached[i],reached[i-1]);if(c<lo){lo=c;w=i}}return `${STAGES[w-1]} to ${STAGES[w].toLowerCase()} (${lo}%)`})()}.</p></div>
+   <div class="panel"><h3>Placement quality</h3><dl class="facts"><dt>Planned invite-back rate</dt><dd>${backRate}%</dd><dt>Average mid-rotation review</dt><dd>${midAvg} of 5</dd><dt>Refills for fall</dt><dd>${refills} roles</dd><dt>Roles open this term</dt><dd>${OPEN.filter(o=>signed(o.ci)&&A[o.id]==null).length} at signed employers</dd><dt>Timesheet warnings</dt><dd>${overs.length}</dd><dt>Problem reports</dt><dd>${S.reports.length} (${S.reports.filter(r=>r.status==="New").length} new)</dd><dt>Messages logged</dt><dd>${S.msgs.length}</dd></dl></div></div>
+  <div class="adm"><div class="panel"><h3>Student outcomes</h3><p class="meta" style="margin:0">Financial literacy and job-skills score, before and after (out of 100), for ${withPost.length} working students.</p>
+    <div class="db"><div><span>Average score</span><span class="tr2"><i style="left:${pre}%;width:${post-pre}%"></i><b style="left:${pre}%;background:var(--mut)"></b><b style="left:${post}%;background:var(--emd)"></b></span></div></div><p style="margin:6px 0 0"><strong>${pre.toFixed(0)} → ${post.toFixed(0)}</strong> · up ${(post-pre).toFixed(0)} points</p>
+    <dl class="facts"><dt>Wages paid so far</dt><dd>${money(wages)}</dd><dt>Average hours per working student</dt><dd>${(hrs/Math.max(1,working)).toFixed(0)}</dd><dt>Returning in fall (planned)</dt><dd>${backRate}%</dd><dt>Earning work-experience credit</dt><dd>${mStu.filter(s=>s.credit).length} students</dd></dl></div>
+   <div class="panel"><h3>Who the program reaches</h3><p class="meta" style="margin:0">Totals only; first-generation status only for families who agreed to share it.</p><dl class="facts"><dt>Applicants from Title I schools</dt><dd>${t1App}%</dd><dt>Placed students from Title I schools</dt><dd>${t1Pl}%</dd><dt>Placed first-generation students</dt><dd>${fgPl}%</dd><dt>Placed from Oakland schools</dt><dd>${pct(mStu.filter(s=>SCHOOLS[s.school].city==="Oakland").length,mStu.length)}%</dd><dt>Placed from San Francisco schools</dt><dd>${pct(mStu.filter(s=>SCHOOLS[s.school].city==="San Francisco").length,mStu.length)}%</dd></dl></div></div>
+  <div class="adm"><div class="panel"><h3>Money</h3><div class="meter" aria-label="Collected and booked against the goal"><i style="width:${Math.min(100,pct(collected,750000))}%"></i><i class="b" style="width:${Math.max(0,Math.min(100,pct(booked,750000))-Math.min(100,pct(collected,750000)))}%"></i></div><p class="meta" style="margin:0 0 10px">Dark: collected ${money(collected)} · light: booked, not yet paid ${money(booked-collected)} · goal $750,000</p>
+    <div class="scroll"><table><thead><tr><th>Unpaid invoices by age</th><th class="num">0–30 days</th><th class="num">31–60</th><th class="num">61–90</th><th class="num">Over 90</th></tr></thead><tbody><tr><td>Amount</td>${aging.map(a=>`<td class="num">${money(a)}</td>`).join("")}</tr></tbody></table></div>
+    <div class="row l" style="margin-top:12px"><label for="costPer" class="meta">Real cost per student</label><input type="number" id="costPer" value="${S.costPer}" min="0" step="100" style="width:8em"></div>
+    <dl class="facts"><dt>Program cost (${matched} students)</dt><dd>${money(cost)}</dd><dt>Margin on booked revenue</dt><dd class="${margin<0?"bad":"ok"}">${money(margin)} (${money(margin/Math.max(1,sRoles.length))} per role)</dd><dt>Fall 2027 renewal pipeline</dt><dd>${money(fallFees)} from ${new Set(fall.map(o=>o.ci)).size} employers</dd></dl></div>
+   <div class="panel"><h3>Employer prospects</h3><p class="meta" style="margin:0 0 8px">From the outreach sheet: 109 employers and 15 nonprofits.</p><dl class="facts"><dt>Not contacted</dt><dd>124</dd><dt>Contacted</dt><dd>0</dd><dt>Meeting set</dt><dd>0</dd><dt>Signed</dt><dd>0</dd></dl><p style="margin:8px 0 0"><a href="https://claude.ai/artifact/W2WEBEsjdmqPJrb6XqsrS8">Open the prospect sheet</a></p>
+    <h3 style="margin-top:16px">Problem reports</h3><ul class="alerts">${S.reports.map((r,i)=>`<li class="${r.status==="New"?"":"okk"}"><span><strong>${esc(r.who)}</strong> · ${esc(r.time)}<br>${esc(r.what)}<br><span class="meta">${esc(r.status)}</span></span>${r.status==="New"?`<button class="btn sm ghost" data-resolve="${i}">Mark handled</button>`:""}</li>`).join("")}</ul></div></div>
+  <h3 class="sec">Student updates · ${UPDATES.length}</h3>
+  <p class="meta" style="margin:0 0 8px">Every update a student sends also goes to their family, school and employer supervisor. Problem reports stay private to staff.</p>
+  <ul class="alerts">${UPDATES.slice(0,S.updAll?999:8).map(updLi).join("")}</ul>${UPDATES.length>8?`<div class="row l" style="margin-top:8px"><button class="btn sm ghost" id="updAll">${S.updAll?"Show fewer":"Show all "+UPDATES.length+" updates"}</button></div>`:""}
+  <h3 class="sec">Price list · FinStack IQ staff only</h3>
+  <div class="panel"><p class="meta" style="margin:0 0 8px">Internal. Not shown to students, parents, schools or employers. Employers get their own quote, agreement and invoices directly from FinStack IQ.</p><p>Setup fee: $3,000 per employer each year. It covers dashboard training, defining roles, intern matching, supervisor training, agreement and work-permit setup, and onboarding.</p><p>Summer role: $5,000 per role for the 8-week summer internship.</p><p>School-year role: $5,000 per semester, or $10,000 for fall and spring together (two 16-week sessions, filled by the same student or different students).</p><p>These are starting prices.</p></div>
+  <h3 class="sec">Badges and perks</h3>
+  ${(()=>{const counts=STU.map(badgeCount),N=STU.length;
+   return `<div class="kpis">${PERKS.map(p=>{const k=counts.filter(c=>c>=p[0]).length;return `<div class="kpi"><span>${esc(p[1])}</span><strong>${k}</strong><small>${pct(k,N)}% of students · at ${p[0]} badges</small></div>`}).join("")}</div>
+   <div class="scroll"><table><thead><tr><th>Badge</th><th>When</th><th class="num">Students who earned it</th></tr></thead><tbody>${BADGES.map(b=>{const k=STU.filter(b[3]).length;return `<tr><td><strong>${esc(b[0])}</strong></td><td>${b[4]==="pre"?"Before work":"During work"}</td><td class="num">${k} (${pct(k,N)}%)</td></tr>`}).join("")}</tbody></table></div>
+   <p class="meta" style="margin:8px 0 0">No cash or gift cards. Perks cost staff time: certificates are automatic; recommendations need a coordinator to write them.</p>`})()}
+  <h3 class="sec">Student invites</h3>
+  ${(()=>{const reach=k=>FREFS.filter(r=>r.step>=k).length;
+   return `<div class="kpis">${[["big","Friends signed up",String(FREFS.length),"With a school email and a student's code"],["","Verified and 16+",String(reach(1)),pct(reach(1),FREFS.length)+"% of sign-ups"],["","Finished the course",String(reach(3)),pct(reach(3),FREFS.length)+"% of sign-ups"],["","Unlocked the job board",String(reach(4)),pct(reach(4),FREFS.length)+"% of sign-ups"]].map(k=>`<div class="kpi ${k[0]}"><span>${k[1]}</span><strong>${k[2]}</strong><small>${k[3]}</small></div>`).join("")}</div>
+   <div class="scroll"><table class="stack"><thead><tr><th>New student</th><th>School</th><th>Invited by</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody>${FREFS.map((r,i)=>({r,i})).sort((a,b)=>a.r.step-b.r.step).slice(0,S.frAll?999:12).map(({r,i})=>`<tr><td data-l="New student"><strong>${esc(r.friend)}</strong></td><td data-l="School">${esc(SCHOOLS[r.school].name)}</td><td data-l="Invited by">${esc(STU[r.by].name)}</td><td data-l="Status" class="${r.step===4?"ok":""}">${esc(FSTEPS[r.step])}</td><td data-l="Date">${esc(r.date)}</td><td>${r.step<4?`<button class="btn sm ghost" data-fstep="${i}">Next step (demo)</button>`:""}</td></tr>`).join("")}</tbody></table></div>
+   <div class="row l" style="margin-top:8px"><button class="btn sm ghost" id="frAll">${S.frAll?"Show fewer":"Show all "+FREFS.length+" sign-ups"}</button><span class="meta">Invites earn no reward. A friend unlocks the job board after the same steps every student takes.</span></div>`})()}
+  <h3 class="sec">Employers</h3><div class="filters"><select id="admCity" aria-label="City"><option value="">Both cities</option>${["San Francisco","Oakland"].map(c=>`<option ${S.admCity===c?"selected":""}>${c}</option>`).join("")}</select></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Employer</th><th>City</th><th>Status</th><th class="num">Roles</th><th class="num">Filled</th><th>Profile</th><th>Onboarding</th><th class="num">Booked</th><th class="num">Collected</th><th></th></tr></thead><tbody>${CO.map((c,i)=>{if(S.admCity&&c[6]!==S.admCity)return"";const m=OPEN.filter(o=>o.ci===i),f=m.filter(o=>A[o.id]!=null).length,col=INVOICES[i].filter(x=>x.paid).reduce((a,x)=>a+x.amt,0);
+    return `<tr><td data-l="Employer"><strong>${esc(c[0])}</strong></td><td data-l="City">${esc(c[6])}</td><td data-l="Status" class="${signed(i)?"ok":"bad"}">${esc(SIGN[i])}</td><td data-l="Roles" class="num">${m.length}</td><td data-l="Filled" class="num">${f}</td><td data-l="Profile" class="${CO_ST[i].approved?"ok":"bad"}">${CO_ST[i].approved?"Approved":"Needs approval"}</td><td data-l="Onboarding" class="${CO_ST[i].onboard.every(Boolean)?"ok":"bad"}">${CO_ST[i].onboard.filter(Boolean).length} of 4</td><td data-l="Booked" class="num">${signed(i)?money(FEE.setup+m.length*FEE.summer):"$0"}</td><td data-l="Collected" class="num">${money(col)}</td><td><button class="btn sm ghost" data-conote="${i}">${CO_ST[i].note?"Notes ✓":"Notes"}</button></td></tr>`}).join("")}</tbody></table></div>
+  <h3 class="sec">Students</h3><div class="filters"><input type="search" id="stuQ" value="${esc(S.stuQ)}" placeholder="Search students" aria-label="Search students"><select id="stuSchool" aria-label="School"><option value="">All schools</option>${SCHOOLS.map((s,i)=>`<option value="${i}" ${String(S.stuSchool)===String(i)?"selected":""}>${esc(s.name)}</option>`).join("")}</select><span class="meta">${page.length} students · page ${pg+1} of ${Math.max(1,Math.ceil(page.length/25))}</span><button class="btn sm ghost" id="pPrev" ${pg<=0?"disabled":""}>Previous</button><button class="btn sm ghost" id="pNext" ${(pg+1)*25>=page.length?"disabled":""}>Next</button></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Student</th><th>School</th><th>Stage</th><th>Verified</th><th>Slip</th><th>Resume / LinkedIn</th><th>Prep</th><th>Permit</th><th>I-9</th><th>Placement</th><th>Coordinator</th><th></th></tr></thead><tbody>${page.slice(pg*25,pg*25+25).map(s=>{const m=MATCH[s.id];
+    return `<tr><td data-l="Student"><strong>${esc(s.name)}</strong></td><td data-l="School">${esc(SCHOOLS[s.school].name)}</td><td data-l="Stage">${stage(s)}</td><td data-l="Verified" class="${s.ver?"ok":"bad"}">${s.ver?"Yes":"No"}</td><td data-l="Slip" class="${s.slip&&s.slipId?"ok":"bad"}">${s.slip?(s.slipId?"Signed + ID":"No ID copy"):"No"}</td><td data-l="Resume / LinkedIn" class="${s.res&&s.li?"ok":"bad"}">${s.res&&s.li?"Both":s.res?"No LinkedIn":s.li?"No resume":"Neither"}</td><td data-l="Prep" class="${s.prep===10?"ok":""}">${s.prep===10?"10/10":"—"}</td><td data-l="Permit" class="${!m?"":s.permit==="Issued"?"ok":"bad"}">${m?esc(s.permit):""}</td><td data-l="I-9" class="${!m?"":s.i9?"ok":"bad"}">${m?(s.i9?"Done":"Missing"):""}</td><td data-l="Placement">${m?esc(ROLES[byId[m.role].ri][0]+", "+CO[byId[m.role].ci][0]):""}</td><td data-l="Coordinator"><select data-coord="${s.id}" aria-label="Coordinator for ${esc(s.name)}">${COORD.map(c=>`<option ${c===s.coord?"selected":""}>${c}</option>`).join("")}</select></td><td><button class="btn sm ghost" data-snote="${s.id}">${s.note?"Notes ✓":"Notes"}</button></td></tr>`}).join("")}</tbody></table></div>
+  <h3 class="sec">Reports and exports</h3><div class="row l"><button class="btn" id="cpMonthly">Copy the monthly report</button><button class="btn ghost" id="cpStu">Copy students as CSV</button><button class="btn ghost" id="cpCo">Copy employers as CSV</button><span class="meta" id="cpMsg"></span></div>
+  <textarea id="cpBox" class="hidden" readonly aria-label="Copied text" style="margin-top:10px;min-height:160px"></textarea>
+  <details style="margin-top:16px"><summary style="cursor:pointer;font-weight:700">Metric definitions</summary><dl class="facts" style="font-size:15px">
+   <dt>Applied</dt><dd>Started an application in the dashboard.</dd><dt>Verified</dt><dd>School confirmed enrollment, grade and graduation date.</dd><dt>Prep course done</dt><dd>Finished all 6 modules and scored 10 of 10 on the final check.</dd><dt>Quizzes passed</dt><dd>Scored 10 of 10 on the quiz for every role chosen.</dd><dt>Submitted</dt><dd>Sent up to 3 ranked choices with a signed slip (with a parent ID copy), resume and LinkedIn page.</dd><dt>Matched</dt><dd>FinStack IQ confirmed a student in a role for a term.</dd><dt>Ready before day one</dt><dd>Matched, with work permit (B1-4), signed slip and I-9 on file.</dd><dt>Working</dt><dd>Matched, ready, and logging hours.</dd><dt>Filled</dt><dd>A role with a matched student this term.</dd><dt>Refill</dt><dd>A new student placed in a role after the last one wasn't invited back.</dd><dt>Invite-back rate</dt><dd>Students invited back ÷ students who finished a rotation.</dd><dt>Booked</dt><dd>Setup and role fees from signed employers.</dd><dt>Collected</dt><dd>Invoices paid.</dd></dl></details>
+  <h3 class="sec">Activity this session</h3><ol class="log">${S.log.length?S.log.map(l=>`<li>${esc(l)}</li>`).join(""):"<li>No activity yet. Actions in the other views show up here.</li>"}</ol>`;
+  drawTrend();
+}
+let trendRO=null;
+function drawTrend(){const box=$("trend");if(!box)return;const s=box.querySelector("svg");
+  const W0=26,apps=Array(W0).fill(0);STU.forEach(x=>apps[x.wk]++);const sg=Array(W0).fill(0);SIGNWK.forEach(w=>{if(w!=null)for(let i=w;i<W0;i++)sg[i]++});const mt=Array(W0).fill(0);Object.values(MATCH).forEach(m=>{for(let i=m.wk;i<W0;i++)mt[i]++});
+  const draw=()=>{const W=s.clientWidth||600,H=s.clientHeight||280,L=40,R=W<520?14:60,T=14,B=30,mx=Math.max(...mt,...apps,...sg,10),y=v=>T+(H-T-B)*(1-v/mx),x=i=>L+(W-L-R)*i/(W0-1);
+    const line=(a,c)=>`<polyline points="${a.map((v,i)=>x(i)+","+y(v)).join(" ")}" fill="none" stroke="${c}" stroke-width="2.5"/>`;
+    const ticks=[0,Math.round(mx/2),mx].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" style="font-size:12px;fill:var(--mut)">${v}</text>`).join("");
+    const xl=[0,8,17,25].filter((_,i)=>W>=520||i%2===0).map(i=>`<text x="${x(i)}" y="${H-8}" text-anchor="middle" style="font-size:12px;fill:var(--mut)">${wkDate(i)}</text>`).join("");
+    const end=W>=520?[[apps,"var(--emd)"],[sg,"var(--s2)"],[mt,"var(--s3)"]].map(([a,c])=>`<text x="${x(W0-1)+6}" y="${y(a[W0-1])+4}" style="font-size:13px;font-weight:700;fill:${c}">${a[W0-1]}</text>`).join(""):"";
+    s.innerHTML=ticks+xl+line(apps,"var(--emd)")+line(sg,"var(--s2)")+line(mt,"var(--s3)")+end};
+  if(trendRO)trendRO.disconnect();if(typeof ResizeObserver!=="undefined"){trendRO=new ResizeObserver(draw);trendRO.observe(s)}draw()}
+function csv(rows){return rows.map(r=>r.map(v=>{const t=String(v??"");return /[",\n]/.test(t)?`"${t.replace(/"/g,'""')}"`:t}).join(",")).join("\n")}
+function copyOut(text,label){const box=$("cpBox"),m=$("cpMsg");box.value=text;box.classList.remove("hidden");try{navigator.clipboard.writeText(text).then(()=>{m.textContent=label+" copied."},()=>{m.textContent="Copy didn't work here; the text is in the box below."})}catch(e){m.textContent="Copy didn't work here; the text is in the box below."}}
+$("v-admin").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(b.id==="relock"){S.unlocked=false;render();return}
+  if(d.alert){const lab={permit:"Reminders sent to schools",hours:"Employers contacted",ver:"Reminders sent to schools",slip:"Reminders sent to parents",prof:"Reminders sent to students",slipid:"Reminders sent to parents",inv:"Invoice reminders sent",obd:"Reminders sent to employers",pa:"Reminders sent to employers",rep:"See problem reports below"}[d.alert];S.alertDone[d.alert]=lab+" (demo)";log("Staff: "+lab+" (demo; nothing was sent)");render();return}
+  if(b.id==="frAll"){S.frAll=!S.frAll;render();return}
+  if(b.id==="updAll"){S.updAll=!S.updAll;render();return}
+  if(d.fstep){const r=FREFS[+d.fstep];r.step=Math.min(4,r.step+1);if(r.step===4)r.date="Today";log(`${r.friend}: ${FSTEPS[r.step]} (demo)`);render();return}
+  if(d.resolve){S.reports[+d.resolve].status="Handled by staff";log("Staff marked a problem report handled");render();return}
+  if(d.conote){const i=+d.conote;openD({kind:"note",title:CO[i][0],get:()=>CO_ST[i].note,set:v=>{CO_ST[i].note=v}});return}
+  if(d.snote){const s=STU[+d.snote];openD({kind:"note",title:s.name,get:()=>s.note,set:v=>{s.note=v}});return}
+  if(b.id==="pPrev"){S.stuPage=Math.max(0,S.stuPage-1);render();return}
+  if(b.id==="pNext"){S.stuPage++;render();return}
+  if(b.id==="cpStu"){copyOut(csv([["Student","School","City","Grade","Stage","Verified","Slip","Resume","LinkedIn","Prep","Permit","I-9","Placement","Coordinator"],...STU.map(s=>{const m=MATCH[s.id];return[s.name,SCHOOLS[s.school].name,SCHOOLS[s.school].city,s.grade,stage(s),s.ver?"Yes":"No",s.slip?(s.slipId?"Yes, with ID":"Yes, no ID"):"No",s.res?"Yes":"No",s.li?"Yes":"No",s.prep===10?"10/10":"",m?s.permit:"",m?(s.i9?"Yes":"No"):"",m?ROLES[byId[m.role].ri][0]+" at "+CO[byId[m.role].ci][0]:"",s.coord]})]),"Student CSV");return}
+  if(b.id==="cpCo"){copyOut(csv([["Employer","City","Industry","Status","Roles","Filled this term","Profile approved","Onboarding steps done","Booked","Collected"],...CO.map((c,i)=>{const m=OPEN.filter(o=>o.ci===i);return[c[0],c[6],c[1],SIGN[i],m.length,m.filter(o=>assign[S.term][o.id]!=null).length,CO_ST[i].approved?"Yes":"No",CO_ST[i].onboard.filter(Boolean).length,signed(i)?FEE.setup+m.length*FEE.summer:0,INVOICES[i].filter(x=>x.paid).reduce((a,x)=>a+x.amt,0)]})]),"Employer CSV");return}
+  if(b.id==="cpMonthly"){const signedN=CO.filter((_,i)=>signed(i)).length,sR=OPEN.filter(o=>signed(o.ci)).length,bk=signedN*FEE.setup+sR*FEE.summer,col=INVOICES.flat().filter(x=>x.paid).reduce((a,x)=>a+x.amt,0),hr=Object.values(HOURS).flat(2).reduce((a,b2)=>a+b2,0),mm=Object.keys(MATCH).length,wp=STU.filter(s=>s.post!=null),p0=wp.reduce((a,s)=>a+s.pre,0)/Math.max(1,wp.length),p1=wp.reduce((a,s)=>a+s.post,0)/Math.max(1,wp.length);
+    copyOut(`FinStack IQ internships: monthly report (sample data as of ${DEMO})
+
+Employers: ${signedN} signed of a 30-employer goal; ${sR} roles signed of 150.
+Revenue: ${money(bk)} booked of $750,000; ${money(col)} collected.
+Students: ${STU.length} applied; ${mm} matched; ${STU.filter(s=>stage(s)==="Working").length} working.
+Wages paid to students so far: ${money(hr*25)} for ${hr.toLocaleString()} hours.
+Outcomes: average financial literacy and job-skills score rose from ${p0.toFixed(0)} to ${p1.toFixed(0)} out of 100.
+Reach: ${pct(Object.keys(MATCH).filter(id=>SCHOOLS[STU[id].school].t1).length,mm)}% of placed students attend Title I schools.
+Compliance: ${pct(Object.keys(MATCH).filter(id=>{const s=STU[id];return s.permit==="Issued"&&s.slip&&s.i9}).length,mm)}% of matched students had a work permit, signed slip and I-9 on file before day one.
+Student invites: ${FREFS.length} friends signed up; ${FREFS.filter(r=>r.step>=3).length} finished the prep course; ${FREFS.filter(r=>r.step===4).length} unlocked the job board.
+Open issues: ${Object.keys(MATCH).filter(id=>STU[id].permit!=="Issued").length} students waiting on work permits; ${INVOICES.flat().filter(x=>!x.paid).length} unpaid invoices.`,"Monthly report");return}});
+$("v-admin").addEventListener("change",e=>{const t=e.target;if(t.id==="fCity"){S.fCity=t.value;render()}if(t.id==="fSchool"){S.fSchool=t.value;render()}if(t.id==="admCity"){S.admCity=t.value;render()}if(t.id==="stuSchool"){S.stuSchool=t.value;S.stuPage=0;render()}if(t.id==="costPer"){S.costPer=Math.max(0,+t.value||0);render()}if(t.dataset.coord){const s=STU[+t.dataset.coord];s.coord=t.value;log(`${s.name} assigned to ${t.value}`)}});
+$("v-admin").addEventListener("input",e=>{if(e.target.id==="stuQ"){S.stuQ=e.target.value;S.stuPage=0;const pos=e.target.selectionStart;render();const q=$("stuQ");if(q){q.focus();q.setSelectionRange(pos,pos)}}});
+$("lockForm").onsubmit=e=>{e.preventDefault();if($("pin").value==="2027"){S.unlocked=true;$("pin").value="";log("Staff unlocked the FinStack IQ section");render()}else $("lockMsg").textContent="That PIN didn't work. Demo PIN: 2027."};
+
+/* ================= SHELL ================= */
+$("ind").innerHTML='<option value="">All industries</option>'+[...new Set(CO.map(c=>c[1]))].map(i=>`<option>${esc(i)}</option>`).join("");
+$("co").innerHTML=["San Francisco","Oakland"].map(city=>`<optgroup label="${city}">`+CO.map((c,i)=>c[6]===city?`<option value="${i}">${esc(c[0])}</option>`:"").join("")+"</optgroup>").join("");
+$("addRole").innerHTML=ROLES.map((r,i)=>`<option value="${i}">${esc(r[0])}</option>`).join("");
+$("sc").innerHTML=SCHOOLS.map((s,i)=>`<option value="${i}">${esc(s.name)}</option>`).join("");
+const VIEWS=["student","parent","employer","school","admin"];
+function render(){
+  VIEWS.forEach(v=>{$("t-"+v).setAttribute("aria-pressed",S.view===v);$("v-"+v).classList.toggle("hidden",S.view!==v)});
+  $("term").value=S.term;
+  ({student:renderStudent,parent:renderParent,employer:renderEmployer,school:renderSchool,admin:renderAdmin})[S.view]();
+}
+function setView(v){S.view=v;try{if(v!=="admin")localStorage.setItem("fsq-view",v)}catch(e){}history.replaceState(null,"","#"+v);render()}
+VIEWS.forEach(v=>$("t-"+v).onclick=()=>setView(v));
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)&&h!==S.view)setView(h)});
+$("term").onchange=e=>{S.term=e.target.value;render()};
+render();
+}
+</script>
+</body>
+</html>
