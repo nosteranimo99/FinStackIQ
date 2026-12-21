@@ -1,31 +1,60 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 
-export const metadata: Metadata = { title: "FinStack IQ Level Up: Get Hired" };
+export const metadata: Metadata = { title: "Get Hired · FinStack IQ Level Up" };
+
+const MAIL = "mailto:info@finstackiq.com?subject=FinStack%20IQ%20Get%20Hired";
+
+const STEPS: [string, string][] = [
+  ["Get ready", "Finish the free Get Hired prep course."],
+  ["Get matched", "Apply to local employers on the job board."],
+  ["Get paid", "Work and earn $25 an hour."],
+];
 
 export default function LevelUp() {
   return (
     <>
       <SiteHeader />
       <main id="main">
-        <section className="hero lu wrap" aria-labelledby="h-lu">
-          <p className="eye">FinStack IQ Level Up · free · 11th and 12th graders</p>
+        <section className="hero sm wrap" aria-labelledby="h-lu">
+          <p className="eye">Level Up · 11th and 12th graders</p>
           <h1 id="h-lu">
-            Get Hired: <span className="gt">your first real job.</span>
+            Get Hired: <span className="gt">paid internships.</span>
           </h1>
-          <p className="sub">Paid internships for high school juniors and seniors in San Francisco and Oakland, starting with the Summer 2027 pilot.</p>
+          <p className="sub">Real jobs for high school juniors and seniors in San Francisco and Oakland.</p>
           <div className="row">
-            <a className="btn lg" href="mailto:info@finstackiq.com?subject=FinStack%20IQ%20Level%20Up%3A%20Get%20Hired">Get in touch</a>
-            <Link className="btn ghost lg" href="/">Back to home</Link>
+            <a className="btn lg" href={MAIL}>Get in touch</a>
           </div>
+          <ul className="stats" aria-label="At a glance">
+            <li><b>$25</b> an hour</li>
+            <li><b>8</b> weeks, summer 2027</li>
+            <li><b>0%</b> cut taken</li>
+          </ul>
         </section>
-        <section className="wrap lu-frame" aria-label="Level Up: Get Hired dashboard">
-          <iframe title="FinStack IQ Level Up: Get Hired" src="/get-hired/index.html#student" />
-          <p className="note">
-            Sample data. Parent/Guardian supervision is required before students pursue employment opportunities.
-          </p>
+
+        <section className="wrap sec-tight" aria-labelledby="h-st">
+          <h2 id="h-st">For students</h2>
+          <ol className="steps">
+            {STEPS.map(([t, d]) => (
+              <li key={t}><b>{t}</b><span className="muted">{d}</span></li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="wrap sec-tight">
+          <div className="duo">
+            <div className="card">
+              <h3>For parents</h3>
+              <p className="muted">Sign a permission slip and get every schedule update.</p>
+            </div>
+            <div className="card">
+              <h3>For employers</h3>
+              <p className="muted">Host an intern. You pay them directly; FinStack IQ takes no cut.</p>
+              <a className="btn ghost sm" href={MAIL}>Become an employer</a>
+            </div>
+          </div>
+          <p className="note" style={{ marginTop: 14 }}>Parent/Guardian supervision is required before students pursue employment opportunities.</p>
         </section>
       </main>
       <SiteFooter />
