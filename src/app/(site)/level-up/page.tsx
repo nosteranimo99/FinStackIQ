@@ -23,7 +23,7 @@ export default function LevelUp() {
           <h1 id="h-lu">
             Get Hired: <span className="gt">paid internships.</span>
           </h1>
-          <p className="sub">Real jobs for high school juniors and seniors in San Francisco and Oakland.</p>
+          <p className="sub">The next step after the course: juniors and seniors put what they learned in class to work at real paid jobs in San Francisco and Oakland, and manage their first paycheck.</p>
           <div className="row">
             <a className="btn lg" href={MAIL}>Get in touch</a>
           </div>

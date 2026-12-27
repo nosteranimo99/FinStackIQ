@@ -75,7 +75,7 @@ export default function SiteHome() {
             <div>
               <p className="eye">Get Hired · free · 11th and 12th graders</p>
               <h2 id="h-job">From résumé to first paycheck</h2>
-              <p className="muted">Eight self-paced lessons. Summer 2027 internship pilot in San Francisco and Oakland.</p>
+              <p className="muted">Where the course meets real life: students put the money skills they learned in class to work at a paid internship and manage their first real paycheck. Summer 2027 pilot in San Francisco and Oakland.</p>
             </div>
             <Link className="btn" href="/level-up">
               Start Get Hired
