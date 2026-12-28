@@ -5,7 +5,7 @@ import { HiredPreview } from "./HiredPreview";
 
 export const metadata: Metadata = { title: "Paid internships · FinStack IQ" };
 
-const MAIL = "mailto:info@finstackiq.com?subject=FinStack%20IQ%20internships";
+import { PARTNER_MAIL as MAIL } from "@/lib/site/contact";
 
 const STEPS: [string, string][] = [
   ["Get ready", "Finish the Get Hired course."],
@@ -21,7 +21,7 @@ export default function PaidInternships() {
         <section className="hero sm wrap" aria-labelledby="h-lu">
           <p className="eye">Paid internships · 11th and 12th graders</p>
           <h1 id="h-lu">
-            Paid internships with <span className="gt">real companies.</span>
+            Internships with <span className="gt">real companies.</span>
           </h1>
           <p className="sub">We partner with local companies so juniors and seniors can put what they learned in class to work at real paid jobs, and manage their first paycheck.</p>
           <div className="row">
