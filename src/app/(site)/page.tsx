@@ -1,12 +1,13 @@
 import Link from "next/link";
+import { demoHref } from "@/lib/site/demo";
 import { SiteHeader } from "./SiteHeader";
 import { StateFinder } from "./StateFinder";
 import { BandCards } from "./Bits";
 import { SiteFooter } from "./SiteFooter";
 
 const APP: [string, string, string, string[]][] = [
-  ["For teachers", "/dashboard/teacher", "See the teacher demo", ["Today’s lesson and who needs help", "A 3-minute prep video for every lesson", "Pre- and post-test growth"]],
-  ["For students", "/dashboard/student", "See the student demo", ["Every lesson, next one ready", "Videos, simulations and real decisions", "Money tools and Get Hired"]],
+  ["For teachers", demoHref("teacher"), "See the teacher demo", ["Today’s lesson and who needs help", "A 3-minute prep video for every lesson", "Pre- and post-test growth"]],
+  ["For students", demoHref("student"), "See the student demo", ["Every lesson, next one ready", "Videos, simulations and real decisions", "Money tools and Get Hired"]],
 ];
 
 export default function SiteHome() {
@@ -24,7 +25,7 @@ export default function SiteHome() {
           </h1>
           <p className="sub">The personal finance course for students, ready to teach, with results you can see.</p>
           <div className="row">
-            <Link className="btn lg" href="/dashboard/teacher">
+            <Link className="btn lg" href={demoHref()}>
               Check out our demo
             </Link>
           </div>
@@ -91,7 +92,7 @@ export default function SiteHome() {
         <section className="cta wrap" aria-labelledby="h-cta">
           <h2 id="h-cta">Bring FinStack IQ to your school</h2>
           <div className="row">
-            <Link className="btn lg" href="/dashboard/teacher">
+            <Link className="btn lg" href={demoHref()}>
               Check out our demo
             </Link>
             <a className="btn ghost lg" href="mailto:info@finstackiq.com?subject=FinStack%20IQ%20access">

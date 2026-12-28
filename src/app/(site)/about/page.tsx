@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { demoHref } from "@/lib/site/demo";
 import Link from "next/link";
 import { STATES } from "@/lib/site/states";
 import { SiteHeader } from "../SiteHeader";
@@ -77,7 +78,7 @@ export default function AboutPage() {
         <section className="cta wrap" aria-labelledby="h-cta">
           <h2 id="h-cta">Bring FinStack IQ to your school</h2>
           <div className="row">
-            <Link className="btn lg" href="/dashboard/teacher">Check out our demo</Link>
+            <Link className="btn lg" href={demoHref()}>Check out our demo</Link>
             <a className="btn ghost lg" href="mailto:info@finstackiq.com?subject=FinStack%20IQ%20access">Request access</a>
           </div>
         </section>

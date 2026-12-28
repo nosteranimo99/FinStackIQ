@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CLASSES, ROSTER, TEACHER } from "@/lib/dash/content";
+import { BANDS } from "@/lib/site/grades";
 import { useDash, useDashReady } from "@/lib/dash/store";
 import { Icon } from "./Icon";
 import { BackToSite } from "./BackToSite";
@@ -63,6 +64,13 @@ export function TeacherShell({ children }: { children: React.ReactNode }) {
             <Link key={n.href} href={n.href} aria-current={active(n.href, n.exact) ? "page" : undefined}>
               <Icon name={n.icon} />
               {n.label}
+            </Link>
+          ))}
+          <span className="side-nav__label">Other grades</span>
+          {BANDS.filter((b) => b.slug !== "9-12").map((b) => (
+            <Link key={b.slug} href={`/dashboard/teacher/grades/${b.slug}`} aria-current={active(`/dashboard/teacher/grades/${b.slug}`) ? "page" : undefined}>
+              <Icon name="course" />
+              Grades {b.label}
             </Link>
           ))}
           <span className="side-nav__label">Bonus class</span>

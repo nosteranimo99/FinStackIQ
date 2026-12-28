@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { demoHref } from "@/lib/site/demo";
 import { COURSES } from "@/lib/site/grades";
 
 /** The grades 9–12 main course panel (home page and the 9–12 page). */
@@ -11,7 +12,7 @@ export function GradeBands({ cta = true }: { cta?: boolean }) {
           <h3>The personal finance course</h3>
           <p className="muted">13 courses in 80 class days, built for state graduation requirements. Pre- and post-tests show growth.</p>
         </div>
-        {cta && <Link className="btn" href="/dashboard/teacher">Check out our demo</Link>}
+        {cta && <Link className="btn" href={demoHref("teacher", { grades: "9-12" })}>Check out our demo</Link>}
       </div>
       <ol className="gb-courses">
         {COURSES.map((c, i) => (

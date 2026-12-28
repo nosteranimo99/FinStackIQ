@@ -4,8 +4,8 @@ import { useDashReady } from "@/lib/dash/store";
 import { BackToSite } from "./BackToSite";
 import { Logo, RoleSwitcher } from "./ui";
 
-/** Shell for the principal and district views: one page each, no side menu. */
-export function LeaderShell({ role, initials, name, children }: { role: "principal" | "district"; initials: string; name: string; children: React.ReactNode }) {
+/** Shell for the principal, district and family views: one page each, no side menu. */
+export function LeaderShell({ role, initials, name, children }: { role: "principal" | "district" | "family"; initials: string; name: string; children: React.ReactNode }) {
   const ready = useDashReady();
   return (
     <div className="app-top">

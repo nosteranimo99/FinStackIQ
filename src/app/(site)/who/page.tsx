@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { demoHref } from "@/lib/site/demo";
 import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
@@ -13,7 +14,7 @@ const ROLES: Role[] = [
     role: "Lead every lesson",
     sees: ["Today’s lesson with a 3-minute prep video", "The full semester calendar", "Each student’s progress and scores"],
     why: "Any teacher can teach financial literacy, no finance background needed.",
-    href: "/dashboard/teacher",
+    href: demoHref("teacher"),
     cta: "See the teacher view",
   },
   {
@@ -21,7 +22,7 @@ const ROLES: Role[] = [
     role: "Learn by doing",
     sees: ["My Stack: every course and lesson", "Simulations, vocab and real decisions", "Get Hired internships in 11th and 12th grade"],
     why: "Real money skills they will use in their first job and beyond.",
-    href: "/dashboard/student",
+    href: demoHref("student"),
     cta: "See the student view",
   },
   {
@@ -29,7 +30,7 @@ const ROLES: Role[] = [
     role: "Track the school",
     sees: ["Every class and teacher at a glance", "Progress by course", "Get Hired students and hires"],
     why: "Proof the school meets its graduation requirement.",
-    href: "/dashboard/principal",
+    href: demoHref("principal"),
     cta: "See the principal view",
   },
   {
@@ -37,7 +38,7 @@ const ROLES: Role[] = [
     role: "See every school",
     sees: ["Progress across all schools", "Which schools need support", "Get Hired results district-wide"],
     why: "One view to roll out the course and report results.",
-    href: "/dashboard/district",
+    href: demoHref("district"),
     cta: "See the district view",
   },
   {
@@ -45,7 +46,7 @@ const ROLES: Role[] = [
     role: "Stay in the loop",
     sees: ["What their child is learning, K–12", "Family games: Need or want? and Scam Spotter", "Internship permission slips and updates"],
     why: "Families back every step from first lesson to first paycheck.",
-    href: "/families",
+    href: demoHref("family"),
     cta: "See the family page",
   },
 ];
@@ -86,7 +87,7 @@ export default function WhoPage() {
         <section className="cta wrap" aria-labelledby="h-cta">
           <h2 id="h-cta">Bring FinStack IQ to your school</h2>
           <div className="row">
-            <Link className="btn lg" href="/dashboard/teacher">Check out our demo</Link>
+            <Link className="btn lg" href={demoHref()}>Check out our demo</Link>
             <a className="btn ghost lg" href="mailto:info@finstackiq.com?subject=FinStack%20IQ%20access">Request access</a>
           </div>
         </section>
