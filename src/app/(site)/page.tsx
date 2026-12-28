@@ -84,7 +84,7 @@ export default function SiteHome() {
             </div>
             <div className="card">
               <h3>Internships</h3>
-              <p className="muted">Real jobs with partner companies, and a first real paycheck to manage. Summer 2027 pilot in San Francisco and Oakland.</p>
+              <p className="muted">Internships with partner companies, and a first real paycheck to manage. Summer 2027 pilot in San Francisco and Oakland.</p>
               <Link className="btn ghost sm" href="/internships">See internships</Link>
             </div>
           </div>
