@@ -798,3 +798,7 @@ html:has(.dd), body:has(.dd) { background: #FAFAF7; color-scheme: light; }
 @media (max-width: 520px) { .dd .topnav > .avatar { display: none; } }
 .dd .topnav .role-switcher, .dd .topbar .role-switcher { flex: 0 1 auto; min-width: 0; }
 @media (max-width: 520px) { .dd .tag { white-space: normal; height: auto; min-height: 26px; padding: 4px 10px; } }
+.dd .signout { margin-left: auto; flex: none; }
+.dd .topnav .spacer + .signout { margin-left: 0; }
+.dd div.class-switcher { padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--paper); }
+.dd .topbar__title { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

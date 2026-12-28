@@ -8,7 +8,6 @@ import { useResults } from "@/lib/dash/store";
 import { BANDS } from "@/lib/site/grades";
 
 const HS = BANDS.find((b) => b.slug === "9-12")!;
-const G35 = BANDS.find((b) => b.slug === "3-5")!;
 
 /** Family view: each child's progress, a dinner question, the videos they watch, family games and internship updates. */
 export default function FamilyPage() {
@@ -31,15 +30,6 @@ export default function FamilyPage() {
       ask: HS.ask,
       videos: HS.videos.slice(0, 2),
     },
-    {
-      name: "Maya Carter",
-      first: "Maya",
-      grade: "4th grade",
-      cls: "Grades 3–5 money lessons",
-      rows: [{ label: "This year’s lessons", done: 1, total: G35.open.length }],
-      ask: G35.ask,
-      videos: G35.videos,
-    },
   ];
 
   return (
@@ -48,7 +38,7 @@ export default function FamilyPage() {
         <div className="page-head__text">
           <span className="eyebrow">Family view</span>
           <h1 className="page-title">Hi, Carter family</h1>
-          <p className="page-lede">See what your kids are learning, watch together and play a quick money game at home.</p>
+          <p className="page-lede">See what Jaylen is learning, watch together and play a quick money game at home.</p>
         </div>
       </header>
 
@@ -80,21 +70,6 @@ export default function FamilyPage() {
             </div>
           </section>
         ))}
-      </div>
-
-      <section className="stack-y" style={{ gap: 16 }} aria-labelledby="w-h">
-        <h2 id="w-h" className="section-title" style={{ margin: 0 }}>Watch together</h2>
-        <div className="clip-grid">
-          {kids.flatMap((k) => k.videos.map((v) => <Clip key={v.src} v={v} label={`${k.first} watches`} />))}
-        </div>
-      </section>
-
-      <section className="stack-y" style={{ gap: 16 }} aria-labelledby="g-h">
-        <h2 id="g-h" className="section-title" style={{ margin: 0 }}>Family games</h2>
-        <FamilyGames />
-      </section>
-
-      <div className="grid-2">
         <section className="card" aria-labelledby="ps-h">
           <div className="card__head">
             <h2 id="ps-h">Paid internship</h2>
@@ -107,17 +82,30 @@ export default function FamilyPage() {
             </Link>
           </div>
         </section>
+      </div>
+
+      <section className="stack-y" style={{ gap: 16 }} aria-labelledby="w-h">
+        <h2 id="w-h" className="section-title" style={{ margin: 0 }}>Watch together</h2>
+        <div className="clip-pair">
+          {kids.flatMap((k) => k.videos.map((v) => <Clip key={v.src} v={v} label={`${k.first} watches`} />))}
+        </div>
+      </section>
+
+      <section className="stack-y" style={{ gap: 16 }} aria-labelledby="g-h">
+        <h2 id="g-h" className="section-title" style={{ margin: 0 }}>Family games</h2>
+        <FamilyGames />
+      </section>
+
         <section className="card" aria-labelledby="gk-h">
           <div className="card__head">
             <h2 id="gk-h">Good to know</h2>
           </div>
           <ul className="list list--padded">
             <li>We never ask what your family earns, owes or owns.</li>
-            <li>You see progress, never your kids’ drawings or writing.</li>
+            <li>You see progress, never your child’s writing.</li>
             <li>Teachers lead the lessons and give grades.</li>
           </ul>
         </section>
-      </div>
     </>
   );
 }

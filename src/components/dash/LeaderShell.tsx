@@ -1,8 +1,8 @@
 "use client";
 
 import { useDashReady } from "@/lib/dash/store";
-import { BackToSite } from "./BackToSite";
-import { Logo, RoleSwitcher } from "./ui";
+import { BackToSite, SignOut } from "./BackToSite";
+import { Logo } from "./ui";
 
 /** Shell for the principal, district and family views: one page each, no side menu. */
 export function LeaderShell({ role, initials, name, children }: { role: "principal" | "district" | "family"; initials: string; name: string; children: React.ReactNode }) {
@@ -12,7 +12,7 @@ export function LeaderShell({ role, initials, name, children }: { role: "princip
       <header className="topnav">
         <Logo href={`/dashboard/${role}`} />
         <span className="spacer" />
-        <RoleSwitcher role={role} />
+        <SignOut />
         <BackToSite />
         <span className="avatar" aria-label={`Signed in as ${name}`}>
           {initials}
