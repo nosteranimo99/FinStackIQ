@@ -8,16 +8,15 @@ import { K8_STUDENT, type K8Slug } from "@/lib/site/k8lessons";
 import { DEMO_BANDS, DEMO_ROLES, demoTarget, type DemoBand, type DemoRole } from "@/lib/site/demo";
 
 /** Demo sign-in: stands where the real login will go. No password; pick who you are and continue. */
-export function SignIn({ as, grades, go }: { as: DemoRole; grades: DemoBand | null; go: string }) {
+export function SignIn({ as, grades }: { as: DemoRole; grades: DemoBand | null }) {
   const router = useRouter();
   const [role, setRole] = useState<DemoRole>(as);
   const [band, setBand] = useState<DemoBand | null>(grades);
-  const [student, setStudent] = useState(go === "get-hired" ? "get-hired" : "stack");
   const pick = DEMO_ROLES.find((r) => r.id === role)!;
   const needBand = role === "teacher" && !band;
   const k8 = role === "student" && band && band !== "9-12" ? K8_STUDENT[band as K8Slug] : null;
   const who = k8 ? `${k8.name}, ${k8.grade}` : pick.who + (role === "teacher" && band ? `, grades ${DEMO_BANDS.find((b) => b.id === band)!.label}` : "");
-  const target = demoTarget(role, band ?? "9-12", student === "get-hired" ? "get-hired" : undefined);
+  const target = demoTarget(role, band ?? "9-12");
 
   return (
     <div className="split signin">
@@ -67,16 +66,6 @@ export function SignIn({ as, grades, go }: { as: DemoRole; grades: DemoBand | nu
               </div>
             </div>
           )}
-          {role === "student" && !k8 && (
-            <div className="stack-y" style={{ gap: 8 }}>
-              <span className="field__label" id="st-l">Open</span>
-              <div className="segmented" role="group" aria-labelledby="st-l">
-                <button type="button" aria-pressed={student === "stack"} onClick={() => setStudent("stack")}>My Stack</button>
-                <button type="button" aria-pressed={student === "get-hired"} onClick={() => setStudent("get-hired")}>Get Hired</button>
-              </div>
-            </div>
-          )}
-
           <div className="field">
             <span className="field__label">Signed in as</span>
             <input className="input" readOnly value={who} aria-label="Demo account" />

@@ -12,6 +12,5 @@ export default async function SignInPage({ searchParams }: PageProps<"/dashboard
   const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
   const as = ROLES.includes(one(q.as)) ? (one(q.as) as DemoRole) : "teacher";
   const grades = BANDS.includes(one(q.grades)) ? (one(q.grades) as DemoBand) : null;
-  const go = one(q.go) === "get-hired" ? "get-hired" : "";
-  return <SignIn as={as} grades={grades} go={go} />;
+  return <SignIn as={as} grades={grades} />;
 }
