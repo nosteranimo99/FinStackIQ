@@ -268,13 +268,13 @@
 .fs .bands4:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .fs .roles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .fs .roles > li { grid-column: span 2; }
-.fs .roles > li:nth-child(4):nth-last-child(2), .fs .roles > li:nth-child(5):last-child { grid-column: span 3; }
+.fs .roles > li:nth-child(1):nth-last-child(5), .fs .roles > li:nth-child(2):nth-last-child(4) { grid-column: span 3; }
 .fs .gb-courses > li:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
 .fs .sf-grid { display: flex; flex-wrap: wrap; justify-content: center; }
 .fs .sf-t { width: calc((100% - 48px) / 9); }
 @media (max-width: 1000px) {
   .fs .roles { grid-template-columns: 1fr 1fr; }
-  .fs .roles > li, .fs .roles > li:nth-child(4):nth-last-child(2) { grid-column: auto; }
+  .fs .roles > li, .fs .roles > li:nth-child(1):nth-last-child(5), .fs .roles > li:nth-child(2):nth-last-child(4) { grid-column: auto; }
   .fs .roles > li:last-child:nth-child(odd), .fs .ap-grid > li:last-child:nth-child(odd),
   .fs .prompts > :last-child:nth-child(odd), .fs .gb-courses > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .fs .gb-courses > li:last-child:nth-child(3n+1):nth-child(even) { grid-column: auto; }
