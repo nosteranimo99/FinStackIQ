@@ -894,3 +894,4 @@ html:has(.dd), body:has(.dd) { background: #FAFAF7; color-scheme: light; }
 .dd .k8-guide h3 { font-size: var(--fs-14); margin-bottom: 4px; }
 .dd .k8-guide p, .dd .k8-guide li { font-size: var(--fs-14); color: var(--ink-2); }
 @media (max-width: 560px) { .dd .k8-stage { padding: 16px; } .dd .k8-nav .btn { white-space: normal; min-height: 48px; } }
+

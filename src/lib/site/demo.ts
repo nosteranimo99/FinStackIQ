@@ -6,7 +6,7 @@ export type DemoBand = "k-2" | "3-5" | "6-8" | "9-12";
 
 export const DEMO_ROLES: { id: DemoRole; label: string; who: string; what: string }[] = [
   { id: "teacher", label: "Teacher", who: "Ms. Elena Rivera", what: "Lessons, prep videos, calendar and student progress" },
-  { id: "student", label: "Student", who: "Jaylen Carter, 11th grade", what: "My Stack, Money Tools and Get Hired" },
+  { id: "student", label: "Student", who: "Jaylen Carter, 11th grade", what: "My Stack, Money Tools and the Get Hired bonus class" },
   { id: "principal", label: "Principal", who: "Dr. Angela Brooks", what: "Every class and teacher at a glance" },
   { id: "district", label: "District", who: "Marcus Lee, Bayview Unified", what: "Progress across all schools" },
   { id: "family", label: "Family", who: "The Carter family", what: "Your child’s progress, videos and family games" },
@@ -30,9 +30,8 @@ export function demoHref(as?: DemoRole, opts: { grades?: DemoBand; go?: "get-hir
 }
 
 /** Where the demo sign-in sends each role. */
-export function demoTarget(as: DemoRole, grades: DemoBand = "9-12", go?: string) {
+export function demoTarget(as: DemoRole, grades: DemoBand = "9-12") {
   if (as === "teacher") return grades === "9-12" ? "/dashboard/teacher" : `/dashboard/teacher/grades/${grades}`;
   if (as === "student" && grades !== "9-12") return `/dashboard/student/grades/${grades}`;
-  if (as === "student") return go === "get-hired" ? "/dashboard/student/get-hired" : "/dashboard/student";
   return `/dashboard/${as}`;
 }
