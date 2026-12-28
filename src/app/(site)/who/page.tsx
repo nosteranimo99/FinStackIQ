@@ -41,7 +41,7 @@ const ROLES: Role[] = [
     cta: "See the district view",
   },
   {
-    name: "Parents",
+    name: "Families",
     role: "Stay in the loop",
     sees: ["What their child is learning, K–12", "Family games: Need or want? and Scam Spotter", "Internship permission slips and updates"],
     why: "Families back every step from first lesson to first paycheck.",
