@@ -7,13 +7,14 @@ import { Logo } from "@/components/dash/ui";
 import { DEMO_BANDS, DEMO_ROLES, demoTarget, type DemoBand, type DemoRole } from "@/lib/site/demo";
 
 /** Demo sign-in: stands where the real login will go. No password; pick who you are and continue. */
-export function SignIn({ as, grades, go }: { as: DemoRole; grades: DemoBand; go: string }) {
+export function SignIn({ as, grades, go }: { as: DemoRole; grades: DemoBand | null; go: string }) {
   const router = useRouter();
   const [role, setRole] = useState<DemoRole>(as);
-  const [band, setBand] = useState<DemoBand>(grades);
+  const [band, setBand] = useState<DemoBand | null>(grades);
   const [student, setStudent] = useState(go === "get-hired" ? "get-hired" : "stack");
   const pick = DEMO_ROLES.find((r) => r.id === role)!;
-  const target = demoTarget(role, band, student === "get-hired" ? "get-hired" : undefined);
+  const needBand = role === "teacher" && !band;
+  const target = demoTarget(role, band ?? "9-12", student === "get-hired" ? "get-hired" : undefined);
 
   return (
     <div className="split signin">
@@ -30,7 +31,7 @@ export function SignIn({ as, grades, go }: { as: DemoRole; grades: DemoBand; go:
           className="auth"
           onSubmit={(e) => {
             e.preventDefault();
-            router.push(target);
+            if (!needBand) router.push(target);
           }}
         >
           <div className="stack-y" style={{ gap: 6 }}>
@@ -75,10 +76,10 @@ export function SignIn({ as, grades, go }: { as: DemoRole; grades: DemoBand; go:
 
           <div className="field">
             <span className="field__label">Signed in as</span>
-            <input className="input" readOnly value={pick.who + (role === "teacher" ? `, grades ${DEMO_BANDS.find((b) => b.id === band)!.label}` : "")} aria-label="Demo account" />
+            <input className="input" readOnly value={pick.who + (role === "teacher" && band ? `, grades ${DEMO_BANDS.find((b) => b.id === band)!.label}` : "")} aria-label="Demo account" />
           </div>
-          <button className="btn btn--primary btn--lg btn--block" type="submit">
-            Continue to the demo
+          <button className="btn btn--primary btn--lg btn--block" type="submit" disabled={needBand}>
+            {needBand ? "Pick your grades to continue" : "Continue to the demo"}
           </button>
           <p className="small muted">Real accounts with your own login are coming soon.</p>
         </form>
