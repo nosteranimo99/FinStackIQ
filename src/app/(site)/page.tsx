@@ -62,7 +62,7 @@ export default function SiteHome() {
 
         <section className="sec tint" id="states" aria-labelledby="h-states">
           <div className="wrap">
-            <p className="eye">Requirements by state</p>
+            <p className="eye">Requirements for high school by state</p>
             <h2 id="h-states">Is personal finance required where you teach?</h2>
             <p className="lead">FinStack IQ fits any state: one semester, a full year, or inside another class.</p>
             <StateFinder />
