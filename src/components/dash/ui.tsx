@@ -20,9 +20,9 @@ export function Logo({ href }: { href: string }) {
   );
 }
 
-/** The four-sided "View as" switcher: teacher, student, principal and district. */
-export function RoleSwitcher({ role }: { role: "teacher" | "student" | "principal" | "district" }) {
-  const roles = ["teacher", "student", "principal", "district"] as const;
+/** The five-sided "View as" switcher: teacher, student, principal, district and family. */
+export function RoleSwitcher({ role }: { role: "teacher" | "student" | "principal" | "district" | "family" }) {
+  const roles = ["teacher", "student", "principal", "district", "family"] as const;
   return (
     <nav className="role-switcher" aria-label="Switch role">
       <span className="role-switcher__label">View as</span>

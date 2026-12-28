@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { demoHref } from "@/lib/site/demo";
 
 export function SiteHeader() {
   return (
@@ -18,7 +19,7 @@ export function SiteHeader() {
           <a className="btn ghost sm req" href="mailto:info@finstackiq.com?subject=FinStack%20IQ%20access">
             Request access
           </a>
-          <Link className="btn sm" href="/dashboard/teacher">
+          <Link className="btn sm" href={demoHref()}>
             Check out our demo
           </Link>
         </div>

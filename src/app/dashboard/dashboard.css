@@ -770,3 +770,31 @@ html:has(.dd), body:has(.dd) { background: #FAFAF7; color-scheme: light; }
 
 /* Principal and district views */
 .dd .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-6); }
+
+/* Demo sign-in, K–8 grade bands and family view */
+.dd .signin fieldset { border: 0; padding: 0; margin: 0; }
+.dd .signin .option-card .small { display: block; margin-top: 2px; }
+.dd .signin .segmented { align-self: flex-start; }
+.dd .clip { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; display: flex; flex-direction: column; }
+.dd .clip video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0E1116; }
+.dd .clip figcaption { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 14px; font-size: var(--fs-14); }
+.dd .clip figcaption > span:first-child { display: flex; flex-direction: column; gap: 4px; }
+.dd .clip-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.dd .clip-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+.dd .even3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dd .mz-q { font-weight: 600; font-size: var(--fs-16); }
+.dd .mz-opts { display: grid; gap: 8px; }
+@media (max-width: 1100px) { .dd .clip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .dd .clip-pair, .dd .clip-grid, .dd .even3 { grid-template-columns: 1fr; }
+}
+/* Five roles in the View as switcher: let it scroll instead of pushing the bar wider */
+.dd .role-switcher { min-width: 0; flex-shrink: 1; overflow-x: auto; scrollbar-width: none; }
+.dd .role-switcher::-webkit-scrollbar { display: none; }
+.dd .topbar, .dd .topnav { min-width: 0; }
+.dd .topbar > *, .dd .topnav > * { min-width: 0; }
+@media (max-width: 1000px) { .dd .topbar .btn--quiet, .dd .topnav > .btn--quiet { display: none; } }
+@media (max-width: 760px) { .dd .topbar__search { display: none; } }
+@media (max-width: 520px) { .dd .topnav > .avatar { display: none; } }
+.dd .topnav .role-switcher, .dd .topbar .role-switcher { flex: 0 1 auto; min-width: 0; }
+@media (max-width: 520px) { .dd .tag { white-space: normal; height: auto; min-height: 26px; padding: 4px 10px; } }

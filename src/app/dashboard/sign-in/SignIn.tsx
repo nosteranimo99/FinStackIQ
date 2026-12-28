@@ -1,0 +1,88 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { Logo } from "@/components/dash/ui";
+import { DEMO_BANDS, DEMO_ROLES, demoTarget, type DemoBand, type DemoRole } from "@/lib/site/demo";
+
+/** Demo sign-in: stands where the real login will go. No password; pick who you are and continue. */
+export function SignIn({ as, grades, go }: { as: DemoRole; grades: DemoBand; go: string }) {
+  const router = useRouter();
+  const [role, setRole] = useState<DemoRole>(as);
+  const [band, setBand] = useState<DemoBand>(grades);
+  const [student, setStudent] = useState(go === "get-hired" ? "get-hired" : "stack");
+  const pick = DEMO_ROLES.find((r) => r.id === role)!;
+  const target = demoTarget(role, band, student === "get-hired" ? "get-hired" : undefined);
+
+  return (
+    <div className="split signin">
+      <aside className="split__panel">
+        <Logo href="/" />
+        <p className="split__line">Every student, financially intelligent.</p>
+        <p className="muted small">
+          One app for teachers, students, principals, districts and families.{" "}
+          <Link href="/">Back to the website</Link>
+        </p>
+      </aside>
+      <div className="split__form">
+        <form
+          className="auth"
+          onSubmit={(e) => {
+            e.preventDefault();
+            router.push(target);
+          }}
+        >
+          <div className="stack-y" style={{ gap: 6 }}>
+            <span className="eyebrow">Demo account · no password needed</span>
+            <h1>Sign in to FinStack IQ</h1>
+          </div>
+
+          <fieldset className="stack-y signin__roles" style={{ gap: 8 }}>
+            <legend className="field__label">I’m a</legend>
+            {DEMO_ROLES.map((r) => (
+              <label key={r.id} className="option-card">
+                <input type="radio" name="role" value={r.id} checked={role === r.id} onChange={() => setRole(r.id)} />
+                <span>
+                  <strong>{r.label}</strong>
+                  <span className="small muted">{r.what}</span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+
+          {role === "teacher" && (
+            <div className="stack-y" style={{ gap: 8 }}>
+              <span className="field__label" id="gb-l">Grades I teach</span>
+              <div className="segmented" role="group" aria-labelledby="gb-l">
+                {DEMO_BANDS.map((b) => (
+                  <button key={b.id} type="button" aria-pressed={band === b.id} onClick={() => setBand(b.id)}>
+                    {b.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          {role === "student" && (
+            <div className="stack-y" style={{ gap: 8 }}>
+              <span className="field__label" id="st-l">Open</span>
+              <div className="segmented" role="group" aria-labelledby="st-l">
+                <button type="button" aria-pressed={student === "stack"} onClick={() => setStudent("stack")}>My Stack</button>
+                <button type="button" aria-pressed={student === "get-hired"} onClick={() => setStudent("get-hired")}>Get Hired</button>
+              </div>
+            </div>
+          )}
+
+          <div className="field">
+            <span className="field__label">Signed in as</span>
+            <input className="input" readOnly value={pick.who + (role === "teacher" ? `, grades ${DEMO_BANDS.find((b) => b.id === band)!.label}` : "")} aria-label="Demo account" />
+          </div>
+          <button className="btn btn--primary btn--lg btn--block" type="submit">
+            Continue to the demo
+          </button>
+          <p className="small muted">Real accounts with your own login are coming soon.</p>
+        </form>
+      </div>
+    </div>
+  );
+}

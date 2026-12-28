@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import { demoHref } from "@/lib/site/demo";
 import Link from "next/link";
 import { GET_HIRED } from "@/lib/site/grades";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
-import { VideoCard } from "../Bits";
 
 export const metadata: Metadata = { title: "Get Hired · FinStack IQ" };
 
@@ -23,7 +23,7 @@ export default function GetHired() {
           <h1 id="h-gh">Get Hired: <span className="gt">land your first job.</span></h1>
           <p className="sub">A self-paced course that takes students from résumé to job offer to first paycheck, no teacher needed.</p>
           <div className="row">
-            <Link className="btn lg" href="/dashboard/student">Try it as a student</Link>
+            <Link className="btn lg" href={demoHref("student", { go: "get-hired" })}>Try it as a student</Link>
             <Link className="btn ghost lg" href="/paid-internships">See paid internships</Link>
           </div>
           <ul className="stats" aria-label="At a glance">
@@ -43,10 +43,10 @@ export default function GetHired() {
 
         <section className="wrap sec-tight" aria-labelledby="h-u">
           <p className="eye">The course</p>
-          <h2 id="h-u">Eight units, each with a short video</h2>
+          <h2 id="h-u">Eight short units</h2>
           <ol className="units">
-            {GET_HIRED.map(([t, v]) => (
-              <li key={t}><b>{t}</b><VideoCard v={v} /></li>
+            {GET_HIRED.map(([t]) => (
+              <li key={t} className="card"><b>{t}</b></li>
             ))}
           </ol>
         </section>
