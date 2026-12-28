@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Clip } from "@/components/dash/BandParts";
+import { K8Plan } from "@/components/dash/K8Plan";
 import { K8LessonPlayer } from "@/components/dash/K8Lesson";
 import { k8Band } from "@/lib/site/k8";
 import { K8_LESSONS, k8Lesson } from "@/lib/site/k8lessons";
@@ -34,10 +35,8 @@ export default async function Page({ params }: PageProps<"/dashboard/teacher/gra
 
       <div className="grid-2">
         <section className="card" aria-labelledby="lp-h">
-          <div className="card__head"><h2 id="lp-h">Lesson plan</h2><span className="tag">{l.mins}</span></div>
-          <ul className="list list--padded">
-            {g.time.map(([t, what]) => <li key={what} style={{ alignItems: "flex-start" }}><b className="num" style={{ width: 52, flex: "none" }}>{t}</b><span>{what}</span></li>)}
-          </ul>
+          <div className="card__head"><h2 id="lp-h">Lesson plan</h2><span className="tag">Planned for {l.mins}</span></div>
+          <K8Plan time={g.time} mins={parseInt(l.mins, 10)} />
         </section>
         <section className="card" aria-labelledby="tg-h">
           <div className="card__head"><h2 id="tg-h">Teacher guide</h2></div>

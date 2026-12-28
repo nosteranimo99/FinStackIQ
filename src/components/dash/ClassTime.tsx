@@ -6,7 +6,7 @@ import { VideoPlayer } from "@/components/dash/ui";
 import { PROMPTS, SIM_NAME, VIDEOS, lessonById } from "@/lib/dash/content";
 
 const KEY = "finstackiq:classtime:v1";
-const PERIOD = 60;
+const PERIODS = [45, 60, 75, 90];
 const BLUE = "#2563EB";
 const GREEN = "#10B981";
 
@@ -44,11 +44,14 @@ function load(): Record<string, number> {
 export function ClassTime({ lessonId }: { lessonId: string }) {
   const l = lessonById(lessonId)!;
   const [pct, setPct] = useState(50);
+  const [PERIOD, setPeriod] = useState(60);
   const [open, setOpen] = useState<[Part, string, number] | null>(null);
   useEffect(() => {
     const v = load()[lessonId];
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read the saved split after hydration
     if (v != null) setPct(v);
+    const per = load()[`${lessonId}:period`];
+    if (per) setPeriod(per);
   }, [lessonId]);
   useEffect(() => {
     if (!open) return;
@@ -60,6 +63,12 @@ export function ClassTime({ lessonId }: { lessonId: string }) {
     setPct(v);
     try {
       localStorage.setItem(KEY, JSON.stringify({ ...load(), [lessonId]: v }));
+    } catch {}
+  };
+  const period = (v: number) => {
+    setPeriod(v);
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ ...load(), [`${lessonId}:period`]: v }));
     } catch {}
   };
   const t = Math.round((PERIOD * pct) / 100);
@@ -173,9 +182,15 @@ export function ClassTime({ lessonId }: { lessonId: string }) {
 
   return (
     <div className="ct stack-y" style={{ gap: 12 }}>
-      <div className="row" style={{ justifyContent: "space-between" }}>
+      <div className="row" style={{ justifyContent: "space-between", flexWrap: "wrap" }}>
         <strong>Class time: you decide</strong>
-        <span className="small muted">{PERIOD} min class</span>
+        <div className="segmented" role="group" aria-label="Class length in minutes">
+          {PERIODS.map((v) => (
+            <button key={v} type="button" aria-pressed={PERIOD === v} onClick={() => period(v)}>
+              {v} min
+            </button>
+          ))}
+        </div>
       </div>
       <input
         type="range"
