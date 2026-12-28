@@ -229,3 +229,34 @@
 .fs .role-why { margin: 0; font-size: 14.5px; color: var(--ink-2); }
 .fs .role .btn { align-self: flex-start; margin-top: auto; }
 .fs .role-head .tag { font-size: 12px; font-weight: 700; color: var(--blue-ink); background: var(--tint-blue); padding: 3px 10px; border-radius: 999px; }
+
+/* All grades, videos, games */
+.fs .bands4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.fs .bands4 .go, .fs .pick-card .go { margin-top: 8px; color: var(--blue-ink); font-weight: 700; font-size: 14.5px; }
+.fs .c-35 { --c: #14A89A; } .fs .c-68 { --c: #1F86C9; }
+.fs .vids { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.fs .vid { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.fs .vid video { display: block; width: 100%; aspect-ratio: 16/9; background: #0E1116; }
+.fs .vid figcaption { display: flex; justify-content: space-between; gap: 10px; padding: 12px 14px; font-size: 14.5px; }
+.fs .open2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fs .open2 .card { border-top: 4px solid var(--c); }
+.fs .open2 .card b { font-size: 18px; display: block; }
+.fs .topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; counter-reset: t; }
+.fs .topics li { padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); display: grid; gap: 2px; }
+.fs .topics li b::before { counter-increment: t; content: counter(t) ". "; color: var(--c); }
+.fs .stackf { border-left: 4px solid var(--green); }
+.fs .q0 { font-size: 17px; font-weight: 600; margin: 8px 0 12px; }
+.fs .mz-opts { display: grid; gap: 8px; }
+.fs .mz-opts button { text-align: left; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--paper); font: 600 15px var(--font); color: var(--ink); cursor: pointer; }
+.fs .mz-opts button[aria-pressed="true"] { border-color: var(--green); background: var(--tint-green); }
+.fs .mz-coach { margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--tint-blue); font-size: 15px; }
+.fs .prompts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.fs .prompts .card .eye { margin-bottom: 6px; }
+.fs .fg-big { font-size: 32px; font-weight: 800; margin: 8px 0; }
+.fs .fgame .row { margin-top: 4px; }
+.fs .units { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; counter-reset: u; }
+.fs .units li > b { display: block; margin-bottom: 8px; }
+.fs .units li > b::before { counter-increment: u; content: "Unit " counter(u) ": "; color: var(--green-ink); }
+@media (max-width: 1000px) { .fs .bands4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fs .topics, .fs .prompts { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .fs .bands4, .fs .open2, .fs .topics, .fs .prompts { grid-template-columns: 1fr; } }
+.fs h2 + .bands4, .fs h2 + .open2, .fs h2 + .topics, .fs h2 + .prompts, .fs h2 + .vids, .fs h2 + .units, .fs h2 + .duo { margin-top: 18px; }

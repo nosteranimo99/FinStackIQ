@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SiteHeader } from "./SiteHeader";
 import { StateFinder } from "./StateFinder";
-import { GradeBands } from "./GradeBands";
+import { BandCards } from "./Bits";
 import { SiteFooter } from "./SiteFooter";
 
 const APP: [string, string, string, string[]][] = [
@@ -29,16 +29,16 @@ export default function SiteHome() {
             </Link>
           </div>
           <ul className="stats" aria-label="At a glance">
-            <li><b>13</b> courses</li>
-            <li><b>80</b> class days</li>
-            <li><b>1</b> semester</li>
+            <li><b>K–12</b> every grade</li>
+            <li><b>4</b> grade bands</li>
+            <li><b>13</b> high school courses</li>
           </ul>
         </section>
 
         <section className="sec wrap" id="grades" aria-labelledby="h-grades">
-          <h2 id="h-grades" className="sr">Grades 9–12</h2>
-          <GradeBands />
-          <p className="more"><Link href="/grades">See all grades →</Link></p>
+          <p className="eye">Grades</p>
+          <h2 id="h-grades">Lessons for every teacher, K–12</h2>
+          <BandCards />
         </section>
 
         <section className="sec wrap" id="app" aria-labelledby="h-app">
@@ -71,15 +71,20 @@ export default function SiteHome() {
         </section>
 
         <section className="sec wrap" id="get-hired" aria-labelledby="h-job">
-          <div className="job card">
-            <div>
-              <p className="eye">Get Hired · free · 11th and 12th graders</p>
-              <h2 id="h-job">From résumé to first paycheck</h2>
-              <p className="muted">Where the course meets real life: students put the money skills they learned in class to work at a paid internship and manage their first real paycheck. Summer 2027 pilot in San Francisco and Oakland.</p>
+          <p className="eye">For 11th and 12th graders</p>
+          <h2 id="h-job">From résumé to first paycheck</h2>
+          <p className="lead">Where the course meets real life: students put the money skills they learned in class to work.</p>
+          <div className="duo">
+            <div className="card">
+              <h3>Get Hired</h3>
+              <p className="muted">A free, self-paced course: résumé, LinkedIn, finding real jobs and interviews. Eight short units with videos.</p>
+              <Link className="btn ghost sm" href="/get-hired">See Get Hired</Link>
             </div>
-            <Link className="btn" href="/level-up">
-              Start Get Hired
-            </Link>
+            <div className="card">
+              <h3>Paid internships</h3>
+              <p className="muted">Real paid jobs with partner companies, and a first real paycheck to manage. Summer 2027 pilot in San Francisco and Oakland.</p>
+              <Link className="btn ghost sm" href="/paid-internships">See paid internships</Link>
+            </div>
           </div>
         </section>
 
