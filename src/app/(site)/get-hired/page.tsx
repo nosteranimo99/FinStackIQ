@@ -19,7 +19,7 @@ export default function GetHired() {
       <SiteHeader />
       <main id="main">
         <section className="hero sm wrap" aria-labelledby="h-gh">
-          <p className="eye">Get Hired · free · 11th and 12th graders</p>
+          <p className="eye">Get Hired · 11th and 12th graders</p>
           <h1 id="h-gh">Get Hired: <span className="gt">land your first job.</span></h1>
           <p className="sub">A self-paced course that takes students from résumé to job offer to first paycheck, no teacher needed.</p>
           <div className="row">

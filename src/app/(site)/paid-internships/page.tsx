@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Paid internships · FinStack IQ" };
 const MAIL = "mailto:info@finstackiq.com?subject=FinStack%20IQ%20internships";
 
 const STEPS: [string, string][] = [
-  ["Get ready", "Finish the free Get Hired course."],
+  ["Get ready", "Finish the Get Hired course."],
   ["Get matched", "Apply to local employers on the job board."],
   ["Get paid", "Work a real job and earn a paycheck."],
 ];

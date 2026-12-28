@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { demoHref } from "@/lib/site/demo";
+import { DEMO_BANDS, demoHref } from "@/lib/site/demo";
+import { BandCards } from "../Bits";
 import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
@@ -78,10 +79,27 @@ export default function WhoPage() {
                   ))}
                 </ul>
                 <p className="role-why"><b>Why it matters:</b> {r.why}</p>
-                <Link className="btn ghost sm" href={r.href}>{r.cta}</Link>
+                {r.name === "Teachers" ? (
+                  <div className="role-bands">
+                    <span className="muted">See the teacher view for grades</span>
+                    <div className="row">
+                      {DEMO_BANDS.map((b) => (
+                        <Link key={b.id} className="btn ghost sm" href={demoHref("teacher", { grades: b.id })}>{b.label}</Link>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <Link className="btn ghost sm" href={r.href}>{r.cta}</Link>
+                )}
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="wrap sec-tight" id="grades" aria-labelledby="h-grades">
+          <p className="eye">Grades</p>
+          <h2 id="h-grades">Lessons for every teacher, K–12</h2>
+          <BandCards />
         </section>
 
         <section className="cta wrap" aria-labelledby="h-cta">
