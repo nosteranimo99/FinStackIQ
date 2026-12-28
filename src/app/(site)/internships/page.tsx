@@ -10,7 +10,7 @@ import { PARTNER_MAIL as MAIL } from "@/lib/site/contact";
 const STEPS: [string, string][] = [
   ["Get ready", "Finish the Get Hired course."],
   ["Get matched", "Apply to local employers on the job board."],
-  ["Get paid", "Work a real job and earn a paycheck."],
+  ["Get paid", "Work an internship and earn a paycheck."],
 ];
 
 export default function Internships() {
@@ -23,7 +23,7 @@ export default function Internships() {
           <h1 id="h-lu">
             Internships with <span className="gt">real companies.</span>
           </h1>
-          <p className="sub">We partner with local companies so juniors and seniors can put what they learned in class to work at real jobs, and manage their first paycheck.</p>
+          <p className="sub">We partner with local companies so juniors and seniors can put what they learned in class to work at internships, and manage their first paycheck.</p>
           <div className="row">
             <a className="btn lg" href={MAIL}>Get in touch</a>
           </div>
