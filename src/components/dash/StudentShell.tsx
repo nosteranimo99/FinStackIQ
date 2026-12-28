@@ -5,13 +5,14 @@ import { usePathname } from "next/navigation";
 import { STUDENT_ME } from "@/lib/dash/content";
 import { useDashReady } from "@/lib/dash/store";
 import { Icon } from "./Icon";
-import { BackToSite } from "./BackToSite";
-import { Logo, RoleSwitcher } from "./ui";
+import { BackToSite, SignOut } from "./BackToSite";
+import { Logo } from "./ui";
 
 const TABS = [
   { href: "/dashboard/student", label: "Today", icon: "today", exact: true },
   { href: "/dashboard/student/stack", label: "My Stack", icon: "course" },
   { href: "/dashboard/student/tools", label: "Money Tools", icon: "calc" },
+  { href: "/dashboard/student/get-hired", label: "Get Hired", icon: "briefcase" },
   { href: "/dashboard/student/me", label: "Me", icon: "me" },
 ];
 
@@ -34,7 +35,7 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
       <header className="topnav">
         <Logo href="/dashboard/student" />
         {tabs("top-tabs")}
-        <RoleSwitcher role="student" />
+        <SignOut />
         <BackToSite />
         <span className="avatar" aria-label={`Signed in as ${STUDENT_ME.name}`}>
           {STUDENT_ME.initials}

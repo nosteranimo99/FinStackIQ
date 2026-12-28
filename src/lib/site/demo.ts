@@ -9,7 +9,7 @@ export const DEMO_ROLES: { id: DemoRole; label: string; who: string; what: strin
   { id: "student", label: "Student", who: "Jaylen Carter, 11th grade", what: "My Stack, Money Tools and Get Hired" },
   { id: "principal", label: "Principal", who: "Dr. Angela Brooks", what: "Every class and teacher at a glance" },
   { id: "district", label: "District", who: "Marcus Lee, Bayview Unified", what: "Progress across all schools" },
-  { id: "family", label: "Family", who: "The Carter family", what: "Your kids’ progress, videos and family games" },
+  { id: "family", label: "Family", who: "The Carter family", what: "Your child’s progress, videos and family games" },
 ];
 
 export const DEMO_BANDS: { id: DemoBand; label: string }[] = [

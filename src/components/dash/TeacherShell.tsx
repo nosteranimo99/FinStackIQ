@@ -6,8 +6,8 @@ import { CLASSES, ROSTER, TEACHER } from "@/lib/dash/content";
 import { BANDS } from "@/lib/site/grades";
 import { useDash, useDashReady } from "@/lib/dash/store";
 import { Icon } from "./Icon";
-import { BackToSite } from "./BackToSite";
-import { Logo, RoleSwitcher } from "./ui";
+import { BackToSite, SignOut } from "./BackToSite";
+import { Logo } from "./ui";
 
 const NAV = [
   { href: "/dashboard/teacher", label: "Today", icon: "today", exact: true },
@@ -18,7 +18,70 @@ const NAV = [
   { href: "/dashboard/teacher/resources", label: "Prep videos & materials", icon: "folder" },
 ];
 
+const K8_SCHOOL: Record<string, string> = { "k-2": "Bayview Elementary School", "3-5": "Bayview Elementary School", "6-8": "Bayview Middle School" };
+
+/** A K–8 teacher account: only that teacher's grade band, nothing else. */
+function BandShell({ band, children }: { band: string; children: React.ReactNode }) {
+  const b = BANDS.find((x) => x.slug === band)!;
+  const home = `/dashboard/teacher/grades/${band}`;
+  const NAVB = [
+    { href: `${home}#open-h`, label: "Lessons", icon: "today" },
+    { href: `${home}#yr-h`, label: "The full year", icon: "course" },
+    { href: `${home}#pr-h`, label: "Ask the class", icon: "users" },
+  ];
+  return (
+    <div className="app">
+      <aside className="sidebar" aria-label="Teacher navigation">
+        <div className="sidebar__logo">
+          <Logo href={home} />
+        </div>
+        <div className="class-switcher">
+          <span className="class-switcher__label">
+            <small>My classes</small>
+            <span>Grades {b.label} · Money lessons</span>
+          </span>
+        </div>
+        <nav className="side-nav" aria-label="Main">
+          {NAVB.map((n) => (
+            <a key={n.href} href={n.href}>
+              <Icon name={n.icon} />
+              {n.label}
+            </a>
+          ))}
+        </nav>
+        <div className="sidebar__foot">
+          <span className="avatar">{TEACHER.initials}</span>
+          <div>
+            <strong>{TEACHER.name}</strong>
+            <span className="muted">{K8_SCHOOL[band]}</span>
+          </div>
+        </div>
+      </aside>
+      <div className="app-main">
+        <header className="topbar">
+          <span className="topbar__title">Grades {b.label} teacher</span>
+          <SignOut />
+          <BackToSite />
+          <span className="avatar" aria-label={`Signed in as ${TEACHER.name}`}>
+            {TEACHER.initials}
+          </span>
+        </header>
+        <main className="page" id="main">
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+}
+
 export function TeacherShell({ children }: { children: React.ReactNode }) {
+  const path = usePathname();
+  const band = path.match(/^\/dashboard\/teacher\/grades\/(k-2|3-5|6-8)/)?.[1];
+  if (band) return <BandShell band={band}>{children}</BandShell>;
+  return <TeacherShell912>{children}</TeacherShell912>;
+}
+
+function TeacherShell912({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const ready = useDashReady();
   const classId = useDash((s) => s.classId);
@@ -66,13 +129,6 @@ export function TeacherShell({ children }: { children: React.ReactNode }) {
               {n.label}
             </Link>
           ))}
-          <span className="side-nav__label">Other grades</span>
-          {BANDS.filter((b) => b.slug !== "9-12").map((b) => (
-            <Link key={b.slug} href={`/dashboard/teacher/grades/${b.slug}`} aria-current={active(`/dashboard/teacher/grades/${b.slug}`) ? "page" : undefined}>
-              <Icon name="course" />
-              Grades {b.label}
-            </Link>
-          ))}
           <span className="side-nav__label">Bonus class</span>
           <Link href="/dashboard/teacher/get-hired" aria-current={active("/dashboard/teacher/get-hired") ? "page" : undefined}>
             <Icon name="briefcase" />
@@ -94,7 +150,7 @@ export function TeacherShell({ children }: { children: React.ReactNode }) {
             <Icon name="search" />
             <input className="input" type="search" placeholder="Search lessons, students, resources" />
           </label>
-          <RoleSwitcher role="teacher" />
+          <SignOut />
           <BackToSite />
           <span className="avatar" aria-label={`Signed in as ${TEACHER.name}`}>
             {TEACHER.initials}

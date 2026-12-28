@@ -8,3 +8,12 @@ export function BackToSite() {
     </Link>
   );
 }
+
+/** Signs out of the demo account: back to the demo sign-in page to pick another role. */
+export function SignOut() {
+  return (
+    <Link className="btn btn--secondary btn--sm signout" href="/dashboard/sign-in">
+      Sign out
+    </Link>
+  );
+}
