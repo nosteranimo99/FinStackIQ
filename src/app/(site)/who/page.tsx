@@ -43,10 +43,10 @@ const ROLES: Role[] = [
   {
     name: "Parents",
     role: "Stay in the loop",
-    sees: ["Get Hired progress and permission slip", "Work schedule and updates", "Their student’s next steps"],
+    sees: ["What their child is learning, K–12", "Family games: Need or want? and Scam Spotter", "Internship permission slips and updates"],
     why: "Families back every step from first lesson to first paycheck.",
-    href: "/level-up",
-    cta: "See Get Hired",
+    href: "/families",
+    cta: "See the family page",
   },
 ];
 
