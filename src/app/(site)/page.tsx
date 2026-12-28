@@ -22,19 +22,16 @@ export default function SiteHome() {
         <section className="hero wrap" aria-labelledby="h-hero">
           <p className="eye">Financial literacy</p>
           <h1 id="h-hero">
-            Every student, <span className="gt">financially intelligent.</span>
+            <span style={{ display: "block" }}>Every classroom.</span>
+            <span style={{ display: "block" }}>Every student.</span>
+            <span className="gt">Financially intelligent.</span>
           </h1>
-          <p className="sub">The personal finance course for students, ready to teach, with results you can see.</p>
+          <p className="sub">Teachers lead every K–12 lesson, 30 to 90 minutes. Level Up bonus courses are done by students on their own. Students practice what they learned. FinStack IQ measures the results, school by school.</p>
           <div className="row">
             <Link className="btn lg" href={demoHref()}>
               Check out our demo
             </Link>
           </div>
-          <ul className="stats" aria-label="At a glance">
-            <li><b>K–12</b> every grade</li>
-            <li><b>4</b> grade bands</li>
-            <li><b>13</b> high school courses</li>
-          </ul>
         </section>
 
         <section className="sec wrap" id="grades" aria-labelledby="h-grades">
