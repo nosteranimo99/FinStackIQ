@@ -895,3 +895,5 @@ html:has(.dd), body:has(.dd) { background: #FAFAF7; color-scheme: light; }
 .dd .k8-guide p, .dd .k8-guide li { font-size: var(--fs-14); color: var(--ink-2); }
 @media (max-width: 560px) { .dd .k8-stage { padding: 16px; } .dd .k8-nav .btn { white-space: normal; min-height: 48px; } }
 
+.dd .split__line { max-width: 14ch; } .dd .split__line span { display: block; }
+.dd .split__line .split__grad { width: fit-content; background: linear-gradient(90deg, #10B981, #2563EB); -webkit-background-clip: text; background-clip: text; color: transparent; }
