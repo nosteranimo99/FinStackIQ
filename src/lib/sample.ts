@@ -178,5 +178,5 @@ export const ROADMAP: { when: string; what: string; done: boolean; href?: string
   { when: "Spring 2027", what: "District licenses.", done: false },
   { when: "Before 2027–28", what: "Money Muvz, the game.", done: false },
   { when: "2027–28", what: "California schools offer the course.", done: false },
-  { when: "Summer 2027 and beyond", what: "FinStack IQ Plus paid internships.", done: false, href: "/internships" },
+  { when: "Summer 2027 and beyond", what: "FinStack IQ Plus internships.", done: false, href: "/internships" },
 ];

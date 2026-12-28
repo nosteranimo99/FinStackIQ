@@ -24,7 +24,7 @@ export default function GetHired() {
           <p className="sub">A self-paced course that takes students from résumé to job offer to first paycheck.</p>
           <div className="row">
             <Link className="btn lg" href={demoHref("student", { go: "get-hired" })}>Try it as a student</Link>
-            <Link className="btn ghost lg" href="/paid-internships">See paid internships</Link>
+            <Link className="btn ghost lg" href="/internships">See internships</Link>
           </div>
           <ul className="stats" aria-label="At a glance">
             <li><b>8</b> short units</li>
@@ -56,9 +56,9 @@ export default function GetHired() {
             <div>
               <p className="eye">Next step</p>
               <h2>Ready for a real paycheck?</h2>
-              <p className="muted">Students who finish Get Hired can apply for paid internships with our partner companies.</p>
+              <p className="muted">Students who finish Get Hired can apply for internships with our partner companies.</p>
             </div>
-            <Link className="btn" href="/paid-internships">See paid internships</Link>
+            <Link className="btn" href="/internships">See internships</Link>
           </div>
         </section>
       </main>

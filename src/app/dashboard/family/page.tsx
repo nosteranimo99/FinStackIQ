@@ -72,12 +72,12 @@ export default function FamilyPage() {
         ))}
         <section className="card" aria-labelledby="ps-h">
           <div className="card__head">
-            <h2 id="ps-h">Paid internship</h2>
+            <h2 id="ps-h">Internship</h2>
             <StatusPill kind="info">Summer 2027</StatusPill>
           </div>
           <div className="card__body stack-y" style={{ gap: 10 }}>
-            <p>When {STUDENT_ME.first} applies for a paid internship, you’ll sign the permission slip here and get every schedule update.</p>
-            <Link className="btn btn--secondary btn--sm" style={{ alignSelf: "flex-start" }} href="/paid-internships">
+            <p>When {STUDENT_ME.first} applies for an internship, you’ll sign the permission slip here and get every schedule update.</p>
+            <Link className="btn btn--secondary btn--sm" style={{ alignSelf: "flex-start" }} href="/internships">
               How internships work
             </Link>
           </div>

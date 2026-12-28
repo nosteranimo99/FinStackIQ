@@ -83,9 +83,9 @@ export default function SiteHome() {
               <Link className="btn ghost sm" href="/get-hired">See Get Hired</Link>
             </div>
             <div className="card">
-              <h3>Paid internships</h3>
-              <p className="muted">Real paid jobs with partner companies, and a first real paycheck to manage. Summer 2027 pilot in San Francisco and Oakland.</p>
-              <Link className="btn ghost sm" href="/paid-internships">See paid internships</Link>
+              <h3>Internships</h3>
+              <p className="muted">Real jobs with partner companies, and a first real paycheck to manage. Summer 2027 pilot in San Francisco and Oakland.</p>
+              <Link className="btn ghost sm" href="/internships">See internships</Link>
             </div>
           </div>
         </section>
