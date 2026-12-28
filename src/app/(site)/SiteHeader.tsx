@@ -13,7 +13,7 @@ export function SiteHeader() {
           <Link href="/about">About</Link>
           <Link href="/who">Who it’s for</Link>
           <Link href="/get-hired">Get Hired</Link>
-          <Link href="/paid-internships">Internships</Link>
+          <Link href="/internships">Internships</Link>
         </nav>
         <div className="acts">
           <a className="btn ghost sm req" href={ACCESS_MAIL}>

@@ -185,7 +185,7 @@ ol.log{margin:0;padding-left:20px;font-size:14px;max-height:240px;overflow-y:aut
   <div class="brand">
     <div>
       <h1>FinStack IQ internships</h1>
-      <p>Paid internships for high school juniors and seniors in San Francisco and Oakland, California.</p>
+      <p>Internships for high school juniors and seniors in San Francisco and Oakland, California.</p>
     </div>
     <div class="ctl">
       <label for="term">Term</label>
@@ -920,7 +920,7 @@ function renderStudent(){
    <ul class="badges">${PERKS.map(p=>{const on=n>=p[0];return `<li class="${on?"on":""}"><span class="bdot">${on?"✓":p[0]}</span><span><strong>${esc(p[1])}</strong> ${on?'<span class="ok">Unlocked</span>':`<span class="meta">at ${p[0]} badges · ${p[0]-n} to go</span>`}<br><span class="meta">${esc(p[2])}</span>${on&&p[1]==="Certificate"?'<br><button class="qbtn" id="certOpen">View my certificate</button>':""}</span></li>`}).join("")}</ul></div>`})()}
   <div class="panel"><h3>Getting to work</h3><p style="margin:0 0 6px;font-size:15px">${SCHOOLS[M.school].city==="Oakland"?"Use a Youth Clipper card for youth discounts on AC Transit and BART.":"Muni is free for you with Free Muni for Youth. Use your Clipper card."}</p><p class="meta" style="margin:0">Coming soon: ride credits for scheduled workdays when transit takes too long or runs late. FinStack IQ is applying for donated credits from Uber and Lyft community programs. Credits will only work for rides between home and work, and you'll never pay for them.</p></div>
   <div class="panel" style="border-color:var(--em)"><h3>Invite a friend to the job board</h3>
-   <p style="margin:0 0 8px;font-size:15px">Know someone in high school who's at least 16 and wants a paid internship? Share your invite. When they sign up with their school email, get verified and finish the 6-hour prep course, they unlock the job board and can apply for jobs too.</p>
+   <p style="margin:0 0 8px;font-size:15px">Know someone in high school who's at least 16 and wants an internship? Share your invite. When they sign up with their school email, get verified and finish the 6-hour prep course, they unlock the job board and can apply for jobs too.</p>
    <p style="margin:0 0 8px">Your invite code: <strong style="font-size:18px;letter-spacing:.04em">${REFCODE}</strong></p>
    <div class="row l"><button class="btn sm" id="frShare">Copy an invite to send a friend</button><button class="btn sm ghost" id="frPreview">See what your friend sees</button><button class="btn sm ghost" id="frRules">How it works</button></div><p class="meta" id="frShareMsg" style="margin:6px 0 0"></p>
    <ul class="alerts" style="margin-top:10px">${FREFS.filter(r=>r.by===0).map(r=>`<li class="${r.step===4?"okk":""}"><span><strong>${esc(r.friend)}</strong> · ${esc(SCHOOLS[r.school].name)}<br><span class="${r.step===4?"ok":"meta"}">${r.step===4?"Unlocked the job board on "+esc(r.date):"Next: "+esc(FSTEPS[r.step+1].toLowerCase())+(r.step===2&&r.mod?` (on module ${r.mod} of 6)`:"")}</span></span></li>`).join("")}</ul>
@@ -972,7 +972,7 @@ $("studentSide").addEventListener("click",e=>{const t=e.target,id=t.id;
   if(id==="repOpen"){openD({kind:"report",who:"Maya T."});return}
   if(id==="frRules"){openD({kind:"frrules"});return}
   if(id==="frPreview"){openD({kind:"signup"});return}
-  if(id==="frShare"){const t=`Want a paid internship? Take FinStack IQ's 6-hour internship prep course. Sign up at finstackiq.com with your school email and my code ${REFCODE}. You need to be in high school and at least 16, and a parent has to sign a permission slip. Then you can apply for paid internships on the job board.`;const m=$("frShareMsg");try{navigator.clipboard.writeText(t).then(()=>{m.textContent="Copied. Send it to your friend yourself."},()=>{m.textContent=t})}catch(err){m.textContent=t}return}
+  if(id==="frShare"){const t=`Want an internship? Take FinStack IQ's 6-hour internship prep course. Sign up at finstackiq.com with your school email and my code ${REFCODE}. You need to be in high school and at least 16, and a parent has to sign a permission slip. Then you can apply for internships on the job board.`;const m=$("frShareMsg");try{navigator.clipboard.writeText(t).then(()=>{m.textContent="Copied. Send it to your friend yourself."},()=>{m.textContent=t})}catch(err){m.textContent=t}return}
   if(id==="skRe"){openD({kind:"skill",i:0,ans:[]});return}
   if(id==="skTop"){S.topOnly=true;S.savedOnly=false;S.role=-1;render();return}
   if(id==="slipOpen"){openD({kind:"slip"});return}

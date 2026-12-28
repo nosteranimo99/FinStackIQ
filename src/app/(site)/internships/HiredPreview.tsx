@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-// A trimmed preview of the FinStack IQ paid internships app (sample data, all fictional).
+// A trimmed preview of the FinStack IQ internships app (sample data, all fictional).
 const VIEWS = ["Student", "Parent", "Employer", "School"] as const;
 type View = (typeof VIEWS)[number];
 
