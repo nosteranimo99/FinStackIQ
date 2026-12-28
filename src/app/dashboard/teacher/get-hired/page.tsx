@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/dash/Icon";
 import { Meter } from "@/components/dash/ui";
-import { BONUS, MOCK, PREP, lessonCode, lessonsIn } from "@/lib/dash/content";
+import { BONUS, MOCK, lessonCode, lessonsIn } from "@/lib/dash/content";
 import { lessonStats, moduleStats } from "@/lib/dash/stats";
 
 export default function TeacherGetHired() {
@@ -43,9 +43,6 @@ export default function TeacherGetHired() {
                     <Link className="list__main" href={`/dashboard/teacher/lessons/${l.id}`}>
                       {l.title}
                     </Link>
-                    <div className="small muted">
-                      Prep video {PREP[l.id]?.dur ?? "–"} · {ls.done} students finished
-                    </div>
                   </div>
                   <div style={{ width: 120 }}>
                     <Meter pct={(ls.done / s.n) * 100} color="var(--brand-purple)" label={`${l.title} completion`} />
