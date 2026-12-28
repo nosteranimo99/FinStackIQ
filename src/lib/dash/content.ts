@@ -53,7 +53,8 @@ export interface Lesson {
 export interface Media {
   src: string;
   poster: string;
-  vtt: string;
+  /** Captions file; left out when the recording has none. */
+  vtt?: string;
   dur: string;
 }
 export interface PrepMedia extends Media {
