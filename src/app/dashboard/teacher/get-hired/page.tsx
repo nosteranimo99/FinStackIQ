@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Icon } from "@/components/dash/Icon";
-import { InternshipEmbed } from "@/components/dash/InternshipEmbed";
 import { Meter } from "@/components/dash/ui";
 import { BONUS, MOCK, PREP, lessonCode, lessonsIn } from "@/lib/dash/content";
 import { lessonStats, moduleStats } from "@/lib/dash/stats";
@@ -90,7 +89,6 @@ export default function TeacherGetHired() {
         </aside>
       </div>
 
-      <InternshipEmbed view="school" />
     </>
   );
 }
