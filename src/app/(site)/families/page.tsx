@@ -4,6 +4,7 @@ import { BANDS, bandClass } from "@/lib/site/grades";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 import { FamilyGames } from "../FamilyGames";
+import { VideoCard } from "../Bits";
 
 export const metadata: Metadata = { title: "Families · FinStack IQ" };
 
@@ -30,6 +31,16 @@ export default function FamiliesPage() {
                 <span className="note" style={{ marginTop: 6 }}>Ask: “{b.ask}”</span>
               </div>
             ))}
+          </div>
+        </section>
+
+        <section className="wrap sec-tight" aria-labelledby="h-watch">
+          <p className="eye">Watch together</p>
+          <h2 id="h-watch">See the videos your child sees</h2>
+          <div className="vids">
+            {BANDS.map((b) => (b.slug === "9-12" ? b.videos.slice(0, 2) : b.videos).map((v) => (
+              <VideoCard key={v.src} v={{ ...v, title: `Grades ${b.label}: ${v.title}` }} />
+            )))}
           </div>
         </section>
 
