@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DEMO_BANDS, demoHref } from "@/lib/site/demo";
+import { demoHref } from "@/lib/site/demo";
 import { BandCards } from "../Bits";
 import Link from "next/link";
 import { SiteHeader } from "../SiteHeader";
@@ -79,18 +79,7 @@ export default function WhoPage() {
                   ))}
                 </ul>
                 <p className="role-why"><b>Why it matters:</b> {r.why}</p>
-                {r.name === "Teachers" ? (
-                  <div className="role-bands">
-                    <span className="muted">See the teacher view for grades</span>
-                    <div className="row">
-                      {DEMO_BANDS.map((b) => (
-                        <Link key={b.id} className="btn ghost sm" href={demoHref("teacher", { grades: b.id })}>{b.label}</Link>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  <Link className="btn ghost sm" href={r.href}>{r.cta}</Link>
-                )}
+                <Link className="btn ghost sm" href={r.href}>{r.cta}</Link>
               </li>
             ))}
           </ul>
