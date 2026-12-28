@@ -78,7 +78,7 @@ export default function SiteHome() {
           <div className="duo">
             <div className="card">
               <h3>Get Hired</h3>
-              <p className="muted">A free, self-paced course: résumé, LinkedIn, finding real jobs and interviews. Eight short units with videos.</p>
+              <p className="muted">A self-paced course: résumé, LinkedIn, finding real jobs and interviews. Eight short units with videos.</p>
               <Link className="btn ghost sm" href="/get-hired">See Get Hired</Link>
             </div>
             <div className="card">

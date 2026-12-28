@@ -7,7 +7,7 @@ const jakarta = Plus_Jakarta_Sans({ variable: "--font-body", subsets: ["latin"],
 export const metadata: Metadata = {
   title: "FinStack IQ · Ready-to-teach personal finance for high school",
   description:
-    "FinStack IQ is a ready-to-teach, AI-powered personal finance course for high school. Students learn by making real money decisions and seeing the consequences. Teachers start free. Districts license the full platform.",
+    "FinStack IQ is a ready-to-teach, AI-powered personal finance course for high school. Students learn by making real money decisions and seeing the consequences. Districts license the full platform.",
 };
 
 export const viewport: Viewport = {

@@ -12,8 +12,8 @@ const STOPS = [
   { n: 2, title: "The teacher’s week", href: "/teacher", body: "Who needs attention, and what to say to Tyler." },
   { n: 3, title: "A lesson, ready to teach", href: "/teacher/lessons/minimum-payment", body: "Objective, key idea, 45 minutes, answer key." },
   { n: 4, title: "The student’s decision", href: "/student/play/minimum-payment", body: "Minimum payment or $150 a month. The consequence teaches." },
-  { n: 5, title: "The district", href: "/district", body: "Free teachers become a pipeline. $25 per student per year." },
-  { n: 6, title: "What comes next", href: "/internships", body: "The free beta, districts, Money Muvz, FinStack IQ Plus." },
+  { n: 5, title: "The district", href: "/district", body: "Beta teachers become a pipeline. $25 per student per year." },
+  { n: 6, title: "What comes next", href: "/internships", body: "The teacher beta, districts, Money Muvz, FinStack IQ Plus." },
 ];
 
 export default function TourPage() {

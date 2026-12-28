@@ -441,7 +441,7 @@ function Beta() {
     <div className="grid gap-6">
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="card p-6">
-          <Kicker>Free for teachers</Kicker>
+          <Kicker>For teachers</Kicker>
           <h2 className="font-display mt-2 text-2xl">The beta opens in early January 2027.</h2>
           <ul className="mt-4 grid gap-2 text-muted">
             <li>· The full 13-lesson course, every lesson ready to teach.</li>
@@ -464,10 +464,10 @@ function Beta() {
         </section>
       </div>
       <section className="card-2 p-6">
-        <Kicker>How the free beta becomes a district</Kicker>
+        <Kicker>How one class becomes a district</Kicker>
         <ol className="mt-4 grid gap-3 sm:grid-cols-3">
           {[
-            ["1", "A teacher starts free", "Creates a class, assigns lessons, sees the dashboard fill in."],
+            ["1", "A teacher starts a class", "Creates a class, assigns lessons, sees the dashboard fill in."],
             ["2", "The school notices", "Three or four teachers on the platform is a pipeline the district can see."],
             ["3", "The district licenses", "One yearly license per student covers every class, every school."],
           ].map(([n, t, b]) => (

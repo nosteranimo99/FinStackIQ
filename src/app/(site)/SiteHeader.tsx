@@ -11,7 +11,6 @@ export function SiteHeader() {
         <nav className="topnav" aria-label="Site">
           <Link href="/about">About</Link>
           <Link href="/who">Who it’s for</Link>
-          <Link href="/grades">Grades</Link>
           <Link href="/get-hired">Get Hired</Link>
           <Link href="/paid-internships">Internships</Link>
         </nav>

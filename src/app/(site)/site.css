@@ -288,3 +288,7 @@
 .fs .units > li { padding: 16px 18px; }
 .fs .units li > b { margin-bottom: 0; }
 .fs .vids > .vid, .fs .units .vid { height: 100%; }
+.fs .role-bands { display: grid; gap: 8px; margin-top: auto; }
+.fs .role-bands .row { gap: 6px; flex-wrap: wrap; }
+.fs .role-bands .muted { font-size: 14px; }
+.fs .role-bands .btn { margin-top: 0; }

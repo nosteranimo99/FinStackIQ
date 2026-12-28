@@ -29,11 +29,11 @@ export default function DistrictPage() {
 
   return (
     <Shell>
-      <PageHead kicker="District view · sample" title={DISTRICT.name} lead="Teachers start free. The district licenses the full platform." />
+      <PageHead kicker="District view · sample" title={DISTRICT.name} lead="Teachers start in the beta. The district licenses the full platform." />
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <Stat label="Schools" value={totals.schools} />
-        <Stat label="Free teachers" value={totals.freeTeachers} />
+        <Stat label="Beta teachers" value={totals.freeTeachers} />
         <Stat label="Students on" value={num(totals.studentsOnPlatform)} />
         <Stat label="Need the course" value={num(totals.needsCourse)} />
         <Stat label="Licensed seats" value={num(totals.licensedSeats)} sub={`${money(totals.licenseValue)} per year`} accent />
@@ -43,13 +43,13 @@ export default function DistrictPage() {
         <section className="card overflow-x-auto">
           <div className="p-5 pb-3">
             <Kicker>Pipeline</Kicker>
-            <h2 className="font-display mt-1 text-2xl">From free teachers to a license</h2>
+            <h2 className="font-display mt-1 text-2xl">From beta teachers to a license</h2>
           </div>
           <table className="table w-full text-sm">
             <thead>
               <tr>
                 <th>School</th>
-                <th>Free teachers</th>
+                <th>Beta teachers</th>
                 <th>Classes</th>
                 <th>Students on</th>
                 <th>Need the course</th>
@@ -71,7 +71,7 @@ export default function DistrictPage() {
                   <td>{s.needsCourse}</td>
                   <td>
                     <span className={`inline-flex rounded-full px-2.5 py-1 text-[0.72rem] font-extrabold ${s.licensed ? "bg-teal text-bg" : "border border-teal-deep text-teal"}`}>
-                      {s.licensed ? "Licensed" : "Free beta"}
+                      {s.licensed ? "Licensed" : "Beta"}
                     </span>
                   </td>
                 </tr>

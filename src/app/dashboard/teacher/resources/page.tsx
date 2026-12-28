@@ -55,7 +55,7 @@ export default function ResourcesPage() {
 
       <section className="stack-y" style={{ gap: 16 }} aria-labelledby="fr-h">
         <h2 id="fr-h" className="section-title" style={{ margin: 0 }}>
-          Free resources for teachers and students
+          More resources for teachers and students
         </h2>
         <div className="grid-2" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 16 }}>
           {FREE_RES.map((g) => (
