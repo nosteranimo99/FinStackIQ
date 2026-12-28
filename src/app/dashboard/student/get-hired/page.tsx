@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/dash/Icon";
 import { Meter, StatusPill } from "@/components/dash/ui";
-import { BONUS, VIDEOS, lessonCode, lessonsIn } from "@/lib/dash/content";
+import { BONUS, lessonCode, lessonsIn } from "@/lib/dash/content";
 import { useResults } from "@/lib/dash/store";
 
 const PARTS: [string, string][] = [
@@ -58,7 +58,6 @@ export default function StudentGetHired() {
                       {l.title}
                     </Link>
                     <div className="small muted">{l.objectives[0]}</div>
-                    <div className="small muted">Video {VIDEOS[l.id]?.dur ?? "–"} · practice · quick check</div>
                   </div>
                   {r?.done ? (
                     <span className="check-badge">
