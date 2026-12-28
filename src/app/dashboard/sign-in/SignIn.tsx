@@ -22,7 +22,7 @@ export function SignIn({ as, grades }: { as: DemoRole; grades: DemoBand | null }
     <div className="split signin">
       <aside className="split__panel">
         <Logo href="/" />
-        <p className="split__line">Every student, financially intelligent.</p>
+        <p className="split__line">Every classroom. Every student. Financially intelligent.</p>
         <p className="muted small">
           One app for teachers, students, principals, districts and families.{" "}
           <Link href="/">Back to the website</Link>
