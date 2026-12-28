@@ -7,7 +7,7 @@ import { NEED_WANT, SCAMS, type Muvz, type Video } from "@/lib/site/grades";
 export function Clip({ v, label }: { v: Video; label?: string }) {
   return (
     <figure className="clip">
-      <video controls playsInline preload="none" poster={v.poster} aria-label={v.title}>
+      <video key={v.src} controls playsInline preload="none" poster={v.poster} aria-label={v.title}>
         <source src={v.src} type="video/mp4" />
       </video>
       <figcaption>

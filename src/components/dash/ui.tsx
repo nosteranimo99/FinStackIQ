@@ -112,7 +112,7 @@ export function VideoPlayer({ media, title, transcript }: { media?: Media; title
   return (
     <div className="stack-y" style={{ gap: 8 }}>
       <div className="video video--real">
-        <video controls preload="none" poster={media.poster} playsInline>
+        <video key={media.src} controls preload="none" poster={media.poster} playsInline>
           <source src={media.src} type="video/mp4" />
           {media.vtt && <track kind="captions" src={media.vtt} srcLang="en" label="English" default />}
         </video>
