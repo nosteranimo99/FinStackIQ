@@ -151,9 +151,9 @@ export const BANDS: Band[] = [
     ],
     ask: "If your first paycheck were $1,600, what would your Stack First numbers be?",
     videos: [
-      v("b1", "Where should your paycheck land?", "2:10"),
-      v("b2", "How not to pay your bank", "2:25"),
-      v("g1", "The number you really get to plan with", "2:20"),
+      v("b1", "Where should your paycheck land?", "1:15"),
+      v("b2", "How not to pay your bank", "1:14"),
+      v("g1", "The number you really get to plan with", "1:30"),
       v("g4", "Need it or want it?", "2:10"),
     ],
   },

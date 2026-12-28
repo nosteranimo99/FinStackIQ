@@ -33,6 +33,12 @@ export default async function Page({ params }: PageProps<"/dashboard/teacher/gra
         <Clip v={b.videos[l.n]} label="Students watch" />
       </div>
 
+      <section className="stack-y" style={{ gap: 12 }} aria-labelledby="try-h">
+        <h2 id="try-h" className="section-title" style={{ margin: 0 }}>The lesson your students play</h2>
+        <p className="small muted">Click through every step. Students also take a pre-test before and a post-test after ({l.test.q.length} questions, plus {l.test.h.length} habit questions that aren’t scored).</p>
+        <K8LessonPlayer lesson={l} video={b.videos[l.n]} home={year} preview />
+      </section>
+
       <div className="grid-2">
         <section className="card" aria-labelledby="lp-h">
           <div className="card__head"><h2 id="lp-h">Lesson plan</h2><span className="tag">Planned for {l.mins}</span></div>
@@ -50,19 +56,6 @@ export default async function Page({ params }: PageProps<"/dashboard/teacher/gra
           </div>
         </section>
       </div>
-
-      <section className="card" aria-labelledby="st-h">
-        <div className="card__head"><h2 id="st-h">National standards</h2></div>
-        <ul className="list list--padded">
-          {g.std.map(([c, d]) => <li key={c} style={{ alignItems: "flex-start" }}><b style={{ width: 150, flex: "none" }}>{c}</b><span>{d}</span></li>)}
-        </ul>
-      </section>
-
-      <section className="stack-y" style={{ gap: 12 }} aria-labelledby="try-h">
-        <h2 id="try-h" className="section-title" style={{ margin: 0 }}>The lesson your students play</h2>
-        <p className="small muted">Click through every step. Students also take a pre-test before and a post-test after ({l.test.q.length} questions, plus {l.test.h.length} habit questions that aren’t scored).</p>
-        <K8LessonPlayer lesson={l} video={b.videos[l.n]} home={year} preview />
-      </section>
     </>
   );
 }

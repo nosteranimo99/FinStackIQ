@@ -114,7 +114,7 @@ export function VideoPlayer({ media, title, transcript }: { media?: Media; title
       <div className="video video--real">
         <video controls preload="none" poster={media.poster} playsInline>
           <source src={media.src} type="video/mp4" />
-          <track kind="captions" src={media.vtt} srcLang="en" label="English" default />
+          {media.vtt && <track kind="captions" src={media.vtt} srcLang="en" label="English" default />}
         </video>
         <div className="video__bar">
           <Icon name="video" size={16} />
