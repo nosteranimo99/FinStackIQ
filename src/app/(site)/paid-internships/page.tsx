@@ -3,7 +3,7 @@ import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 import { HiredPreview } from "./HiredPreview";
 
-export const metadata: Metadata = { title: "Paid internships · FinStack IQ" };
+export const metadata: Metadata = { title: "Internships · FinStack IQ" };
 
 import { PARTNER_MAIL as MAIL } from "@/lib/site/contact";
 
@@ -19,7 +19,7 @@ export default function PaidInternships() {
       <SiteHeader />
       <main id="main">
         <section className="hero sm wrap" aria-labelledby="h-lu">
-          <p className="eye">Paid internships · 11th and 12th graders</p>
+          <p className="eye">Internships · 11th and 12th graders</p>
           <h1 id="h-lu">
             Internships with <span className="gt">real companies.</span>
           </h1>
