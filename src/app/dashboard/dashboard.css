@@ -809,3 +809,88 @@ html:has(.dd), body:has(.dd) { background: #FAFAF7; color-scheme: light; }
 
 /* K–8 teacher: letter home */
 .dd pre.letter { white-space: pre-wrap; font: inherit; font-size: 14px; line-height: 1.55; margin: 0; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+
+/* ---------- K–8 clickable lessons, tests and Future Me (from the 2027 demo) ---------- */
+.dd .k8-player { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 80px; }
+.dd .k8-steps { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+.dd .k8-steps button { flex: none; min-height: 36px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: var(--radius-pill); background: var(--surface); font: 600 13px/1 var(--font-body); color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+.dd .k8-steps button.is-done { background: var(--tint-green); border-color: transparent; color: var(--pass-ink); }
+.dd .k8-steps button[aria-current] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.dd .k8-stage { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.dd .k8-stage h2 { font-size: var(--fs-24); }
+.dd .k8-stage h3 { font-size: var(--fs-16); }
+.dd .k8-lead { font-size: var(--fs-16); color: var(--ink-2); max-width: 68ch; display: block; }
+.dd .k8-p { max-width: 68ch; }
+.dd .k8-art { display: block; width: 100%; max-width: 720px; margin: 0 auto; border-radius: 16px; }
+.dd .k8-thing { display: block; width: min(240px, 70%); margin: 0 auto; background: #12567d; border-radius: 24px; }
+.dd .k8-thing--wide { width: 100%; }
+.dd .k8-cap { font-size: 20px; font-weight: 600; text-align: center; max-width: 40ch; margin: 0 auto; }
+.dd .k8-row { justify-content: center; flex-wrap: wrap; }
+.dd .k8-two-btn, .dd .k8-three-btn { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 520px; width: 100%; margin: 0 auto; }
+.dd .k8-three-btn { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dd .k8-three-btn .btn { padding: 0 8px; }
+.dd .k8-coin-btn { min-height: 64px; flex-direction: column; gap: 2px; font-size: 13px; padding: 6px; }
+.dd .k8-fb { padding: 12px 14px; border-radius: var(--radius-control); background: var(--tint-blue); font-weight: 600; max-width: 68ch; }
+.dd .k8-fb.is-ok { background: var(--tint-green); color: var(--pass-ink); }
+.dd .k8-fb.is-no { background: var(--paper); color: var(--ink-2); }
+.dd .k8-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; align-items: start; }
+.dd .k8-step { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius-control); }
+.dd .k8-step small { display: block; color: var(--ink-2); font-size: 13px; }
+.dd .k8-step > div:last-child { display: flex; align-items: center; gap: 8px; flex: none; }
+.dd .k8-step button { width: 40px; height: 40px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); font-size: 20px; cursor: pointer; }
+.dd .k8-step output { min-width: 40px; text-align: center; font-weight: 700; }
+.dd .k8-big { font-size: 40px; font-weight: 800; line-height: 1.1; color: var(--pass-ink); }
+.dd .k8-big.is-neg { color: var(--ink-2); }
+.dd .k8-bars { display: grid; gap: 6px; margin-top: 12px; }
+.dd .k8-bars > div { display: grid; grid-template-columns: 76px minmax(0, 1fr) 64px; gap: 8px; align-items: center; font-size: 13px; padding: 2px 6px; border-radius: 6px; }
+.dd .k8-bars > div.is-best { background: var(--tint-green); font-weight: 700; }
+.dd .k8-bars i { display: block; height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.dd .k8-bars b { display: block; height: 100%; border-radius: inherit; background: var(--brand-green); }
+.dd .k8-bars span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.dd .k8-range { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-weight: 600; font-size: var(--fs-14); }
+.dd .k8-range input { grid-column: 1 / -1; }
+.dd .k8-sum { display: grid; gap: 0; margin: 0; }
+.dd .k8-sum > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-14); }
+.dd .k8-sum dt { display: flex; align-items: center; gap: 8px; } .dd .k8-sum dd { margin: 0; font-weight: 700; }
+.dd .k8-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.dd .k8-chart { display: block; width: 100%; height: auto; }
+.dd .k8-words { display: grid; gap: 10px; margin: 0; }
+.dd .k8-words dt { font-weight: 700; } .dd .k8-words dd { margin: 0; color: var(--ink-2); }
+.dd .k8-note { background: var(--tint-green); border-radius: var(--radius-card); padding: 16px; display: grid; gap: 12px; }
+.dd .k8-split { display: flex; gap: 3px; font-weight: 700; font-size: 13px; }
+.dd .k8-split span { flex: 1; padding: 12px 8px; background: var(--surface); }
+.dd .k8-split span:first-child { flex: 2; background: var(--brand-green); color: #fff; border-radius: 8px 0 0 8px; }
+.dd .k8-split span:last-child { background: var(--brand-blue); color: #fff; border-radius: 0 8px 8px 0; }
+.dd .k8-ol { padding-left: 22px; display: grid; gap: 6px; max-width: 68ch; }
+.dd .k8-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+.dd .k8-roles > div { border: 1px solid var(--line); border-radius: var(--radius-control); padding: 10px 12px; display: grid; gap: 2px; font-size: var(--fs-14); }
+.dd .k8-q { border: 0; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; min-width: 0; }
+.dd .k8-q legend, .dd .k8-q h3 { font-weight: 700; font-size: var(--fs-16); padding: 0; margin-bottom: 4px; }
+.dd .k8-habit .segmented { justify-self: start; }
+.dd .k8-canvas { width: 100%; height: 320px; border: 2px dashed var(--line-2); border-radius: var(--radius-card); background: #fff; touch-action: none; cursor: crosshair; }
+.dd .k8-sw { width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--line-2); cursor: pointer; }
+.dd .k8-sw[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ink); }
+.dd .k8-nav { display: flex; justify-content: space-between; gap: 12px; }
+.dd .k8-done { display: grid; gap: 14px; justify-items: center; text-align: center; padding: 16px 0; }
+.dd .k8-done .stat-row { width: 100%; }
+.dd .k8-video { max-width: 760px; width: 100%; margin: 0 auto; }
+.dd .k8-lcard { overflow: hidden; }
+.dd .k8-lcard img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0E1116; }
+.dd .k8-units { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+@media (max-width: 900px) { .dd .k8-units { grid-template-columns: 1fr; } }
+.dd .k8-unit summary { display: flex; align-items: center; gap: 12px; padding: 14px var(--space-5); cursor: pointer; list-style: none; flex-wrap: wrap; }
+.dd .k8-unit summary::-webkit-details-marker { display: none; }
+.dd .k8-unit summary .eyebrow { flex-basis: 100%; }
+.dd .k8-unit[open] summary { border-bottom: 1px solid var(--line); }
+.dd .k8-jobs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 1000px) { .dd .k8-jobs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .dd .k8-jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.dd .k8-jobs .opt, .dd .mz-opts .opt { justify-content: space-between; }
+.dd .k8-job { background: var(--tint-blue); border-radius: var(--radius-card); padding: 16px; display: grid; gap: 10px; }
+.dd .k8-shine { display: grid; gap: 10px; }
+.dd .k8-shine > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.dd .k8-shine > div > div:first-child { display: grid; }
+.dd .k8-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.dd .k8-guide h3 { font-size: var(--fs-14); margin-bottom: 4px; }
+.dd .k8-guide p, .dd .k8-guide li { font-size: var(--fs-14); color: var(--ink-2); }
+@media (max-width: 560px) { .dd .k8-stage { padding: 16px; } .dd .k8-nav .btn { white-space: normal; min-height: 48px; } }

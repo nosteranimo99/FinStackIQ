@@ -32,6 +32,7 @@ export function demoHref(as?: DemoRole, opts: { grades?: DemoBand; go?: "get-hir
 /** Where the demo sign-in sends each role. */
 export function demoTarget(as: DemoRole, grades: DemoBand = "9-12", go?: string) {
   if (as === "teacher") return grades === "9-12" ? "/dashboard/teacher" : `/dashboard/teacher/grades/${grades}`;
+  if (as === "student" && grades !== "9-12") return `/dashboard/student/grades/${grades}`;
   if (as === "student") return go === "get-hired" ? "/dashboard/student/get-hired" : "/dashboard/student";
   return `/dashboard/${as}`;
 }

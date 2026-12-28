@@ -16,7 +16,7 @@ export default function StudentGetHired() {
     <>
       <header className="page-head">
         <div className="page-head__text">
-          <span className="eyebrow">Self-paced · 11th and 12th grade · No teacher needed</span>
+          <span className="eyebrow">Self-paced · 11th and 12th grade</span>
           <h1 className="page-title">Get Hired</h1>
           <p className="page-lede">
             Work through all {ls.length} units on your own time. Each unit starts with a short video on what you’ll learn,

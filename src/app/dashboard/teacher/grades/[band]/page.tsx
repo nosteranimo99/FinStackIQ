@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Clip } from "@/components/dash/BandParts";
 import { StatusPill } from "@/components/dash/ui";
+import { lessonsFor } from "@/lib/site/k8lessons";
 import { K8_BANDS, avg, k8Band, k8Roster, needsHelp } from "@/lib/site/k8";
 
 export function generateStaticParams() {
@@ -50,7 +51,12 @@ export default async function BandToday({ params }: PageProps<"/dashboard/teache
                 <h3 id={`l${i}`}>Lesson {i + 1}: {t}</h3>
                 <span className="small muted">{d}</span>
               </div>
-              <span className="tag">{mins}</span>
+              <div className="row">
+                <span className="tag">{mins}</span>
+                {lessonsFor(band)[i] && (
+                  <Link className="btn btn--primary btn--sm" href={`/dashboard/teacher/grades/${band}/lessons/${lessonsFor(band)[i].id}`}>Open lesson</Link>
+                )}
+              </div>
             </div>
             <div className="card__body clip-pair">
               {b.prep?.[i] && <Clip v={b.prep[i]} label="Your prep video" />}
