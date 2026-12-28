@@ -65,6 +65,16 @@ export default async function BandPage({ params }: PageProps<"/grades/[band]">) 
           </section>
         )}
 
+        {b.prep && b.prep.length > 0 && (
+          <section className="wrap sec-tight" aria-labelledby="h-prep">
+            <p className="eye">For teachers</p>
+            <h2 id="h-prep">Prep each lesson in about 2 minutes</h2>
+            <div className="vids">
+              {b.prep.map((v) => <VideoCard key={v.src} v={v} />)}
+            </div>
+          </section>
+        )}
+
         <section className="wrap sec-tight" aria-labelledby="h-year">
           <p className="eye">The full {hs ? "semester" : "year"}</p>
           {hs ? (

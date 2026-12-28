@@ -18,6 +18,8 @@ export type Band = {
   prompts: [string, string][];
   ask: string;
   videos: Video[];
+  /** Teacher prep videos (K–8) */
+  prep?: Video[];
 };
 
 export const COURSES = [
@@ -28,6 +30,10 @@ export const COURSES = [
 ];
 
 const v = (id: string, title: string, dur: string): Video => ({ src: `/media/vid-${id}.mp4`, poster: `/media/vid-${id}.jpg`, title, dur });
+
+/** K–8 videos from the 2027 demo: student-<id> and prep-<id> files in /public/media. */
+const sv = (id: string, title: string, dur: string): Video => ({ src: `/media/student-${id}.mp4`, poster: `/media/student-${id}.jpg`, title, dur });
+const pv = (id: string, title: string, dur: string): Video => ({ src: `/media/prep-${id}.mp4`, poster: `/media/prep-${id}.jpg`, title, dur });
 
 export const BANDS: Band[] = [
   {
@@ -60,7 +66,8 @@ export const BANDS: Band[] = [
       ["Try it", "Count 10 counters into a Stack cup, two at a time."],
     ],
     ask: "What would you stack coins for?",
-    videos: [],
+    videos: [sv("k2", "Nia stacks first", "0:59"), sv("k2b", "Big coin, small coin", "0:53")],
+    prep: [pv("k2", "Prep: Nia and the red kite", "2:02"), pv("k2b", "Prep: Leo and the sunflower seeds", "2:00")],
   },
   {
     slug: "3-5", label: "3–5", title: "Plans and first businesses", mins: "45-minute lessons",
@@ -92,7 +99,8 @@ export const BANDS: Band[] = [
       ["Try it", "Plan a class snack for $20. What do you leave out?"],
     ],
     ask: "If you earned $16, what would your plan be?",
-    videos: [],
+    videos: [sv("g35", "Give every dollar a job", "1:15"), sv("g35b", "From a birthday gift to a business", "1:06")],
+    prep: [pv("g35", "Prep: Make a plan for your money", "2:16"), pv("g35b", "Prep: Kai starts a plant stand", "2:01")],
   },
   {
     slug: "6-8", label: "6–8", title: "Save it or invest it?", mins: "60-minute lessons",
@@ -124,7 +132,8 @@ export const BANDS: Band[] = [
       ["Try it", "Work out how long $100 takes to double at 5% and at 10%."],
     ],
     ask: "What’s one thing you’d save for, and one thing you’d invest for?",
-    videos: [],
+    videos: [sv("g68", "Money that grows on itself", "1:46"), sv("g68b", "The account that cost $60", "1:48")],
+    prep: [pv("g68", "Prep: Save it or invest it?", "2:26"), pv("g68b", "Prep: Amara picks an account", "2:03")],
   },
   {
     slug: "9-12", label: "9–12", title: "The personal finance course", mins: "60-minute lessons",
