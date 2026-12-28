@@ -802,3 +802,7 @@ html:has(.dd), body:has(.dd) { background: #FAFAF7; color-scheme: light; }
 .dd .topnav .spacer + .signout { margin-left: 0; }
 .dd div.class-switcher { padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--paper); }
 .dd .topbar__title { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Get Hired: 8 units as 2 rows of 4 (2 columns on tablets, 1 on phones) */
+.dd .unit-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .dd .unit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .dd .unit-grid { grid-template-columns: 1fr; } }
