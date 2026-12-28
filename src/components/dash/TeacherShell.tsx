@@ -24,10 +24,12 @@ const K8_SCHOOL: Record<string, string> = { "k-2": "Bayview Elementary School", 
 function BandShell({ band, children }: { band: string; children: React.ReactNode }) {
   const b = BANDS.find((x) => x.slug === band)!;
   const home = `/dashboard/teacher/grades/${band}`;
+  const path = usePathname();
   const NAVB = [
-    { href: `${home}#open-h`, label: "Lessons", icon: "today" },
-    { href: `${home}#yr-h`, label: "The full year", icon: "course" },
-    { href: `${home}#pr-h`, label: "Ask the class", icon: "users" },
+    { href: home, label: "Today", icon: "today" },
+    { href: `${home}/course`, label: "The full year", icon: "course" },
+    { href: `${home}/students`, label: "Students", icon: "users" },
+    { href: `${home}/resources`, label: "Class resources", icon: "folder" },
   ];
   return (
     <div className="app">
@@ -43,10 +45,10 @@ function BandShell({ band, children }: { band: string; children: React.ReactNode
         </div>
         <nav className="side-nav" aria-label="Main">
           {NAVB.map((n) => (
-            <a key={n.href} href={n.href}>
+            <Link key={n.href} href={n.href} aria-current={path === n.href ? "page" : undefined}>
               <Icon name={n.icon} />
               {n.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="sidebar__foot">
