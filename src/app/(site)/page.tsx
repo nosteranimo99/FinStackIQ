@@ -1,3 +1,4 @@
+import { ACCESS_MAIL } from "@/lib/site/contact";
 import Link from "next/link";
 import { demoHref } from "@/lib/site/demo";
 import { SiteHeader } from "./SiteHeader";
@@ -95,7 +96,7 @@ export default function SiteHome() {
             <Link className="btn lg" href={demoHref()}>
               Check out our demo
             </Link>
-            <a className="btn ghost lg" href="mailto:info@finstackiq.com?subject=FinStack%20IQ%20access">
+            <a className="btn ghost lg" href={ACCESS_MAIL}>
               Request access
             </a>
           </div>

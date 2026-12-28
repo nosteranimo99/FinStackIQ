@@ -1,3 +1,4 @@
+import { ACCESS_MAIL } from "@/lib/site/contact";
 import type { Metadata } from "next";
 import { demoHref } from "@/lib/site/demo";
 import Link from "next/link";
@@ -79,7 +80,7 @@ export default function AboutPage() {
           <h2 id="h-cta">Bring FinStack IQ to your school</h2>
           <div className="row">
             <Link className="btn lg" href={demoHref()}>Check out our demo</Link>
-            <a className="btn ghost lg" href="mailto:info@finstackiq.com?subject=FinStack%20IQ%20access">Request access</a>
+            <a className="btn ghost lg" href={ACCESS_MAIL}>Request access</a>
           </div>
         </section>
       </main>
