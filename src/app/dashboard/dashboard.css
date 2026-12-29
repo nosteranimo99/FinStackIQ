@@ -897,3 +897,6 @@ html:has(.dd), body:has(.dd) { background: #FAFAF7; color-scheme: light; }
 
 .dd .split__line { max-width: 14ch; } .dd .split__line span { display: block; }
 .dd .split__line .split__grad { width: fit-content; background: linear-gradient(90deg, #10B981, #2563EB); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.dd .k8-read { display: flex; justify-content: flex-end; margin-bottom: -6px; }
+.dd .k8-read .btn { gap: 8px; }
+.dd .k8-read .btn[aria-pressed="true"] { border-color: var(--brand-blue); color: var(--brand-blue); }
