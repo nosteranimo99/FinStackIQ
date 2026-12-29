@@ -29,7 +29,7 @@ export default function SiteHome() {
           <p className="sub">Teachers lead every K–12 lesson, 30 to 90 minutes. Level Up bonus courses are done by students on their own. Students practice what they learned. FinStack IQ measures the results, school by school.</p>
           <div className="row">
             <Link className="btn lg" href={demoHref()}>
-              Check out our demo
+              Take the 2 minute tour
             </Link>
           </div>
         </section>
@@ -91,7 +91,7 @@ export default function SiteHome() {
           <h2 id="h-cta">Bring FinStack IQ to your school</h2>
           <div className="row">
             <Link className="btn lg" href={demoHref()}>
-              Check out our demo
+              Take the 2 minute tour
             </Link>
             <a className="btn ghost lg" href={ACCESS_MAIL}>
               Request access
