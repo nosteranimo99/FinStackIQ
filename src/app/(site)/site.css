@@ -293,3 +293,32 @@
 .fs .role-bands .muted { font-size: 14px; }
 .fs .role-bands .btn { margin-top: 0; }
 @media (max-width: 380px) { .fs .top .wrap { gap: 8px; } .fs .top .btn.sm { padding: 0 10px; font-size: 12.5px; white-space: nowrap; } .fs .top .logo { font-size: 18px; } }
+
+/* The 2 minute tour */
+.fs .tour { padding-top: 36px; padding-bottom: 56px; }
+.fs .tour-top { display: flex; justify-content: space-between; align-items: baseline; }
+.fs .tour-count { font-size: 14px; font-weight: 700; color: var(--ink-3); }
+.fs .tour-bar { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 4px 0 24px; }
+.fs .tour-bar i { height: 5px; border-radius: 99px; background: var(--line); }
+.fs .tour-bar i.on { background: var(--grad); }
+.fs .tour-text { min-height: 124px; }
+.fs .tour-who { font-size: 14px; font-weight: 700; color: var(--blue); margin-bottom: 4px; }
+.fs .tour h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; font-weight: 800; }
+.fs .tour .sub { font-size: 18px; color: var(--ink-2); margin-top: 8px; max-width: 640px; }
+.fs .tour-shot { margin-top: 20px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: 0 18px 40px rgba(14,17,22,.08); }
+.fs .tour-shot img { display: block; width: 100%; height: auto; }
+.fs .tour-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.fs .tour-nav .btn { min-width: 120px; cursor: pointer; }
+.fs .tour-nav .btn:disabled { opacity: .4; cursor: default; }
+.fs .tour-skip { color: var(--ink-2); font-weight: 600; font-size: 15px; }
+.fs .tour-end { text-align: center; padding: 72px 0; }
+.fs .tour-end h1 { font-size: clamp(34px, 6vw, 56px); }
+.fs .tour-end h1 span { display: block; }
+.fs .tour-end .sub { margin: 16px auto 28px; }
+.fs .tour-end .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.fs .tour-end .btn { cursor: pointer; }
+@media (max-width: 560px) {
+  .fs .tour-text { min-height: 168px; }
+  .fs .tour-nav .btn { min-width: 0; padding: 0 18px; }
+  .fs .tour-skip { font-size: 14px; }
+}

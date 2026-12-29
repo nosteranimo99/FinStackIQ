@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SignIn } from "./SignIn";
 import type { DemoBand, DemoRole } from "@/lib/site/demo";
 
-export const metadata: Metadata = { title: "Sign in · FinStack IQ demo" };
+export const metadata: Metadata = { title: "Sign in · FinStack IQ" };
 
 const ROLES = ["teacher", "student", "principal", "district", "family"];
 const BANDS = ["k-2", "3-5", "6-8", "9-12"];

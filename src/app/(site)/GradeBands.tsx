@@ -12,7 +12,7 @@ export function GradeBands({ cta = true }: { cta?: boolean }) {
           <h3>The personal finance course</h3>
           <p className="muted">13 courses in 80 class days, built for state graduation requirements. Pre- and post-tests show growth.</p>
         </div>
-        {cta && <Link className="btn" href={demoHref("teacher", { grades: "9-12" })}>Take the 2 minute tour</Link>}
+        {cta && <Link className="btn" href={demoHref("teacher", { grades: "9-12" })}>Check out the app</Link>}
       </div>
       <ol className="gb-courses">
         {COURSES.map((c, i) => (

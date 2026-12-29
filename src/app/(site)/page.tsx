@@ -7,8 +7,8 @@ import { BandCards } from "./Bits";
 import { SiteFooter } from "./SiteFooter";
 
 const APP: [string, string, string, string[]][] = [
-  ["For teachers", demoHref("teacher"), "See the teacher demo", ["Today’s lesson and who needs help", "A 3-minute prep video for every lesson", "Pre- and post-test growth"]],
-  ["For students", demoHref("student"), "See the student demo", ["Every lesson, next one ready", "Videos, simulations and real decisions", "Money tools and Get Hired"]],
+  ["For teachers", demoHref("teacher"), "See the teacher view", ["Today’s lesson and who needs help", "A 3-minute prep video for every lesson", "Pre- and post-test growth"]],
+  ["For students", demoHref("student"), "See the student view", ["Every lesson, next one ready", "Videos, simulations and real decisions", "Money tools and Get Hired"]],
 ];
 
 export default function SiteHome() {
@@ -28,7 +28,7 @@ export default function SiteHome() {
           </h1>
           <p className="sub">Teachers lead every K–12 lesson, 30 to 90 minutes. Level Up bonus courses are done by students on their own. Students practice what they learned. FinStack IQ measures the results, school by school.</p>
           <div className="row">
-            <Link className="btn lg" href={demoHref()}>
+            <Link className="btn lg" href="/tour">
               Take the 2 minute tour
             </Link>
           </div>
@@ -41,7 +41,7 @@ export default function SiteHome() {
         </section>
 
         <section className="sec wrap" id="app" aria-labelledby="h-app">
-          <p className="eye">The demo</p>
+          <p className="eye">The app</p>
           <h2 id="h-app">The tools teachers need to teach financial literacy</h2>
           <div className="duo">
             {APP.map(([t, href, cta, items]) => (
@@ -90,7 +90,7 @@ export default function SiteHome() {
         <section className="cta wrap" aria-labelledby="h-cta">
           <h2 id="h-cta">Bring FinStack IQ to your school</h2>
           <div className="row">
-            <Link className="btn lg" href={demoHref()}>
+            <Link className="btn lg" href="/tour">
               Take the 2 minute tour
             </Link>
             <a className="btn ghost lg" href={ACCESS_MAIL}>

@@ -20,7 +20,7 @@ export function SiteHeader() {
             Request access
           </a>
           <Link className="btn sm" href={demoHref()}>
-            Take the 2 minute tour
+            Check out the app
           </Link>
         </div>
       </div>
