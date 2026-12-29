@@ -39,7 +39,7 @@ export function SignIn({ as, grades }: { as: DemoRole; grades: DemoBand | null }
           }}
         >
           <div className="stack-y" style={{ gap: 6 }}>
-            <span className="eyebrow">Demo account · no password needed</span>
+            <span className="eyebrow">Sample account · no password needed</span>
             <h1>Sign in to FinStack IQ</h1>
           </div>
 
@@ -70,10 +70,10 @@ export function SignIn({ as, grades }: { as: DemoRole; grades: DemoBand | null }
           )}
           <div className="field">
             <span className="field__label">Signed in as</span>
-            <input className="input" readOnly value={who} aria-label="Demo account" />
+            <input className="input" readOnly value={who} aria-label="Sample account" />
           </div>
           <button className="btn btn--primary btn--lg btn--block" type="submit" disabled={needBand}>
-            {needBand ? "Pick your grades to continue" : "Continue to the demo"}
+            {needBand ? "Pick your grades to continue" : "Continue to the app"}
           </button>
           <p className="small muted">Real accounts with your own login are coming soon.</p>
         </form>

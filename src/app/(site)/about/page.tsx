@@ -1,6 +1,5 @@
 import { ACCESS_MAIL } from "@/lib/site/contact";
 import type { Metadata } from "next";
-import { demoHref } from "@/lib/site/demo";
 import Link from "next/link";
 import { STATES } from "@/lib/site/states";
 import { SiteHeader } from "../SiteHeader";
@@ -79,7 +78,7 @@ export default function AboutPage() {
         <section className="cta wrap" aria-labelledby="h-cta">
           <h2 id="h-cta">Bring FinStack IQ to your school</h2>
           <div className="row">
-            <Link className="btn lg" href={demoHref()}>Take the 2 minute tour</Link>
+            <Link className="btn lg" href="/tour">Take the 2 minute tour</Link>
             <a className="btn ghost lg" href={ACCESS_MAIL}>Request access</a>
           </div>
         </section>
