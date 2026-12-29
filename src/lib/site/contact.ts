@@ -5,14 +5,20 @@ const BODY = `Hello FinStack IQ team,
 I'm interested in bringing FinStack IQ to my school or district.
 
 My name:
+
 My role (teacher, principal, district leader, parent or other):
+
 School or district:
+
 City and state:
+
 Grade bands I'm interested in (K–2, 3–5, 6–8, 9–12):
+
 About how many students:
+
 What I'd like to know or do next (a demo, pricing, a pilot):
 
-Best way to reach me:
+School email:
 
 Thank you!`;
 
@@ -25,12 +31,19 @@ const P_BODY = `Hello FinStack IQ team,
 Our company is interested in hosting interns through FinStack IQ.
 
 My name and title:
+
 Company:
+
 What we do:
+
 City (San Francisco, Oakland or other):
+
 Kinds of work interns could do:
+
 How many interns we could host:
+
 When we could start (summer, fall or spring):
+
 What I'd like to know or do next (a call, program details, pricing):
 
 Best way to reach me:
