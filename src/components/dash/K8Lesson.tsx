@@ -495,6 +495,57 @@ function Draw({ h, p }: { h: string; p: string }) {
   );
 }
 
+/* ---------- Read to me (grades K–5): the browser reads the words on the screen aloud ---------- */
+/** "$16" is spoken "16 dollars", "$2.50" is "2 dollars and 50 cents". */
+export const speakable = (t: string) =>
+  t
+    .replace(/[−-]\$/g, "minus $")
+    .replace(/\$(\d[\d,]*)(?:\.(\d\d))?/g, (_, d: string, c?: string) => {
+      const n = d.replace(/,/g, "");
+      const dollars = `${n} ${n === "1" ? "dollar" : "dollars"}`;
+      return c && c !== "00" ? `${dollars} and ${+c} ${+c === 1 ? "cent" : "cents"}` : dollars;
+    })
+    .replace(/(\d)%/g, "$1 percent");
+
+const READ = "h2, h3, legend, p, li, dt, dd, label.k8-lead, .k8-step b, .k8-step small, button.opt, .k8-two-btn button, .k8-three-btn button";
+function ReadToMe({ band }: { band: string }) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    return () => { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); };
+  }, []);
+  if (band !== "k-2" && band !== "3-5") return null;
+  const toggle = () => {
+    if (!("speechSynthesis" in window)) return;
+    const synth = window.speechSynthesis;
+    if (on) { synth.cancel(); setOn(false); return; }
+    const stage = ref.current?.closest(".k8-stage");
+    if (!stage) return;
+    const parts = Array.from(stage.querySelectorAll<HTMLElement>(READ))
+      .filter((el) => !el.closest("[data-noread]") && !el.parentElement?.closest("p, li, dd"))
+      .map((el) => (el.textContent ?? "").trim())
+      .filter(Boolean)
+      .map((t) => (/[.!?:]$/.test(t) ? t : t + "."));
+    const u = new SpeechSynthesisUtterance(speakable(parts.join(" ")));
+    u.lang = "en-US";
+    u.rate = 0.9;
+    u.onend = u.onerror = () => setOn(false);
+    synth.cancel();
+    synth.speak(u);
+    setOn(true);
+  };
+  return (
+    <div className="k8-read" data-noread>
+      <button ref={ref} type="button" className="btn btn--secondary" aria-pressed={on} onClick={toggle}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M11 5 6 9H3v6h3l5 4z" />{!on && <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />}
+        </svg>
+        {on ? "Stop reading" : "Read to me"}
+      </button>
+    </div>
+  );
+}
+
 /* ---------- pre- and post-test ---------- */
 const HABIT = ["Not yet", "Sometimes", "A lot"];
 export function K8Test({ lesson, when, onDone }: { lesson: K8Lesson; when: "pre" | "post"; onDone: (pct: number, habits: number[]) => void }) {
@@ -504,6 +555,7 @@ export function K8Test({ lesson, when, onDone }: { lesson: K8Lesson; when: "pre"
   const ready = Object.keys(ans).length === q.length && Object.keys(hab).length === h.length;
   return (
     <div className="k8-stage">
+      <ReadToMe band={lesson.band} />
       <span className="eyebrow">{when === "pre" ? "Before the lesson" : "After the lesson"} · {q.length} questions</span>
       <h2>{when === "pre" ? "Pre-test" : "Post-test"}: {lesson.title}</h2>
       <p className="k8-lead">{when === "pre" ? "Show what you know now. It’s OK not to know yet!" : "Same questions as before. See how much you grew."}</p>
@@ -609,6 +661,7 @@ export function K8LessonPlayer({ lesson, video, home, preview = false }: { lesso
         ))}
       </nav>
       <div className="k8-stage">
+        <ReadToMe key={`read-${s}`} band={lesson.band} />
         {s < n ? (
           <Stage key={s} lesson={lesson} step={lesson.steps[s]} video={video} onScore={(p) => !preview && setCheck(lesson.id, p)} />
         ) : (
