@@ -1,4 +1,3 @@
-import { ACCESS_MAIL } from "@/lib/site/contact";
 import Link from "next/link";
 import { demoHref } from "@/lib/site/demo";
 import { SiteHeader } from "./SiteHeader";
@@ -93,9 +92,9 @@ export default function SiteHome() {
             <Link className="btn lg" href="/tour">
               Take the 2 minute tour
             </Link>
-            <a className="btn ghost lg" href={ACCESS_MAIL}>
+            <Link className="btn ghost lg" href="/request">
               Request access
-            </a>
+            </Link>
           </div>
         </section>
       </main>

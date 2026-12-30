@@ -75,7 +75,12 @@ export function SignIn({ as, grades }: { as: DemoRole; grades: DemoBand | null }
           <button className="btn btn--primary btn--lg btn--block" type="submit" disabled={needBand}>
             {needBand ? "Pick your grades to continue" : "Continue to the app"}
           </button>
-          <p className="small muted">Real accounts with your own login are coming soon.</p>
+          <div className="signin__sso">
+            <span className="small muted">or</span>
+            <button className="btn btn--secondary btn--block" type="button" disabled={needBand} onClick={() => router.push(target)}>Sign in with Clever</button>
+            <button className="btn btn--secondary btn--block" type="button" disabled={needBand} onClick={() => router.push(target)}>Sign in with Google Classroom</button>
+          </div>
+          <p className="small muted">This is a sample sign-in. Clever, Google Classroom and your own login connect when your school is set up.</p>
         </form>
       </div>
     </div>

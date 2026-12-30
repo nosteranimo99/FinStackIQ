@@ -13,6 +13,7 @@ import { Logo } from "./ui";
 const HS_TABS = [
   { href: "/dashboard/student", label: "Today", icon: "today", exact: true },
   { href: "/dashboard/student/stack", label: "My Stack", icon: "course" },
+  { href: "/dashboard/student/tests", label: "Tests", icon: "assess" },
   { href: "/dashboard/student/tools", label: "Money Tools", icon: "calc" },
   { href: "/dashboard/student/get-hired", label: "Get Hired", icon: "briefcase", bonus: true },
   { href: "/dashboard/student/me", label: "Me", icon: "me" },

@@ -16,6 +16,8 @@ const NAV = [
   { href: "/dashboard/teacher/progress", label: "Student Progress", icon: "progress" },
   { href: "/dashboard/teacher/assessments", label: "Assessments", icon: "assess" },
   { href: "/dashboard/teacher/resources", label: "Prep videos & materials", icon: "folder" },
+  { href: "/dashboard/teacher/guide", label: "Course guide", icon: "book" },
+  { href: "/dashboard/teacher/feedback", label: "Educator feedback", icon: "edit" },
 ];
 
 const K8_SCHOOL: Record<string, string> = { "k-2": "Bayview Elementary School", "3-5": "Bayview Elementary School", "6-8": "Bayview Middle School" };
