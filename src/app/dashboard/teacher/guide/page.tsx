@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PATHWAYS } from "@/lib/dash/content";
+import { PATHWAYS, STANDARDS } from "@/lib/dash/content";
 
 /** Week ranges for a roadmap: each course gets its class days plus one day for its pre- and post-test. */
 function roadmap(daysPerWeek: number) {
@@ -33,7 +33,7 @@ export default function CourseGuidePage() {
         <div className="page-head__text">
           <span className="eyebrow">Teacher resources</span>
           <h1 className="page-title">Course guide</h1>
-          <p className="page-lede">The course at a glance, how to use the tests, two pacing roadmaps and answers to common questions.</p>
+          <p className="page-lede">The course at a glance, how to use the tests, standards alignment, two pacing roadmaps and answers to common questions.</p>
         </div>
       </header>
 
@@ -66,6 +66,22 @@ export default function CourseGuidePage() {
             <li><strong>Share the growth.</strong> Pre-test to post-test growth is ready for families and administrators on the Assessments page.</li>
           </ol>
           <Link className="btn btn--secondary" href="/dashboard/teacher/assessments" style={{ marginTop: 12 }}>Open Assessments</Link>
+        </div>
+      </section>
+
+      <section className="card" aria-labelledby="st-h">
+        <div className="card__head"><h2 id="st-h">Standards alignment</h2></div>
+        <div className="table-wrap">
+          <table className="data-table">
+            <thead>
+              <tr><th>Standards</th><th>Codes</th><th>Where it shows up</th></tr>
+            </thead>
+            <tbody>
+              {STANDARDS.map(([area, codes, how]) => (
+                <tr key={area}><td><strong>{area}</strong></td><td>{codes}</td><td>{how}</td></tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
