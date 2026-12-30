@@ -906,3 +906,5 @@ html:has(.dd), body:has(.dd) { background: #FAFAF7; color-scheme: light; }
 .dd .faq summary { cursor: pointer; font-weight: 700; }
 .dd .faq p { margin-top: 8px; color: var(--ink-2); }
 .dd .signin__sso { display: grid; gap: 8px; justify-items: center; }
+.dd .k8-level { display: grid; gap: 6px; justify-items: start; margin-bottom: 14px; }
+.dd .k8-level .segmented { flex-wrap: wrap; }

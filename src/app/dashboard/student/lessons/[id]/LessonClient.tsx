@@ -8,12 +8,19 @@ import { Notice, VideoPlayer } from "@/components/dash/ui";
 import { LESSONS, VIDEOS, lessonById, lessonCode, moduleById, type LevelId } from "@/lib/dash/content";
 import { useDash } from "@/lib/dash/store";
 
+const STUDENT_LEVELS: [LevelId, string, string][] = [
+  ["starter", "Money Starter", "Core ideas with guided examples."],
+  ["mover", "Money Mover", "Multi-step decisions in real situations."],
+  ["master", "Money Master", "Harder trade-offs that take analysis."],
+];
+
 export function LessonClient({ id }: { id: string }) {
   const l = lessonById(id)!;
   const m = moduleById(l.pw);
   const result = useDash((s) => s.results[id]);
   const save = useDash((s) => s.saveResult);
-  const level: LevelId = "mover";
+  const [level, setLevelRaw] = useState<LevelId>(result?.level ?? "mover");
+  const setLevel = (x: LevelId) => { setLevelRaw(x); setChoice(undefined); setAnswers({}); };
   const [choice, setChoice] = useState<number | undefined>(result?.choice);
   const [answers, setAnswers] = useState<Record<number, number>>(result?.answers ?? {});
   const [reflection, setReflection] = useState(result?.reflection ?? "");
@@ -55,6 +62,16 @@ export function LessonClient({ id }: { id: string }) {
         <div className="col">
           {l.pw === "internships" && <span className="eyebrow">Start here: watch the unit video</span>}
           <VideoPlayer media={VIDEOS[id]} title={l.video.title} transcript={l.video.transcript} />
+
+          <div className="k8-level">
+            <span className="field__label">Pick your level</span>
+            <div className="segmented" role="group" aria-label="Level">
+              {STUDENT_LEVELS.map(([lid, name]) => (
+                <button key={lid} type="button" aria-pressed={level === lid} onClick={() => setLevel(lid)}>{name}</button>
+              ))}
+            </div>
+            <span className="small muted">{STUDENT_LEVELS.find((x) => x[0] === level)![2]}</span>
+          </div>
 
           <section className="card" aria-labelledby="ex-h">
             <div className="card__head">

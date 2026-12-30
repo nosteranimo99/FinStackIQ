@@ -588,7 +588,7 @@ export function K8Test({ lesson, when, onDone }: { lesson: K8Lesson; when: "pre"
 }
 
 /* ---------- the lesson player ---------- */
-function Stage({ lesson, step, video, onScore }: { lesson: K8Lesson; step: Step; video?: Video; onScore: (pct: number) => void }) {
+function Stage({ lesson, step, video, level, onScore }: { lesson: K8Lesson; step: Step; video?: Video; level: K8Level; onScore: (pct: number) => void }) {
   const text = useK8((s) => s.text[lesson.id] ?? "");
   const setText = useK8((s) => s.setText);
   switch (step.k) {
@@ -621,7 +621,7 @@ function Stage({ lesson, step, video, onScore }: { lesson: K8Lesson; step: Step;
     case "grow": return <Grow />;
     case "acct": return <Acct />;
     case "decide": return <Decide s={step.s} o={step.o} />;
-    case "check": return <Check q={step.q} onScore={onScore} />;
+    case "check": return <Check key={level} q={level === "mover" || !step.lv ? step.q : step.lv[level]} onScore={onScore} />;
     case "team": return <Team d={step} />;
     case "move":
       return (
@@ -636,6 +636,13 @@ function Stage({ lesson, step, video, onScore }: { lesson: K8Lesson; step: Step;
   }
 }
 
+export type K8Level = "starter" | "mover" | "master";
+const K8_LEVELS: [K8Level, string, string][] = [
+  ["starter", "Money Starter", "Core ideas with simple numbers."],
+  ["mover", "Money Mover", "Multi-step questions."],
+  ["master", "Money Master", "Harder trade-offs and math."],
+];
+
 /** A K–8 lesson: pre-test, the clickable steps, then the post-test. Teachers preview the steps without the tests. */
 export function K8LessonPlayer({ lesson, video, home, preview = false }: { lesson: K8Lesson; video?: Video; home: string; preview?: boolean }) {
   const saved = useK8((s) => s.step[lesson.id] ?? 0);
@@ -644,6 +651,8 @@ export function K8LessonPlayer({ lesson, video, home, preview = false }: { lesso
   const { setStep, saveTest, finish, setCheck } = useK8.getState();
   const [local, setLocal] = useState(0);
   const [post, setPost] = useState(false);
+  const [level, setLevel] = useState<K8Level>("mover");
+  const leveled = lesson.steps.some((x) => x.k === "check" && x.lv);
   const n = lesson.steps.length;
   const s = Math.min(preview ? local : saved, n);
   const go = (i: number) => { if (preview) setLocal(i); else setStep(lesson.id, i); document.getElementById("k8-top")?.scrollIntoView({ block: "start" }); };
@@ -653,6 +662,17 @@ export function K8LessonPlayer({ lesson, video, home, preview = false }: { lesso
 
   return (
     <div id="k8-top" className="k8-player">
+      {leveled && (
+        <div className="k8-level">
+          <span className="field__label">Pick your level</span>
+          <div className="segmented" role="group" aria-label="Level">
+            {K8_LEVELS.map(([id, name]) => (
+              <button key={id} type="button" aria-pressed={level === id} onClick={() => setLevel(id)}>{name}</button>
+            ))}
+          </div>
+          <span className="small muted">{K8_LEVELS.find((x) => x[0] === level)![2]} The level changes the Check questions.</span>
+        </div>
+      )}
       <nav className="k8-steps" aria-label="Lesson steps">
         {lesson.steps.map((x, i) => (
           <button key={x.label} type="button" aria-current={i === s ? "step" : undefined} className={i < s ? "is-done" : undefined} onClick={() => go(i)}>
@@ -663,7 +683,7 @@ export function K8LessonPlayer({ lesson, video, home, preview = false }: { lesso
       <div className="k8-stage">
         <ReadToMe key={`read-${s}`} band={lesson.band} />
         {s < n ? (
-          <Stage key={s} lesson={lesson} step={lesson.steps[s]} video={video} onScore={(p) => !preview && setCheck(lesson.id, p)} />
+          <Stage key={s} lesson={lesson} step={lesson.steps[s]} video={video} level={level} onScore={(p) => !preview && setCheck(lesson.id, p)} />
         ) : (
           <div className="k8-done">
             <h2>You finished the lesson!</h2>
