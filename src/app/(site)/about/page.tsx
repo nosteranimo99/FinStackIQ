@@ -1,4 +1,3 @@
-import { ACCESS_MAIL } from "@/lib/site/contact";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { STATES } from "@/lib/site/states";
@@ -79,7 +78,7 @@ export default function AboutPage() {
           <h2 id="h-cta">Bring FinStack IQ to your school</h2>
           <div className="row">
             <Link className="btn lg" href="/tour">Take the 2 minute tour</Link>
-            <a className="btn ghost lg" href={ACCESS_MAIL}>Request access</a>
+            <Link className="btn ghost lg" href="/request">Request access</Link>
           </div>
         </section>
       </main>

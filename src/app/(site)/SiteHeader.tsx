@@ -1,4 +1,3 @@
-import { ACCESS_MAIL } from "@/lib/site/contact";
 import Link from "next/link";
 import { demoHref } from "@/lib/site/demo";
 
@@ -16,9 +15,9 @@ export function SiteHeader() {
           <Link href="/internships">Internships</Link>
         </nav>
         <div className="acts">
-          <a className="btn ghost sm req" href={ACCESS_MAIL}>
+          <Link className="btn ghost sm req" href="/request">
             Request access
-          </a>
+          </Link>
           <Link className="btn sm" href={demoHref()}>
             Check out the app
           </Link>

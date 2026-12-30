@@ -5,8 +5,12 @@ import { TODAY, fmtDate } from "@/lib/dash/content";
 import { CORE_TOTAL, DISTRICT, coreTaught, districtSchools } from "@/lib/dash/leaders";
 import Link from "next/link";
 
+/** Sample data: grade, students, share of taught lessons finished. */
+const GRADES: [string, number, number][] = [["9th grade", 214, 79], ["10th grade", 236, 83], ["11th grade", 251, 86], ["12th grade", 246, 88]];
+
 export default function DistrictPage() {
   const rows = districtSchools();
+  const started = coreTaught() > 0;
   const students = rows.reduce((a, r) => a + r.students, 0);
   const teachers = rows.reduce((a, r) => a + r.teachers, 0);
   const scored = rows.filter((r) => r.avg != null);
@@ -61,6 +65,7 @@ export default function DistrictPage() {
                 <th>School</th>
                 <th className="is-num">Students</th>
                 <th className="is-num">Teachers</th>
+                <th className="is-num">Taking part</th>
                 <th>Lessons completed</th>
                 <th className="is-num">Average</th>
                 <th className="is-num">Get Hired</th>
@@ -72,6 +77,7 @@ export default function DistrictPage() {
                   <td>{r.live ? <Link href="/dashboard/principal">{r.name}</Link> : r.name}</td>
                   <td className="is-num">{r.students}</td>
                   <td className="is-num">{r.teachers}</td>
+                  <td className="is-num">{r.completion > 0 ? `${Math.min(99, 80 + Math.round(r.completion / 6))}%` : "–"}</td>
                   <td>
                     <div className="row" style={{ gap: 8, minWidth: 140 }}>
                       <Meter pct={r.completion} label={`${r.name} lessons completed`} />
@@ -86,6 +92,43 @@ export default function DistrictPage() {
           </table>
         </div>
       </section>
+
+      <div className="guide-two">
+        <section className="card" aria-labelledby="gl-h">
+          <div className="card__head"><h2 id="gl-h">Progress by grade level</h2></div>
+          <div className="card__body stack-y" style={{ gap: 12 }}>
+            {GRADES.map(([g, n, pct]) => (
+              <div key={g} className="stack-y" style={{ gap: 4 }}>
+                <div className="row" style={{ justifyContent: "space-between" }}>
+                  <strong>{g}</strong>
+                  <span className="num small">{n} students · {started ? pct : 0}% of lessons</span>
+                </div>
+                <Meter pct={started ? pct : 0} label={`${g} lessons completed`} />
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className="card" aria-labelledby="oc-h">
+          <div className="card__head"><h2 id="oc-h">Outcomes</h2></div>
+          <div className="card__body">
+            <div className="stat-row stat-row--stack">
+              <div className="stat-tile">
+                <span className="stat-tile__label">Banking · pre-test to post-test</span>
+                <span className="stat-tile__value">{started ? "46% → 81%" : "–"}</span>
+                {started && <span className="small muted">+35 points, same 10 questions</span>}
+              </div>
+              <div className="stat-tile">
+                <span className="stat-tile__label">Students on track</span>
+                <span className="stat-tile__value">{started ? "78%" : "–"}</span>
+              </div>
+              <div className="stat-tile">
+                <span className="stat-tile__label">Schools taking part</span>
+                <span className="stat-tile__value">{rows.filter((r) => r.completion > 0).length} of {rows.length}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
 
       <section className="card" aria-labelledby="gh-h">
         <div className="card__body row row--wrap" style={{ gap: 24, justifyContent: "space-between" }}>
